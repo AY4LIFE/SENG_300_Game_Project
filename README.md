@@ -138,3 +138,184 @@ If the JavaFX window opens, your setup is correct.
 
 If the project runs using javafx:run, your setup is correct and you may begin work.
 
+---
+# SENG 300 T02 - [Unpaid Interns]
+
+> Multiplayer Server demo with Sample Games
+
+
+## 📋 Table of Contents
+- [About](#about)
+- [Team Structure](#team-structure)
+- [Getting Started](#getting-started)
+- [Development Workflow](#development-workflow)
+- [Communication](#communication)
+- [Contributing](#contributing)
+
+
+## 👥 Team Structure
+
+Our team is organized into specialized groups, each responsible for different aspects of the project:
+
+| Group | Responsibility | Members |
+|-------|---------------|----------|
+| **Platform Core** | Backend architecture, database slugs, core logic 
+| **Client UI** | Frontend interface, user experience 
+| **Rules & Validation** | Business logic, data validation 
+| **Quality & Testing** | Test automation, QA, code quality 
+| **Integration & Release** | CI/CD, deployment, integration |
+
+## 🚀 Getting Started
+
+### Installation
+
+2. **Install dependencies** --> **TODO**
+```bash
+   # Add your specific installation commands
+   npm install
+   # or
+   pip install -r requirements.txt
+   # or
+   mvn install
+```
+
+3. **Set up environment** --> **TODO**
+```bash
+   # Copy example config
+   cp .env.example .env
+   # Edit .env with your settings
+```
+
+4. **Run the project** --> **TBD**
+```bash
+   # Add your run commands
+   npm start
+   # or
+   python main.py
+   # or
+   ./gradlew run
+```
+
+## 🔄 Development Workflow
+
+### Branch Naming Convention
+
+All branches must follow this format:
+```
+<type>/<team>/<description>
+
+Examples:
+✅ feature/client-ui/add-login-page
+✅ bugfix/platform-core/fix-database-connection
+✅ docs/integration/update-deployment-guide
+```
+
+**Valid types:**
+- `feature` - New functionality
+- `bugfix` - Bug fixes
+- `hotfix` - Urgent production fixes
+- `docs` - Documentation updates
+- `refactor` - Code improvements
+- `test` - Test additions/updates
+- `chore` - Maintenance Updates
+
+**Valid teams:**
+- `platform-core`
+- `client-ui`
+- `rules-validation`
+- `quality-testing`
+- `integration-release`
+- `general` (for cross-team work)
+
+### Merge Request Process
+
+1. **Create your branch** following the naming convention
+```bash
+   git checkout -b feature/client-ui/add-login-page
+```
+
+2. **Make your changes** and commit regularly
+```bash
+   git add .
+   git commit -m "feat(ui): add login form component"
+```
+
+3. **Push to GitLab**
+```bash
+   git push origin feature/client-ui/add-login-page
+```
+
+4. **Create Merge Request**
+   - Use the MR template
+   - Title format: `[Type] Brief description`
+   - Link related issues
+   - Request review from team members
+
+5. **Address feedback** and update your MR
+
+6. **Merge** once approved (requires at least 1 approval)
+
+### Commit Message Convention
+
+Follow [Conventional Commits](https://www.conventionalcommits.org/):
+```
+<type>(<scope>): <description>
+
+Examples:
+feat(auth): add JWT authentication
+fix(db): resolve connection timeout
+docs(readme): update installation steps
+test(api): add unit tests for user service
+```
+
+## 💬 Communication
+
+### Discord Server
+Join our team Discord for real-time communication and updates.
+
+**Invite:** Contact kaedan.buckler@ucalgary.ca for server invite
+
+**Channels:**
+- `#general` - General discussion
+- `#platform-core`, `#client-ui`, etc. - Team-specific channels
+- `#gitlab` - Automated GitLab notifications
+- `#standup` - standups and sprint planning
+- `#help` - Questions and support
+
+### GitLab Notifications
+
+Our Discord server receives automatic updates for:
+- 🔀 Merge requests (created, approved, merged)
+- 🐛 Issues (created, updated, closed)
+- 📋 Scrum board updates
+- ✅ Pipeline status (pass/fail)
+
+### Communication Guidelines
+- Keep discussion respectful and professional
+- Use appropriate channels for topics
+- Respond to mentions within 24 hours
+- Tag relevant team members for important updates
+
+## 🤝 Contributing
+
+### Code of Conduct
+- Be respectful and inclusive
+- Provide constructive feedback
+- Help teammates when needed
+- Keep code reviews professional
+
+### Before Submitting
+- [ ] Code follows project style guidelines
+- [ ] All tests pass locally
+- [ ] Documentation updated (if needed)
+- [ ] MR template completed
+- [ ] Linked to related issue(s)
+
+### Need Help?
+- Check existing documentation
+- Ask in Discord `#help` channel
+- Contact your team lead
+- Email: kaedan.buckler@ucalgary.ca
+
+
+**Maintained by Team T02** | SENG 300 | University of Calgary

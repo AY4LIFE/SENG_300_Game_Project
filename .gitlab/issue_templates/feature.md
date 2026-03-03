@@ -1,9 +1,11 @@
-## Suggester Information 
+## Author Information 
 This feature is being suggested by: 
 1. Username: 
 2. UCID: 
 3. Subteam:
 4. Date [YYYY-MM-DD]:
+5. Branch: 
+6. Line Number(s):
 
 ---
 

@@ -58,5 +58,13 @@ public class ScreenManager {
             e.printStackTrace();
         }
     }
+    // Shows a popup with an error message —> e.g. wrong password, lobby full
+    public void showErrorAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.ERROR);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
 }
 

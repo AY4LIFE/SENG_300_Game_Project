@@ -1,14 +1,14 @@
 package ca.ucalgary.seng300.Games;
 
-// TODO: Fix class names, recode as needed
+// TODO: Recode as needed
+// TODO: Implement IGame interface
 
 /**
- * This is the Board class
- * It store pieces, validates move and knows piece counts
+ * The Checkerboard class stores pieces, validates moves, and knows piece counts.
  */
 
-public class Board {
-    private int[][] board;
+public class Checkerboard {
+    private int[][] checkerboard;
     private final int SIZE = 8;
     public static int EMPTY = 0;
     public static final int BLACK = 1;
@@ -16,8 +16,8 @@ public class Board {
     public static final int BLACK_KING = 3;
     public static final int RED_KING = 4;
 
-    public Board(){
-        board = new int[SIZE][SIZE];
+    public Checkerboard(){
+        checkerboard = new int[SIZE][SIZE];
         initializeBoard();
     }
 
@@ -41,11 +41,11 @@ public class Board {
         for (int row = 0; row < SIZE; row++){
             for (int col = 0; col < SIZE; col++){
                 if ((row + col) % 2 == 1){ // Making sure the pieces only appear at the black spots in the board
-                    if (row < 3) board[row][col] = BLACK; // The upper row of the board belongs to Black pieces
-                    else if (row > 4) board[row][col] = RED; // The lower row belongs to Red pieces
-                    else board[row][col] = EMPTY;
+                    if (row < 3) checkerboard[row][col] = BLACK; // The upper row of the board belongs to Black pieces
+                    else if (row > 4) checkerboard[row][col] = RED; // The lower row belongs to Red pieces
+                    else checkerboard[row][col] = EMPTY;
                 }
-                else board[row][col] = EMPTY;
+                else checkerboard[row][col] = EMPTY;
             }
         }
     }
@@ -64,9 +64,9 @@ public class Board {
             System.out.print(row + " "); // Then print the row numbers
 
             for (int col = 0; col < SIZE; col++){
-                if (board[row][col] == EMPTY){System.out.print(". ");}
-                if (board[row][col] == BLACK){System.out.print("b ");}
-                if (board[row][col] == RED){System.out.print("r ");}
+                if (checkerboard[row][col] == EMPTY){System.out.print(". ");}
+                if (checkerboard[row][col] == BLACK){System.out.print("b ");}
+                if (checkerboard[row][col] == RED){System.out.print("r ");}
             }
             System.out.println();
         }
@@ -91,7 +91,7 @@ public class Board {
                 endCol < 0 || endCol >= SIZE) {
             return false;
         }
-        int piece = board[startRow][startCol];
+        int piece = checkerboard[startRow][startCol];
 
         // 2) Check if you are using the right pieces
         if (piece == EMPTY) return false;
@@ -99,7 +99,7 @@ public class Board {
         if (currentPlayer == RED && !isRed(piece)) return false;
 
         // 3) Check if the end positions are empty
-        if (board[endRow][endCol] != EMPTY) return false;
+        if (checkerboard[endRow][endCol] != EMPTY) return false;
 
         int rowDiff = endRow - startRow;
         int colDiff = endCol - startCol;
@@ -107,23 +107,23 @@ public class Board {
         if (isKing(piece)) {
             // Normal move
             if ((Math.abs(rowDiff) == 1) && Math.abs(colDiff) == 1) {
-                board[endRow][endCol] = piece;
-                board[startRow][startCol] = EMPTY;
+                checkerboard[endRow][endCol] = piece;
+                checkerboard[startRow][startCol] = EMPTY;
                 return true;
             }
             // Capture move
             if ((Math.abs(rowDiff) == 2) && Math.abs(colDiff) == 2) {
                 int capturedRow = (startRow + endRow) / 2;
                 int capturedCol = (startCol + endCol) / 2;
-                int capturedPiece = board[capturedRow][capturedCol];
+                int capturedPiece = checkerboard[capturedRow][capturedCol];
 
 
                 // If Captured move is valid, remove the captured pieces
                 if ((isBlack(piece) && isRed(capturedPiece)) ||
                         (isRed(piece) && isBlack(capturedPiece))){
-                    board[endRow][endCol] = piece;
-                    board[startRow][startCol] = EMPTY;
-                    board[capturedRow][capturedCol] = EMPTY;
+                    checkerboard[endRow][endCol] = piece;
+                    checkerboard[startRow][startCol] = EMPTY;
+                    checkerboard[capturedRow][capturedCol] = EMPTY;
                     return true;
                 }
             }
@@ -136,14 +136,14 @@ public class Board {
 
         // Checking normal moves
         if (rowDiff == direction && Math.abs(colDiff) == 1){
-            board[endRow][endCol] = piece;
-            board[startRow][startCol] = EMPTY;
+            checkerboard[endRow][endCol] = piece;
+            checkerboard[startRow][startCol] = EMPTY;
             // Checking possible promotions
             if (piece == BLACK && endRow == SIZE - 1)
-                board[endRow][endCol] = BLACK_KING;
+                checkerboard[endRow][endCol] = BLACK_KING;
 
             if (piece == RED && endRow == 0)
-                board[endRow][endCol] = RED_KING;
+                checkerboard[endRow][endCol] = RED_KING;
 
             return true;
         }
@@ -151,19 +151,19 @@ public class Board {
         if ((rowDiff == 2 * direction) && (Math.abs(colDiff) == 2)){
             int capturedRow = (startRow + endRow) / 2;
             int capturedCol = (startCol + endCol) / 2;
-            int capturedPiece = board[capturedRow][capturedCol];
+            int capturedPiece = checkerboard[capturedRow][capturedCol];
             // If captured move is valid, remove the captured pieces
             if ((isBlack(piece) && isRed(capturedPiece)) ||
                     (isRed(piece) && isBlack(capturedPiece))){
-                board[endRow][endCol] = piece;
-                board[startRow][startCol] = EMPTY;
-                board[capturedRow][capturedCol] = EMPTY;
+                checkerboard[endRow][endCol] = piece;
+                checkerboard[startRow][startCol] = EMPTY;
+                checkerboard[capturedRow][capturedCol] = EMPTY;
                 // Checking possible promotions
                 if (piece == BLACK && endRow == SIZE - 1)
-                    board[endRow][endCol] = BLACK_KING;
+                    checkerboard[endRow][endCol] = BLACK_KING;
 
                 if (piece == RED && endRow == 0)
-                    board[endRow][endCol] = RED_KING;
+                    checkerboard[endRow][endCol] = RED_KING;
 
                 return true;
             }
@@ -182,8 +182,8 @@ public class Board {
 
         for (int row = 0; row < SIZE; row++){
             for (int col = 0; col < SIZE; col++){
-                if (isBlack(board[row][col])) blackCount++;
-                else if (isRed(board[row][col])) redCount++;
+                if (isBlack(checkerboard[row][col])) blackCount++;
+                else if (isRed(checkerboard[row][col])) redCount++;
             }
         }
         if ((blackCount == 0) || !hasValidMove(BLACK)) return RED;
@@ -199,7 +199,7 @@ public class Board {
     public boolean hasValidMove(int player){
         for (int row = 0; row < SIZE; row++){
             for (int col = 0; col < SIZE; col++){
-                int piece = board[row][col];
+                int piece = checkerboard[row][col];
                 if ((player == BLACK && isBlack(piece)) ||
                         (player == RED && isRed(piece))){
 
@@ -223,7 +223,7 @@ public class Board {
                             // Check if the normal pieces have any moves left
                             if ((newRow >= 0 && newRow < SIZE) &&
                                     (newCol >= 0 && newCol < SIZE)){
-                                if (board[newRow][newCol] == EMPTY)
+                                if (checkerboard[newRow][newCol] == EMPTY)
                                     return true;
                             }
 
@@ -234,10 +234,10 @@ public class Board {
                             // Check if when you are in a captured situations, you have moves left
                             if ((jumpRow >= 0 && jumpRow < SIZE) &&
                                     (jumpCol >= 0 && jumpCol < SIZE)) {
-                                if (board[jumpRow][jumpCol] == EMPTY) {
-                                    int middlePiece = board[middleRow][middleCol];
+                                if (checkerboard[jumpRow][jumpCol] == EMPTY) {
+                                    int middlePiece = checkerboard[middleRow][middleCol];
 
-                                    if (board[jumpRow][jumpCol] == EMPTY &&
+                                    if (checkerboard[jumpRow][jumpCol] == EMPTY &&
                                             ((isBlack(piece) && isRed(middlePiece)) ||
                                                     (isRed(piece) && isBlack(middlePiece)))) {
                                         return true;

@@ -1,27 +1,28 @@
 package ca.ucalgary.seng300.Games;
 import java.util.Scanner;
 
-// TODO: Fix class names, recode as needed
+// TODO: Recode as needed
+// TODO: Implement IGame interface
 
 /**
  * This is the Game class
  * It's for game loop logic such as switching turns and declaring when the game is over
  */
-public class Game {
-    private Board board;
+public class Checkers {
+    private Checkerboard checkerboard;
     private int currentPlayer;
     private Scanner scanner;
-    public Game(){
-        board = new Board();
-        currentPlayer = Board.BLACK;
+    public Checkers(){
+        checkerboard = new Checkerboard();
+        currentPlayer = Checkerboard.BLACK;
         scanner = new Scanner(System.in);
     }
 
     public void start() {
         while (true) {
-            board.printBoard();
+            checkerboard.printBoard();
             // Tell the player who is starting
-            if (currentPlayer == Board.BLACK)
+            if (currentPlayer == Checkerboard.BLACK)
                 System.out.println("Black's turn");
             else
                 System.out.println("Red's turn");
@@ -39,20 +40,20 @@ public class Game {
             System.out.print("Enter end col: ");
             int endCol = scanner.nextInt();
 
-            boolean moved = board.movePiece(startRow, startCol, endRow, endCol, currentPlayer);// Validate the move
+            boolean moved = checkerboard.movePiece(startRow, startCol, endRow, endCol, currentPlayer);// Validate the move
             if (moved) {
 
-                int winner = board.checkWin(); // Checks if there is already declared a winner
-                if (winner != board.EMPTY){
-                    if (winner == board.BLACK)
+                int winner = checkerboard.checkWin(); // Checks if there is already declared a winner
+                if (winner != checkerboard.EMPTY){
+                    if (winner == checkerboard.BLACK)
                         System.out.println("\nBLACK Wins!!!");
                     else
                         System.out.println("\nRED Wins!!!");
                     break;
                 }
                 // If there isn't, switch turns
-                if (currentPlayer == Board.BLACK) currentPlayer = Board.RED;
-                else currentPlayer = Board.BLACK;
+                if (currentPlayer == Checkerboard.BLACK) currentPlayer = Checkerboard.RED;
+                else currentPlayer = Checkerboard.BLACK;
             } else System.out.println("Invalid move"); // Also announce invalid move if necessary
         }
     }

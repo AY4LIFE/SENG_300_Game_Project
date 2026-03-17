@@ -61,10 +61,16 @@ public class GameState {
         return this.isGameOver;
     }
 
-
-    
-
-
+    /**
+     * Sets the game boolean and game phase once the game is completed.
+     * @param gameOver the bool for the game state
+     */
+    public void setGameOver(boolean gameOver) {
+        this.isGameOver = gameOver;
+        if (isGameOver) {
+            this.gamePhase = GamePhase.COMPLETED;
+        }
+    }
 
     /**
      * Get the winner's username
@@ -79,18 +85,56 @@ public class GameState {
      */
     public void setWinner(String username){
         this.winner = username;
-        this.isGameOver = true; //now that there is a winner then the game is over
-        this.gamePhase = GamePhase.COMPLETED; //completed game now
+        setGameOver(true); //it is now true if there is a winner
     }
 
 
+    /**
+     * Converts this game data into a string to be passed over the network
+     * the format is lobbyID|phase|winner|isGameOver|boardData
+     * @return
+     */
+    public String serialize() {
+        StringBuilder sb = new StringBuilder();
+        sb.append(this.lobbyID).append("|");
+        sb.append(this.gamePhase.name()).append("|");
 
+        if (this.winner != null) {
+            sb.append(this.winner);
+        } else {
+            sb.append("null");
+        }
+        sb.append("|");
 
-    public String serialize(){
+        sb.append(this.isGameOver).append("|");
 
+        if (this.boardData != null) {
+            sb.append(this.boardData);
+        } else {
+            sb.append("null");
+        }
+        sb.append("|");
 
+        return sb.toString(); //not the overwritable toString but stringbuilder
     }
 
+    /**
+     * Deserialize the game state after it has been received
+     * @param data the game strinf serialized
+     * @return GameState object
+     */
+    public static GameState deserialize(String data) {
+        String[] parts = data.split("\\|"); //stop any time a | is encountered
+        int lobbyID = Integer.parseInt(parts[0]);
+        GameState state = new GameState(lobbyID); //call constructor
+        state.setPhase(GamePhase.valueOf(parts[1]));
 
-
+        if (parts[2].equals("null")) {
+            state.winner = null;
+        } else {
+            state.winner = parts[2];
+        }
+        state.isGameOver = Boolean.parseBoolean(parts[3]);
+        return state;
+    }
 }

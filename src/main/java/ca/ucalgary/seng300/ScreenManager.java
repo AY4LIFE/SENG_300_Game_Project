@@ -75,5 +75,9 @@ public class ScreenManager {
         alert.setContentText(message);
         alert.showAndWait();
     }
+
+    // Returns the window —> used if a controller needs direct access to the stage
+    public Stage getPrimaryStage() {
+        return primaryStage; }
 }
 

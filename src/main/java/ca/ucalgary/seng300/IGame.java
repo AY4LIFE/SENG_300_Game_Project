@@ -30,5 +30,39 @@ public interface IGame {
     String getWinner();
 
 
+    // additional methods that might be needed are below, might be deleted or changed in the future
+
+    /**
+     * Gets the current game state
+     * @return the current GameState object
+     */
+    GameState getGameState();
+
+    /**
+     * Get the name of the game
+     * @return the string game name (ie tic-tac-toe)
+     */
+    String getGameName();
+
+
+    /**
+     * Reset the game to the initial state to allow users to play again without creating a new game object
+     */
+    void resetGame();
+
+    /**
+     * Validate if a move is legal without applying it
+     * @param move The move to validate
+     * @param username The player attempting the move
+     * @return true if move is legal, false otherwise
+     */
+    boolean isValidMove(Object move, String username);
+
+    /**
+     * Get a string representation of the current board state
+     * Used for sending to clients
+     * @return String representation of the board
+     */
+    String getBoardStateString();
 
 }

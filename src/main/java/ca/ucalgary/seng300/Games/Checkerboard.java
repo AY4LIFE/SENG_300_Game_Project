@@ -1,12 +1,10 @@
 package ca.ucalgary.seng300.Games;
 
 // TODO: Recode as needed
-// TODO: Implement IGame interface
 
 /**
  * The Checkerboard class stores pieces, validates moves, and knows piece counts.
  */
-
 public class Checkerboard {
     private int[][] checkerboard;
     private final int SIZE = 8;
@@ -16,28 +14,28 @@ public class Checkerboard {
     public static final int BLACK_KING = 3;
     public static final int RED_KING = 4;
 
-    public Checkerboard(){
+    public Checkerboard() {
         checkerboard = new int[SIZE][SIZE];
         initializeBoard();
     }
 
     // These are the helper functions to help check whether a peace is Red, Black, or even a King
-    private boolean isBlack(int piece){
+    private boolean isBlack(int piece) {
         return piece == BLACK || piece == BLACK_KING;
     }
 
-    private boolean isRed(int piece){
+    private boolean isRed(int piece) {
         return piece == RED || piece == RED_KING;
     }
 
-    private boolean isKing(int piece){
+    private boolean isKing(int piece) {
         return piece == BLACK_KING || piece == RED_KING;
     }
 
     /**
      * This function is used to initialize the board when starting to play
      */
-    public void initializeBoard(){
+    public void initializeBoard() {
         for (int row = 0; row < SIZE; row++){
             for (int col = 0; col < SIZE; col++){
                 if ((row + col) % 2 == 1){ // Making sure the pieces only appear at the black spots in the board
@@ -53,7 +51,7 @@ public class Checkerboard {
     /**
      * This function prints the current state of the board
      */
-    public void printBoard(){
+    public void printBoard() {
         System.out.print("  ");
         for (int col = 0; col < SIZE; col++){
             System.out.print(col + " "); // First print the column numbers
@@ -176,7 +174,7 @@ public class Checkerboard {
      * This checks win by checking the number of red pieces and black pieces
      * @return the winner
      */
-    public int checkWin(){
+    public int checkWin() {
         int blackCount = 0;
         int redCount = 0;
 
@@ -196,7 +194,7 @@ public class Checkerboard {
      * @param player is the player whom you're checking if has valid moves
      * @return whether the player has any valid moves left or not
      */
-    public boolean hasValidMove(int player){
+    public boolean hasValidMove(int player) {
         for (int row = 0; row < SIZE; row++){
             for (int col = 0; col < SIZE; col++){
                 int piece = checkerboard[row][col];

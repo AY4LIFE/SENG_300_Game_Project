@@ -66,5 +66,14 @@ public class ScreenManager {
         alert.setContentText(message);
         alert.showAndWait();
     }
+
+    // Shows a popup with a general info message —> e.g. game over, match found
+    public void showInfoAlert(String title, String message) {
+        Alert alert = new Alert(Alert.AlertType.INFORMATION);
+        alert.setTitle(title);
+        alert.setHeaderText(null);
+        alert.setContentText(message);
+        alert.showAndWait();
+    }
 }
 

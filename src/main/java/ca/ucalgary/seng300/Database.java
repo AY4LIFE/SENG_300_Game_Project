@@ -135,4 +135,42 @@ public class Database {
         return player;
     }
 
+    /**
+     * Updates a user's wins, losses, matchesPlayed, and recalculates winRate
+     * after a game ends. Called by CentralServer when a game completes.
+     *
+     * @param username the player whose stats to update
+     * @param won      true if the player won, false if they lost
+     */
+    public void updateUserStats(String username, boolean won) {
+        Document user = usersCollection.find(Filters.eq("username", username)).first();
+        if (user == null) {
+            System.out.println("[Database] updateUserStats - user not found: " + username);
+            return;
+        }
+
+        int wins          = getIntSafe(user, "wins")          + (won ? 1 : 0);
+        int losses        = getIntSafe(user, "losses")        + (won ? 0 : 1);
+        int matchesPlayed = getIntSafe(user, "matchesPlayed") + 1;
+        double winRate    = (matchesPlayed > 0) ? (double) wins / matchesPlayed : 0.0;
+
+        usersCollection.updateOne(
+                Filters.eq("username", username),
+                Updates.combine(
+                        Updates.set("wins", wins),
+                        Updates.set("losses", losses),
+                        Updates.set("matchesPlayed", matchesPlayed),
+                        Updates.set("winRate", winRate)
+                )
+        );
+
+        System.out.println("[Database] Updated stats for " + username
+                + " | Wins: " + wins + " | Losses: " + losses
+                + " | Played: " + matchesPlayed
+                + " | WinRate: " + String.format("%.2f", winRate * 100) + "%");
+    }
+
+
+
+
 }

@@ -58,7 +58,30 @@ public class Player {
          * No socket or streams — this is a data-only object in that context.
          */
 
+        public Player() {
+        }
 
+        /**
+         * Network constructor.
+         * Used by ClientHandler when a client connects to the server.
+         * Automatically sets up I/O streams from the socket.
+         *
+         * @param playerId UUID for this session
+         * @param username the player's username
+         * @param socket   the connected client socket
+         */
+        public Player(String playerId, String username, Socket socket) {
+            this.playerId = playerId;
+            this.username = username;
+            this.socket   = socket;
+
+            try {
+                this.out = new PrintWriter(socket.getOutputStream(), true);
+                this.in  = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            } catch (IOException e) {
+                System.err.println("[Player] Failed to set up I/O for " + username + ": " + e.getMessage());
+            }
+        }
 
 
 

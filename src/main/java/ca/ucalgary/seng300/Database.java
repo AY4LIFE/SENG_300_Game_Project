@@ -72,5 +72,18 @@ public class Database {
             System.out.println("[Database] Registration failed - username already exists: " + username);
             return false;
         }
+
+        Document newUser = new Document()
+                .append("username",     username)
+                .append("password",     password)
+                .append("wins",         0)
+                .append("losses",       0)
+                .append("matchesPlayed", 0)
+                .append("winRate",      0.0);
+
+        usersCollection.insertOne(newUser);
+        System.out.println("[Database] Registered new user: " + username);
+        return true;
     }
+
 }

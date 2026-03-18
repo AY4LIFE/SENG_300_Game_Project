@@ -110,6 +110,29 @@ public class Database {
         return false;
     }
 
+    /**
+     * Retrieves a Player object populated with data from the database.
+     *
+     * @param username the username to look up
+     * @return a populated Player object, or null if user not found
+     */
+    public Player getUserData(String username) {
+        Document doc = usersCollection.find(Filters.eq("username", username)).first();
 
+        if (doc == null) {
+            System.out.println("[Database] User not found: " + username);
+            return null;
+        }
+
+        Player player = new Player();
+        player.setUsername(doc.getString("username"));
+        player.setPassword(doc.getString("password"));
+
+        // MongoDB stores ints - handle both Integer and potential Long from BSON
+        player.setWins(   getIntSafe(doc, "wins"));
+        player.setLosses( getIntSafe(doc, "losses"));
+
+        return player;
+    }
 
 }

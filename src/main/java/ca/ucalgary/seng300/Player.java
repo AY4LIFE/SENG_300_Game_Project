@@ -253,4 +253,47 @@ public class Player {
         }
 
     }
+
+    // -------------------------------------------------------------------------
+    // Lobby State Getters & Setters
+    // -------------------------------------------------------------------------
+
+    public int getCurrentLobbyID() { return currentLobbyID; }
+    public void setCurrentLobbyID(int lobbyID) { this.currentLobbyID = lobbyID; }
+
+    public boolean getIsHost() { return isHost; }
+    public void setIsHost(boolean isHost) { this.isHost = isHost; }
+
+    /**
+     * Returns true if the player is currently in a lobby.
+     * currentLobbyID of -1 means not in any lobby.
+     */
+    public boolean isInLobby() { return currentLobbyID != -1; }
+
+    // -------------------------------------------------------------------------
+    // Network Getters
+    // -------------------------------------------------------------------------
+
+    public Socket getSocket() { return socket; }
+    public PrintWriter getOut() { return out; }
+    public BufferedReader getIn() { return in; }
+
+    // -------------------------------------------------------------------------
+    // Utility
+    // -------------------------------------------------------------------------
+
+    /**
+     * Formatted string for UI display.
+     * Example: "menas | W: 10 | L: 5 | Played: 15 | WinRate: 66.67%"
+     */
+    @Override
+    public String toString() {
+        return username
+                + " | W: " + wins
+                + " | L: " + losses
+                + " | Played: " + matchesPlayed
+                + " | WinRate: " + getWinRateFormatted();
+    }
+}
+
 }

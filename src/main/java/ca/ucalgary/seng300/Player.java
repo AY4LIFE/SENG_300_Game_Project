@@ -20,37 +20,27 @@ public class Player {
      */
     public class Player {
 
-        // -------------------------------------------------------------------------
         // Account Info
-        // -------------------------------------------------------------------------
         private String playerId;   // UUID generated at connection time
         private String username;   // Display name, stored in MongoDB
         private String password;   // Plain text password, stored in MongoDB
 
-        // -------------------------------------------------------------------------
         // Game Statistics — persisted in MongoDB users collection
-        // -------------------------------------------------------------------------
         private int wins;
         private int losses;
         private int matchesPlayed; // stored explicitly, not derived, for clean DB queries
         private double winRate;    // stored for fast leaderboard sorting (recalculated on each update)
 
-        // -------------------------------------------------------------------------
         // Lobby State — runtime only, not stored in MongoDB
-        // -------------------------------------------------------------------------
         private int currentLobbyID = -1; // -1 = not in any lobby
         private boolean isHost = false;
 
-        // -------------------------------------------------------------------------
         // Network — runtime only, not stored in MongoDB
-        // -------------------------------------------------------------------------
         private Socket socket;
         private PrintWriter out;
         private BufferedReader in;
 
-        // -------------------------------------------------------------------------
         // Constructors
-        // -------------------------------------------------------------------------
 
         /**
          * No-arg constructor.
@@ -83,9 +73,7 @@ public class Player {
             }
         }
 
-        // -------------------------------------------------------------------------
         // Network
-        // -------------------------------------------------------------------------
 
         /**
          * Sends a message to this player over their socket connection.
@@ -99,9 +87,7 @@ public class Player {
             }
         }
 
-        // -------------------------------------------------------------------------
         // Account Getters & Setters
-        // -------------------------------------------------------------------------
 
         public String getPlayerId() {
             return playerId;
@@ -127,9 +113,7 @@ public class Player {
             this.password = newPassword;
         }
 
-        // -------------------------------------------------------------------------
         // Game Stats Getters & Setters
-        // -------------------------------------------------------------------------
 
         public int getWins() {
             return wins;
@@ -185,9 +169,7 @@ public class Player {
             winRate = (matchesPlayed > 0) ? (double) wins / matchesPlayed : 0.0;
         }
 
-        // -------------------------------------------------------------------------
         // Network
-        // -------------------------------------------------------------------------
 
         /**
          * Sends a message to this player over their socket connection.
@@ -201,9 +183,7 @@ public class Player {
             }
         }
 
-        // -------------------------------------------------------------------------
         // Account Getters & Setters
-        // -------------------------------------------------------------------------
 
         public String getPlayerId() { return playerId; }
         public void setPlayerId(String playerId) { this.playerId = playerId; }
@@ -214,9 +194,7 @@ public class Player {
         public String getPassword() { return password; }
         public void setPassword(String newPassword) { this.password = newPassword; }
 
-        // -------------------------------------------------------------------------
         // Game Stats Getters & Setters
-        // -------------------------------------------------------------------------
 
         public int getWins() { return wins; }
         public void setWins(int wins) { this.wins = wins; }
@@ -254,9 +232,7 @@ public class Player {
 
     }
 
-    // -------------------------------------------------------------------------
     // Lobby State Getters & Setters
-    // -------------------------------------------------------------------------
 
     public int getCurrentLobbyID() { return currentLobbyID; }
     public void setCurrentLobbyID(int lobbyID) { this.currentLobbyID = lobbyID; }
@@ -270,17 +246,13 @@ public class Player {
      */
     public boolean isInLobby() { return currentLobbyID != -1; }
 
-    // -------------------------------------------------------------------------
     // Network Getters
-    // -------------------------------------------------------------------------
 
     public Socket getSocket() { return socket; }
     public PrintWriter getOut() { return out; }
     public BufferedReader getIn() { return in; }
 
-    // -------------------------------------------------------------------------
     // Utility
-    // -------------------------------------------------------------------------
 
     /**
      * Formatted string for UI display.

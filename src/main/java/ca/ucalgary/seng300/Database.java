@@ -32,9 +32,7 @@ public class Database {
     private static final String USERS_COLLECTION = "users";
     private static final String MATCHES_COLLECTION = "matches";
 
-    // -------------------------------------------------------------------------
     // Constructor
-    // -------------------------------------------------------------------------
 
     /**
      * Creates a Database instance and connects to MongoDB.
@@ -53,9 +51,7 @@ public class Database {
         System.out.println("[Database] Connected to MongoDB: " + DATABASE_NAME);
     }
 
-    // -------------------------------------------------------------------------
     // User Account Methods
-    // -------------------------------------------------------------------------
 
     /**
      * Registers a new user account.
@@ -249,9 +245,7 @@ public class Database {
         return true;
     }
 
-    // -------------------------------------------------------------------------
     // Match History Methods
-    // -------------------------------------------------------------------------
 
     /**
      * Records a completed match in the matches collection.
@@ -290,9 +284,7 @@ public class Database {
         return history;
     }
 
-    // -------------------------------------------------------------------------
     // Connection Management
-    // -------------------------------------------------------------------------
 
     /**
      * Closes the MongoDB connection cleanly.
@@ -305,9 +297,7 @@ public class Database {
         }
     }
 
-    // -------------------------------------------------------------------------
     // Private Helpers
-    // -------------------------------------------------------------------------
 
     /**
      * Safely retrieves an integer field from a BSON Document.

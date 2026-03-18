@@ -53,4 +53,24 @@ public class Database {
         System.out.println("[Database] Connected to MongoDB: " + DATABASE_NAME);
     }
 
+    // -------------------------------------------------------------------------
+    // User Account Methods
+    // -------------------------------------------------------------------------
+
+    /**
+     * Registers a new user account.
+     * Stores password as plain text.
+     *
+     * @param username desired username
+     * @param password plain text password
+     * @return true if registration succeeded, false if username already exists
+     */
+    public boolean registerUser(String username, String password) {
+        // Check if username already exists
+        Document existing = usersCollection.find(Filters.eq("username", username)).first();
+        if (existing != null) {
+            System.out.println("[Database] Registration failed - username already exists: " + username);
+            return false;
+        }
+    }
 }

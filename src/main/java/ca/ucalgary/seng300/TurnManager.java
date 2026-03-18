@@ -23,7 +23,7 @@ public class TurnManager {
         this.currentTurnIndex = 0; //start at 0 to track players turn
         this.turnNumber = 0;
     }
-    
+
     /**
      *
      * @return the username of whoever's turn it is
@@ -63,16 +63,97 @@ public class TurnManager {
      * Reset back to the first player, used at the start of a game
      */
     public void resetTurns(){
-
+        currentTurnIndex = 0;
+        turnNumber = 0;
+        System.out.println("[TurnManager] Turns reset. Starting with " + getCurrentPlayer());
     }
-
 
     /**
-     *
+     * Simple getter
      * @return the integer value of how many turns have passed
      */
-
     public int getTurnNumber(){
-
+        return turnNumber;
     }
+
+
+    // additonal getters to support the game state
+    /**
+     * Getter for the current turn index (position in player order)
+     * @return Current index in player order
+     */
+    public int getCurrentTurnIndex() {
+        return currentTurnIndex;
+    }
+
+    /**
+     * Get the complete player order
+     * @return List of player usernames in turn order
+     */
+    public List<String> getPlayerOrder() {
+        return new ArrayList<>(playerOrder);
+    }
+
+    /**
+     * Get the lobby ID this turn manager belongs to
+     * @return Lobby ID
+     */
+    public int getLobbyID() {
+        return lobbyID;
+    }
+
+    /**
+     * Get the game state this turn manager is managing
+     * @return GameState object
+     */
+    public GameState getGameState() {
+        return gameState;
+    }
+
+    /**
+     * Set a new player order that is passed as a parameter, for if there is a game restart or player changes
+     * @param players New player order
+     */
+    public void setPlayerOrder(List<String> players) {
+        this.playerOrder = new ArrayList<>(players);
+        this.currentTurnIndex = 0;
+        this.turnNumber = 0;
+    }
+
+    /**
+     * Remove a player from the turn order if they disconnect or something
+     * @param username Player to remove
+     * @return true if player was removed, false if not found
+     */
+    public boolean removePlayer(String username) {
+        boolean removed = playerOrder.remove(username);
+
+        if (removed) { //make sure it was successfully removed
+            // Adjust current turn index if needed
+            if (currentTurnIndex >= playerOrder.size() && !playerOrder.isEmpty()) {
+                currentTurnIndex = 0;
+            }
+            System.out.println("[TurnManager] Removed player: " + username);
+        }
+
+        return removed;
+    }
+
+    /**
+     * Get number of players in the turn order
+     * @return Player count
+     */
+    public int getPlayerCount() {
+        return playerOrder.size();
+    }
+
+    @Override
+    /**
+     * For debugging and testing purposes
+     */
+    public String toString() {
+        return String.format("TurnManager[Lobby: %d, Current: %s, Turn: %d, Players: %d]",
+                lobbyID, getCurrentPlayer(), turnNumber, playerOrder.size());
+    }
+
 }

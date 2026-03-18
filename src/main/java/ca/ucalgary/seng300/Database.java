@@ -86,4 +86,30 @@ public class Database {
         return true;
     }
 
+    /**
+     * Authenticates a user by checking username and password match.
+     *
+     * @param username the username to check
+     * @param password the plain text password to verify
+     * @return true if credentials are valid
+     */
+    public boolean authenticateUser(String username, String password) {
+        Document user = usersCollection.find(
+                Filters.and(
+                        Filters.eq("username", username),
+                        Filters.eq("password", password)
+                )
+        ).first();
+
+        if (user != null) {
+            System.out.println("[Database] Authentication success: " + username);
+            return true;
+        }
+
+        System.out.println("[Database] Authentication failed: " + username);
+        return false;
+    }
+
+
+
 }

@@ -74,12 +74,12 @@ public class Database {
         }
 
         Document newUser = new Document()
-                .append("username",     username)
-                .append("password",     password)
-                .append("wins",         0)
-                .append("losses",       0)
+                .append("username", username)
+                .append("password", password)
+                .append("wins", 0)
+                .append("losses", 0)
                 .append("matchesPlayed", 0)
-                .append("winRate",      0.0);
+                .append("winRate", 0.0);
 
         usersCollection.insertOne(newUser);
         System.out.println("[Database] Registered new user: " + username);
@@ -149,8 +149,8 @@ public class Database {
             return;
         }
 
-        int wins          = getIntSafe(user, "wins")          + (won ? 1 : 0);
-        int losses        = getIntSafe(user, "losses")        + (won ? 0 : 1);
+        int wins          = getIntSafe(user, "wins") + (won ? 1 : 0);
+        int losses        = getIntSafe(user, "losses") + (won ? 0 : 1);
         int matchesPlayed = getIntSafe(user, "matchesPlayed") + 1;
         double winRate    = (matchesPlayed > 0) ? (double) wins / matchesPlayed : 0.0;
 
@@ -170,7 +170,60 @@ public class Database {
                 + " | WinRate: " + String.format("%.2f", winRate * 100) + "%");
     }
 
+    /**
+     * Returns the top players for the leaderboard, sorted by wins descending,
+     * then winRate descending, then matchesPlayed descending.
+     *
+     * @param limit max number of players to return (e.g. top 10)
+     * @return list of Player objects in leaderboard order
+     */
+    public List<Player> getLeaderboard(int limit) {
+        List<Player> leaderboard = new ArrayList<>();
 
+        FindIterable<Document> results = usersCollection
+                .find()
+                .sort(Sorts.orderBy(
+                        Sorts.descending("wins"),
+                        Sorts.descending("winRate"),
+                        Sorts.descending("matchesPlayed")
+                ))
+                .limit(limit);
+
+        for (Document doc : results) {
+            Player player = new Player();
+            player.setUsername(doc.getString("username"));
+            player.setPassword(doc.getString("password"));
+            player.setWins(   getIntSafe(doc, "wins"));
+            player.setLosses( getIntSafe(doc, "losses"));
+            leaderboard.add(player);
+        }
+
+        return leaderboard;
+    }
+
+    /**
+     * Updates a user's username. Checks that the new username is not taken.
+     *
+     * @param oldUsername current username
+     * @param newUsername desired new username
+     * @return true if update succeeded, false if newUsername is already taken
+     */
+    public boolean updateUsername(String oldUsername, String newUsername) {
+        // Check new username isn't already taken
+        Document conflict = usersCollection.find(Filters.eq("username", newUsername)).first();
+        if (conflict != null) {
+            System.out.println("[Database] updateUsername failed - " + newUsername + " already taken");
+            return false;
+        }
+
+        usersCollection.updateOne(
+                Filters.eq("username", oldUsername),
+                Updates.set("username", newUsername)
+        );
+
+        System.out.println("[Database] Username updated: " + oldUsername + " -> " + newUsername);
+        return true;
+    }
 
 
 }

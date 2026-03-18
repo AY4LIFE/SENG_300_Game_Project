@@ -28,8 +28,29 @@ public class Database {
 
     // Connection string - update host/port if needed
     private static final String CONNECTION_STRING = "mongodb://localhost:27017";
-    private static final String DATABASE_NAME     = "seng300_platform";
-    private static final String USERS_COLLECTION  = "users";
+    private static final String DATABASE_NAME = "seng300_platform";
+    private static final String USERS_COLLECTION = "users";
     private static final String MATCHES_COLLECTION = "matches";
+
+    // -------------------------------------------------------------------------
+    // Constructor
+    // -------------------------------------------------------------------------
+
+    /**
+     * Creates a Database instance and connects to MongoDB.
+     * Called by CentralServer on startup.
+     */
+    public Database() {
+        mongoClient = MongoClients.create(CONNECTION_STRING);
+        database = mongoClient.getDatabase(DATABASE_NAME);
+        usersCollection = database.getCollection(USERS_COLLECTION);
+        matchesCollection = database.getCollection(MATCHES_COLLECTION);
+
+        // Create unique index on username so duplicates are rejected at DB level
+        usersCollection.createIndex(Indexes.ascending("username"),
+                new IndexOptions().unique(true));
+
+        System.out.println("[Database] Connected to MongoDB: " + DATABASE_NAME);
+    }
 
 }

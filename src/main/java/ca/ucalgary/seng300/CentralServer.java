@@ -1,5 +1,7 @@
 package ca.ucalgary.seng300;
+import java.io.IOException;
 import java.net.ServerSocket;
+import java.net.Socket;
 import java.util.List;
 import java.util.ArrayList;
 
@@ -13,26 +15,51 @@ public class CentralServer {
 
 //    private Database database;
 //    private LobbyManager lobbyManager;
-//    private List<ClientHandler> connectedClients;
+     private List<ClientHandler> connectedClients;
 //    private MatchmakingQueue matchmakingQueue;
 //    private TurnManager turnManager;
-
 
 
     /**
      * Starts the server and begins listening for connections
      */
-    public void startServer(){}
+    public void startServer(){
+
+        try{
+            serverSocket = new ServerSocket(PORT);
+            System.out.println("Server started on port \" + PORT");
+            acceptConnections();
+        }catch (IOException e){
+            e.printStackTrace();
+        }
+
+    }
 
     /**
      * Closes the server and stops listening for connections
      */
-    public void closeServer() {}
+    public void closeServer() {
+
+    }
 
     /**
      * Accepts incoming client connections and assigns them a ClientHandler
      */
-    public void acceptConnections() {}
+    public void acceptConnections() {
+
+        while (true){
+            try {
+                Socket clientSocket = serverSocket.accept(); //waits for a client
+                ClientHandler handler = new ClientHandler(clientSocket);
+                connectedClients.add(handler);
+                new Thread(handler).start(); // run each client on its own thread
+
+            }catch (IOException e){
+                e.printStackTrace();
+            }
+        }
+
+    }
 
     /**
      * Gets the ip for the server

@@ -226,4 +226,97 @@ public class Database {
     }
 
 
+    /**
+     * Updates a user's password.
+     *
+     * @param username    the user whose password to change
+     * @param newPassword the new plain text password
+     * @return true if the user was found and updated
+     */
+    public boolean updatePassword(String username, String newPassword) {
+        Document user = usersCollection.find(Filters.eq("username", username)).first();
+        if (user == null) {
+            System.out.println("[Database] updatePassword - user not found: " + username);
+            return false;
+        }
+
+        usersCollection.updateOne(
+                Filters.eq("username", username),
+                Updates.set("password", newPassword)
+        );
+
+        System.out.println("[Database] Password updated for: " + username);
+        return true;
+    }
+
+    // -------------------------------------------------------------------------
+    // Match History Methods
+    // -------------------------------------------------------------------------
+
+    /**
+     * Records a completed match in the matches collection.
+     * Called by CentralServer when a game ends.
+     *
+     * @param players   list of usernames who played
+     * @param winner    username of the winner
+     * @param gameType  e.g. "TicTacToe" or "ConnectFour"
+     * @param lobbyID   the lobby ID the game took place in
+     */
+    public void recordMatch(List<String> players, String winner, String gameType, int lobbyID) {
+        Document match = new Document()
+                .append("players", players)
+                .append("winner", winner)
+                .append("gameType", gameType)
+                .append("lobbyID", lobbyID)
+                .append("timestamp", new Date());
+
+        matchesCollection.insertOne(match);
+        System.out.println("[Database] Match recorded | Winner: " + winner
+                + " | Game: " + gameType + " | Lobby: " + lobbyID);
+    }
+
+    /**
+     * Retrieves match history for a specific player.
+     * Returns a list of raw Document objects - can be parsed by the calling class.
+     *
+     * @param username the player to look up match history for
+     * @return list of match documents involving this player
+     */
+    public List<Document> getMatchHistory(String username) {
+        List<Document> history = new ArrayList<>();
+        for (Document doc : matchesCollection.find(Filters.in("players", username))) {
+            history.add(doc);
+        }
+        return history;
+    }
+
+    // -------------------------------------------------------------------------
+    // Connection Management
+    // -------------------------------------------------------------------------
+
+    /**
+     * Closes the MongoDB connection cleanly.
+     * Called by CentralServer on shutdown.
+     */
+    public void close() {
+        if (mongoClient != null) {
+            mongoClient.close();
+            System.out.println("[Database] MongoDB connection closed.");
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // Private Helpers
+    // -------------------------------------------------------------------------
+
+    /**
+     * Safely retrieves an integer field from a BSON Document.
+     * MongoDB may store numbers as Integer or Long - this handles both.
+     */
+    private int getIntSafe(Document doc, String key) {
+        Object val = doc.get(key);
+        if (val instanceof Integer) return (Integer) val;
+        if (val instanceof Long)    return ((Long) val).intValue();
+        return 0;
+    }
 }

@@ -8,7 +8,13 @@ public class CentralServer {
     private ServerSocket serverSocket;
 
 
-
+    public void starServer(){}
+    public void closeServer() {}
+    public void acceptConnections() {}
+    public String getServerIP() { return "";}
+    public void lobbyUpdate() {}
+    public void displayServerStatus() {}
+    public void processMatchmakingQueue() {}
 
 
 

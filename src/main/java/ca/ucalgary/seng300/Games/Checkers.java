@@ -11,7 +11,7 @@ public class Checkers implements IGame {
     private Checkerboard checkerboard;
     private boolean gameOver;
     private int currentPlayer; // TODO: Change to String (username)
-    private String winner; // TODO: Add to methods
+    private String winnerUsername; // TODO: Add to methods
     private Scanner scanner;
 
     public Checkers() {
@@ -21,6 +21,7 @@ public class Checkers implements IGame {
         scanner = new Scanner(System.in);
     }
 
+    @Override
     public void startGame() {
         while (true) {
             checkerboard.printBoard();
@@ -48,10 +49,15 @@ public class Checkers implements IGame {
 
                 int winner = checkerboard.checkWin(); // Checks if there is already declared a winner
                 if (winner != checkerboard.EMPTY){
-                    if (winner == checkerboard.BLACK)
-                        System.out.println("\nBLACK Wins!!!");
-                    else
-                        System.out.println("\nRED Wins!!!");
+                    if (winner == checkerboard.BLACK) {
+                        // set winnerUsername to BLACK
+                        System.out.println("\nBLACK Wins!!!"); // TODO: Possibly delete later
+                    }
+                    else {
+                        // set winnerUsername to RED
+                        System.out.println("\nRED Wins!!!"); // TODO: Possible delete later
+                    }
+                    gameOver = true;
                     break;
                 }
                 // If there isn't, switch turns
@@ -69,13 +75,11 @@ public class Checkers implements IGame {
 
     @Override
     public Boolean isGameOver() {
-        // TODO
-        return null;
+        return gameOver;
     }
 
     @Override
     public String getWinner() {
-        // TODO
-        return "";
+        return winnerUsername;
     }
 }

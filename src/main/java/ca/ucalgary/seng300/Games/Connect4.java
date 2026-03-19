@@ -97,7 +97,7 @@ public class Connect4 implements IGame {
     // Check if the most recent move cause someone to win
     public static boolean checkWinner(int Starting_Row, int Starting_Col) {
         // Use the most recent move and helper function countMatchingTokens() to see if the move has won the game
-        int[][] Offsets = { // Make the following negeative to go in the opposite direction
+        int[][] Offsets = { // Make the following negative to go in the opposite direction
                 {0, 1}, // Horizontally <- ->
                 {1, 0}, // Vertically ^ V
                 {1, 1}, // Diagonally \
@@ -180,10 +180,9 @@ public class Connect4 implements IGame {
         while (!isGameOver()) {
             printBoard();
             dropToken();
-            Boolean Winner =  checkWinner(Most_Recent_Move[0], Most_Recent_Move[1]);
-            Boolean Tie = checkforTies();
-            if (Winner)
-            {
+            boolean Winner =  checkWinner(Most_Recent_Move[0], Most_Recent_Move[1]);
+            boolean Tie = checkforTies();
+            if (Winner) {
                 printBoard();
                 System.out.println("The winner is: " + Current_Player);
                 if (Current_Player.equals("🔴")) {
@@ -196,8 +195,7 @@ public class Connect4 implements IGame {
                 Game_Over_Status = true;
                 break;
             }
-            else if (Tie)
-            {
+            else if (Tie) {
                 printBoard();
                 System.out.println("Tie game!");
                 Ties++;

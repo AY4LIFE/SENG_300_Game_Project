@@ -12,6 +12,7 @@ public class Checkers implements IGame {
     private boolean gameOver;
     private int currentPlayer; // TODO: Change to String (username)
     private String winnerUsername; // TODO: Add to methods
+    private boolean appliedMove;
     private Scanner scanner;
 
     public Checkers() {
@@ -44,12 +45,11 @@ public class Checkers implements IGame {
             System.out.print("Enter end col: ");
             int endCol = scanner.nextInt();
 
-            boolean moved = checkerboard.movePiece(startRow, startCol, endRow, endCol, currentPlayer);// Validate the move
-            if (moved) {
-
+            appliedMove = checkerboard.movePiece(startRow, startCol, endRow, endCol, currentPlayer);// Validate the move
+            if (appliedMove) {
                 int winner = checkerboard.checkWin(); // Checks if there is already declared a winner
-                if (winner != checkerboard.EMPTY){
-                    if (winner == checkerboard.BLACK) {
+                if (winner != Checkerboard.EMPTY){
+                    if (winner == Checkerboard.BLACK) {
                         // set winnerUsername to BLACK
                         System.out.println("\nBLACK Wins!!!"); // TODO: Possibly delete later
                     }
@@ -69,8 +69,7 @@ public class Checkers implements IGame {
 
     @Override
     public Boolean applyMove() {
-        // TODO
-        return null;
+        return appliedMove;
     }
 
     @Override

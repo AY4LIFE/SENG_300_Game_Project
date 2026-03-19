@@ -42,7 +42,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1000.0" style="-fx-background-color: #606060;;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1000.0" style="-fx-background-color: #606060;;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1">
    <top>
       <HBox alignment="CENTER_LEFT" prefHeight="80.0" prefWidth="600.0" spacing="20.0" style="-fx-background-color: #1a1a1a;; -fx-padding: 10 30 10 30;;" BorderPane.alignment="CENTER">
          <children>
@@ -69,7 +69,7 @@
       </HBox>
    </top>
    <center>
-      <VBox alignment="CENTER" prefHeight="200.0" spacing="30.0" style="-fx-background-color: #505050;" BorderPane.alignment="CENTER">
+      <VBox alignment="CENTER" prefHeight="200.0" spacing="30.0" style="-fx-background-color: #303030;" BorderPane.alignment="CENTER">
          <children>
             <Label alignment="CENTER" prefHeight="121.0" prefWidth="515.0" style="-fx-text-fill: #ff7aa8; -fx-font-size: 36; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Unpaid Interns Game Page">
                <font>

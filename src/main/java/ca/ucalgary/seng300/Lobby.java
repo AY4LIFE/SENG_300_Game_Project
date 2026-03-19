@@ -84,7 +84,7 @@ public class Lobby {
         boolean removed = players.remove(username);
         if(removed) {
             currentPlayerCount--;
-            if (isFull()) {
+            if (status==LobbyStatus.FULL) {
                 this.status = LobbyStatus.WAITING;
             }
         }
@@ -111,6 +111,19 @@ public class Lobby {
             return true;
         }
         return false;
+    }
+
+    @Override
+    public String toString(){
+        return "LobbyID: " + LobbyID +
+                ", LobbyName: " + LobbyName +
+                ", hostUsername: " + hostUsername +
+                ", Players: " + players +
+                ", Max Players: " + maxPlayers +
+                ", Number of Players: " + currentPlayerCount +
+                ", Is Started: " + isStarted +
+                ", status: " + status +
+                ", Is Private: " + isPrivate;
     }
 
 }

@@ -15,7 +15,7 @@ public class CentralServer {
 
 //    private Database database;
 //    private LobbyManager lobbyManager;
-     private List<ClientHandler> connectedClients;
+      private List<ClientHandler> connectedClients;
 //    private MatchmakingQueue matchmakingQueue;
 //    private TurnManager turnManager;
 
@@ -27,7 +27,7 @@ public class CentralServer {
 
         try{
             serverSocket = new ServerSocket(PORT);
-            System.out.println("Server started on port \" + PORT");
+            System.out.println("Server started on port " + PORT);
             acceptConnections();
         }catch (IOException e){
             e.printStackTrace();
@@ -36,11 +36,19 @@ public class CentralServer {
     }
 
     /**
-     * Closes the server and stops listening for connections
+     * loses the server and stops listening for connections
      */
     public void closeServer() {
-
+        try {
+            if (serverSocket != null && !serverSocket.isClosed()){
+                serverSocket.close();
+                System.out.println("Server Closed");
+            }
+        }catch (IOException e){
+            e.printStackTrace();
+        }
     }
+
 
     /**
      * Accepts incoming client connections and assigns them a ClientHandler
@@ -65,12 +73,16 @@ public class CentralServer {
      * Gets the ip for the server
      * @return serverIP as a string
      */
-    public String getServerIP() { return "";}
+    public String getServerIP() {
+        return serverIP;
+    }
 
     /**
      * Updates the lobby list
      */
-    public void lobbyUpdate() {}
+    public void lobbyUpdate() {
+
+    }
 
     /**
      * Shows all connected players,lobbies etc

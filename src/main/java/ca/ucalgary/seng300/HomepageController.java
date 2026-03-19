@@ -5,7 +5,7 @@ import javafx.scene.control.Button;
 
 import java.awt.event.*;
 
-public class HomepageController {
+public class HomepageController extends BaseController {
 
     @FXML
     private Button Connect4Button;
@@ -30,46 +30,6 @@ public class HomepageController {
 
     @FXML
     private Button ViewStatsButton;
-
-    @FXML
-    void Connect4ButtonPressed(ActionEvent event) {
-
-    }
-
-    @FXML
-    void HowtoPlayButtonPressed(ActionEvent event) {
-
-    }
-
-    @FXML
-    void LeaderboardButtonPressed(ActionEvent event) {
-
-    }
-
-    @FXML
-    void LogoutButtonPressed(ActionEvent event) {
-
-    }
-
-    @FXML
-    void ProfileButtonPressed(ActionEvent event) {
-
-    }
-
-    @FXML
-    void SettingsButtonPressed(ActionEvent event) {
-
-    }
-
-    @FXML
-    void TicTacToeButtonPressed(ActionEvent event) {
-
-    }
-
-    @FXML
-    void ViewStatsButtonPressed(ActionEvent event) {
-
-    }
 
 
 }

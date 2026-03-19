@@ -6,7 +6,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-import javafx.event.ActionEvent;
+import javafx.event.*;
 
 public class loginController extends BaseController {
 
@@ -15,16 +15,15 @@ public class loginController extends BaseController {
 
     // When the Create Account button is pressed an action will occur right now it's set to close the app
     public void createAccountButtonOnAction(ActionEvent event){
-        Stage stage = (Stage) createAccountButton.getScene().getWindow();
-        stage.close();
+        screenManager.switchTo("Homepage");
     }
 
     @FXML
     private Button loginButton;
     // When the Login button is pressed an action will occur right not it's set to close the app
+
     public void loginButtonOnAction(ActionEvent event){
-        Stage stage = (Stage) loginButton.getScene().getWindow();
-        stage.close();
+        screenManager.switchTo("Homepage");
     }
 
     @FXML

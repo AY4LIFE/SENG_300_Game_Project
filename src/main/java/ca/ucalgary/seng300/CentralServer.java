@@ -13,18 +13,17 @@ public class CentralServer {
 
     // Classes haven't been made yet
 
-//    private Database database;
-//    private LobbyManager lobbyManager;
-      private List<ClientHandler> connectedClients;
-//    private MatchmakingQueue matchmakingQueue;
-//    private TurnManager turnManager;
+    private Database database;
+    private LobbyManager lobbyManager;
+    private List<ClientHandler> connectedClients;
+    private MatchmakingQueue matchmakingQueue;
+    private TurnManager turnManager;
 
 
     /**
      * Starts the server and begins listening for connections
      */
     public void startServer(){
-
         try{
             serverSocket = new ServerSocket(PORT);
             System.out.println("Server started on port " + PORT);
@@ -32,7 +31,6 @@ public class CentralServer {
         }catch (IOException e){
             e.printStackTrace();
         }
-
     }
 
     /**
@@ -54,7 +52,6 @@ public class CentralServer {
      * Accepts incoming client connections and assigns them a ClientHandler
      */
     public void acceptConnections() {
-
         while (true){
             try {
                 Socket clientSocket = serverSocket.accept(); //waits for a client
@@ -66,7 +63,6 @@ public class CentralServer {
                 e.printStackTrace();
             }
         }
-
     }
 
     /**
@@ -87,15 +83,22 @@ public class CentralServer {
     /**
      * Shows all connected players,lobbies etc
      */
-    public void displayServerStatus() {}
+    public void displayServerStatus() {
+        System.out.println("=== Server Status ===");
+        System.out.println("Server IP: " + serverIP);
+        System.out.println("Port: " + PORT);
+        System.out.println("Connected clients: " + connectedClients.size());
+        // TODO: display active lobbies when LobbyManager is ready
+        // TODO: display matchmaking queue size when MatchmakingQueue is ready
+    }
 
     /**
      * Matches players in queue based on their stats
      */
-    public void processMatchmakingQueue() {}
-
-
-
-
+    public void processMatchmakingQueue() {
+        // TODO: process matchmaking queue using MatchmakingQueue
+        // TODO: match players based on stats from Database
+        // TODO: create lobby using LobbyManager when match is found
+    }
 
 }

@@ -82,7 +82,7 @@ public class Connect4 implements IGame {
                 }
             }
         }
-        return true; // If it makes if here it's gone through the entire array and found no empty spaces, it is a tie
+        return true; // If it makes it here it's gone through the entire array and found no empty spaces, it is a tie
     }
     // Check for a columns available space
     public static boolean columnAvailableSpace(int Col) {
@@ -186,6 +186,13 @@ public class Connect4 implements IGame {
             {
                 printBoard();
                 System.out.println("The winner is: " + Current_Player);
+                if (Current_Player.equals("🔴")) {
+                    Player_1_Wins++;
+                    Player_2_Losses++;
+                } else {
+                    Player_1_Losses++;
+                    Player_2_Wins++;
+                }
                 Game_Over_Status = true;
                 break;
             }
@@ -193,6 +200,7 @@ public class Connect4 implements IGame {
             {
                 printBoard();
                 System.out.println("Tie game!");
+                Ties++;
                 Game_Over_Status = true;
                 break;
             }

@@ -64,4 +64,53 @@ public class Lobby {
     public boolean isFull() {
         return players.size() == maxPlayers;
     }
+
+    public boolean addPlayer(String username){
+        if(isFull() || isStarted()){
+            return false;
+        }
+        if (players.contains(username)){
+            return false;
+        }
+        players.add(username);
+        currentPlayerCount++;
+        if(isFull()){
+            this.status = LobbyStatus.FULL;
+        }
+        return true;
+    }
+
+    public boolean removePlayer(String username){
+        boolean removed = players.remove(username);
+        if(removed) {
+            currentPlayerCount--;
+            if (isFull()) {
+                this.status = LobbyStatus.WAITING;
+            }
+        }
+        return removed;
+    }
+
+    public void setStarted(boolean started){
+        this.isStarted = started;
+        if(started){
+            this.status = LobbyStatus.IN_PROGRESS;
+        }
+    }
+
+    public void setStatus(LobbyStatus status){
+        this.status = status;
+    }
+
+    public void setPrivate(boolean isPrivate){
+        this.isPrivate = isPrivate;
+    }
+
+    public boolean isHost(String username){
+        if(hostUsername.equals(username)){
+            return true;
+        }
+        return false;
+    }
+
 }

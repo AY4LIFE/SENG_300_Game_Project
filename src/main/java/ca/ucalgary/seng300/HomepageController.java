@@ -1,9 +1,8 @@
 package ca.ucalgary.seng300;
 
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-
-import java.awt.event.*;
 
 public class HomepageController extends BaseController {
 
@@ -31,5 +30,44 @@ public class HomepageController extends BaseController {
     @FXML
     private Button ViewStatsButton;
 
+    @FXML
+    void Connect4ButtonPressed(ActionEvent event) {
+
+    }
+
+    @FXML
+    void HowtoPlayButtonPressed(ActionEvent event) {
+
+    }
+
+    @FXML
+    void LeaderboardButtonPressed(ActionEvent event) {
+
+    }
+
+    @FXML
+    void LogoutButtonPressed(ActionEvent event) {
+
+    }
+
+    @FXML
+    void ProfileButtonPressed(ActionEvent event) {
+
+    }
+
+    @FXML
+    void SettingsButtonPressed(ActionEvent event) {
+
+    }
+
+    @FXML
+    void TicTacToeButtonPressed(ActionEvent event) {
+
+    }
+
+    @FXML
+    void ViewStatsButtonPressed(ActionEvent event) {
+
+    }
 
 }

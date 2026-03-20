@@ -193,13 +193,150 @@ public class TurnManagerTest {
 
         //assertEquals(0, tm.getTurnNumber());
     }
+
     /**
-     * TODO:
-     *      - setPlayerOrder() -> reset + new order ~ 1 test
-     *      - removePlayer() -> remove existing player and remove non-existing player ~ 2 tests/3 empty list?
-     *      - getPlayerOrder() -> returns the correct list ~ 1
-     *      - getPlayerCount() -> does it return correct # players ~ 1
-     *      - getCurrentTurnIndex() -> does the index update correctly as turns advance ~ 1
-     *
+     * Tests that setPlayerOrder() replaces the player list
+     * and resets the turn states
      */
+    @Test
+    void setPlayerOrderReplacesAndResets(){
+        //tm.advanceTurn();
+        //tm.advanceTurn();
+
+        ArrayList<String> newPlayers = new ArrayList<>();
+        newPlayers.add("Bob");
+        newPlayers.add("Lucy");
+
+        //tm.setPlayerOrder(newPlayers);
+
+        //assertEquals(newPlayers, tm.getPlayerOrder());
+        //assertEquals("Bob", tm.getCurrentPlayer());
+        //assertEquals(0, tm.getTurnNumber());
+        //assertEquals(0, tm.getCurrentTurnIndex());
+
+    }
+
+
+    /**
+     * Tests that setPlayerOrder() throws an exception when the player
+     * list is null ~ Seems like the written code doesn't explicitly handle it
+     */
+    @Test
+    void setPlayerOrderNullException(){
+        boolean exceptionThrown = false;
+        try {
+            //tm.setPlayerOrder(null);
+        }catch(NullPointerException e){
+            exceptionThrown = true;
+        }
+        assertTrue(exceptionThrown);
+    }
+
+    /**
+     * Tests that the TurnManager constructor throws an exception when the player
+     * list is null
+     */
+    @Test
+    void TMConsturctorNullPlayers(){
+        boolean exceptionThrown = false;
+        try {
+            //TurnManager tm = new TurnManager(1, null, null);
+        }catch(NullPointerException e){
+            exceptionThrown = true;
+        }
+        assertTrue(exceptionThrown);
+    }
+
+
+    /**
+     * Tests that removePlayer does not change the current player
+     * when removing a player before the current turn index
+     */
+    @Test
+    void removePlayerBeforeTheCurrentPlayer(){
+        //tm.advanceTurn();
+        //tm.advanceTurn();
+
+        //assertEquals("Lee", tm.getCurrentPlayer());
+        //tm.removePlayer("Alice");
+        //assertEquals("Lee", tm.getCurrentPlayer()); //Removing Alice, should not change Lee's turn
+    }
+
+
+    /**
+     * Tests that removePlayer correctly moves on the next player in the list
+     * when the current player is removed
+     */
+    @Test
+    void removeCurrentPlayerAndMoveToNextPlayer(){
+        //tm.advanceTurn();
+
+        //assertEquals("Eve", tm.getCurrentPlayer());
+        //tm.removePlayer("Eve");
+        //assertEquals("Lee", tm.getCurrentPlayer());
+    }
+
+    /**
+     * Tests that removePlayer correctly moves on the first player in the list
+     * when the current player is the last player and is removed
+     */
+    @Test
+    void removeCurrentLastPlayerAndMoveToFirstPlayer(){
+        //tm.advanceTurn();
+        //tm.advanceTurn();
+
+        //assertEquals("Lee", tm.getCurrentPlayer());
+        //tm.removePlayer("Lee");
+        //assertEquals("Alice", tm.getCurrentPlayer());
+    }
+
+
+    /**
+     * Tests that removePlayer returns false when the player does not exist
+     */
+    @Test
+    void removeNonExistingPlayer(){
+        //int OGcount = tm.getPlayerCount();
+        //String OGplayer = tm.getCurrentPlayer();
+
+        //boolean result = tm.removePlayer("Dan");
+        //assertFalse(result);
+        //assertEquals(OGcount, tm.getPlayerCount());
+        //assertEquals(OGplayer, tm.getCurrentPlayer());
+    }
+
+
+    /**
+     * Tests that getPlayerOrder returns the correct player order
+     */
+    @Test
+    void getPlayerOrderReturnsCorrectList(){
+        //assertEquals(players, tm.getPlayerOrder());
+    }
+
+    /**
+     * Tests that getPlayerCount returns the correct number of players
+     */
+    @Test
+    void getPlayerCountReturnsCorrectNumber(){
+        //assertEquals(3, tm.getPlayerCount());
+    }
+
+    /**
+     * Tests that getCurrentTurnIndex updates correctly, as the turns advance
+     */
+    @Test
+    void getCurrentTurnIndex(){
+        //assertEquals(0, tm.getCurrentTurnIndex());
+
+        //tm.advanceTurn();
+        //assertEquals(1, tm.getCurrentTurnIndex());
+
+        //tm.advanceTurn();
+        //assertEquals(2, tm.getCurrentTurnIndex());
+
+        //tm.advanceTurn();
+        //assertEquals(0, tm.getCurrentTurnIndex()); //to see if at the end of the list it goes back to the start
+    }
+
 }

@@ -15,11 +15,6 @@ public class ScreenManager {
     // The window the app runs in
     private Stage primaryStage;
 
-    // Used to send and receive messages from the server
-    // Placeholder: private ClientHandler clientHandler;
-
-    // Stores the current logged in player's info
-    // Placeholder: private Player currentPlayer;
 
     // Takes the main window so ScreenManager can swap screens on it
     public ScreenManager(Stage primaryStage) {
@@ -79,6 +74,12 @@ public class ScreenManager {
     // Returns the window —> used if a controller needs direct access to the stage
     public Stage getPrimaryStage() {
         return primaryStage; }
+
+    // Used to send and receive messages from the server
+    // Placeholder: private ClientHandler clientHandler;
+
+    // Stores the current logged in player's info
+    // Placeholder: private Player currentPlayer;
 
     // Uncomment these once platform team implements ClientHandler and Player
     // public ClientHandler getClientHandler() { return clientHandler; }

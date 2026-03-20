@@ -79,5 +79,11 @@ public class ScreenManager {
     // Returns the window —> used if a controller needs direct access to the stage
     public Stage getPrimaryStage() {
         return primaryStage; }
+
+    // Uncomment these once platform team implements ClientHandler and Player
+    // public ClientHandler getClientHandler() { return clientHandler; }
+    // public void setClientHandler(ClientHandler clientHandler) { this.clientHandler = clientHandler; }
+    // public Player getCurrentPlayer() { return currentPlayer; }
+    // public void setCurrentPlayer(Player currentPlayer) { this.currentPlayer = currentPlayer; }
 }
 

@@ -1,105 +1,128 @@
-🕹️The Checkers Game
+**🕹️The Checkers Game**
+
 A fully functional console-based Checkers game built in Java,featuring core 
 gameplay mechanics, rule enforcement, and a clean object-oriented design
 
-🚀Features
+**🚀Features**
 
-🎯 Core Gameplay
-8x8 checkers board
-Two-player gameplay (Black vs Red)
-Turn-based system
-Console input for moves (row/column format)
+**🎯 Core Gameplay**
 
-♟️ Piece Movement
-Diagonal movement only
-Black pieces move downward
-Red pieces move upward
-Move validation prevents:
-1) Moving out of bounds
-2) Moving opponent's pieces
-3) Moving into occupied spaces
-
-⚔️ Capturing System
-Diagonal capture (jump over opponent piece)
-Captured pieces are removed from the board
-Supports both:
-1) Forward capture (normal pieces)
-2) Backward Capture
-
-👑 King System
-Pieces are promoted to King when they reach the last row
-Kings can:
-1) Move diagonally forward and backward
-2) Capture in all diagonal directions
-
-Separate representation for:
-1) Black King
-2) Red King
-
-🧠 Game Logic & Validation
-Centralized move validation system (movePiece)
-Clean separation of:
-1) Game control logic (Checkers class)
-2) Board state and rules (Checkerboard class)
-Helper methods for clarity:
-1) isBlack()
-2) isRed()
-3) isKing()
-
-🏁 Win Detection
-A player wins if:
-1) The opponent has no pieces left,OR
-2) The opponent has no valid moves available
-Implemented using:
-1) checkWin()
-2) hasValidMove()
-
-🔍 Move Availability Detection
-Scans entire board to determine if a player can move
-Supports
-1) Normal moves
-2) capture moves
-3) King movement logic
-Prevents illegal capture (eg jumping over own piece)
-
-🖥️ Console Interface
-Board is displayed with coordinates
-Pieces represented as:
-i) b -> black
-ii) r -> red
-iii) . -> empty
-
-Prompts user for:
-1) Start row/column
-2) End row/column
-
-Displays:
-1) Invalid move messages
-2) Turn indicator
-3) Winner announcement
-
-🏗️ Project Structure
-
-Checkers.java -> Game loop, input handling, turn switching
-
-Checkerboard.java -> Board state, movement logic, win detection
-
-🧠 Design Highlights
-Uses 2D array (int[][]) to represent the board
-Encodes piece types using constraints
-
-EMPTY = 0
-BLACK = 1
-RED = 2
-BLACK_KING = 3
-RED_KING = 4
-
-Uses direction abstraction to reduce duplicated logic
-Separates game logic from presentation
+- 8x8 checkers board
+- Two-player gameplay (Black vs Red)
+- Turn-based system
+- Console input for moves (row/column format)
 
 
-📌 Future Improvements
+**♟️ Piece Movement**
+- Diagonal movement only
+- Black pieces move downward
+- Red pieces move upward
+- Move validation prevents:
+    1) Moving out of bounds
+    2) Moving opponent's pieces
+    3) Moving into occupied spaces
 
-🎨 GUI Version (JavaFX)
+**⚔️ Capturing System**
+- Diagonal capture (jump over opponent piece)
+- Captured pieces are removed from the board
+- Supports both:
+    1) Forward capture (normal pieces)
+    2) Backward Capture
 
-🌐 Multiplayer support
+
+
+
+**👑 King System**
+- Pieces are promoted to King when they reach the last row
+- Kings can:
+
+    1) Move diagonally forward and backward
+    2) Capture in all diagonal directions
+
+
+- Separate representation for:
+    1) Black King
+    2) Red King
+
+**🧠 Game Logic & Validation**
+- Centralized move validation system (movePiece)
+- Clean separation of:
+
+    1) Game control logic (Checkers class)
+    2) Board state and rules (Checkerboard class)
+
+- Helper methods for clarity:
+    1) isBlack()
+    2) isRed()
+    3) isKing()
+
+**🏁 Win Detection**
+
+- A player wins if:
+    1) The opponent has no pieces left,OR
+    2) The opponent has no valid moves available
+
+- Implemented using:
+    1) checkWin()
+    2) hasValidMove()
+
+**🔍 Move Availability Detection**
+
+- Scans entire board to determine if a player can move
+- Supports:
+    1) Normal moves
+    2) capture moves
+    3) King movement logic
+- Prevents illegal capture (eg jumping over own piece)
+
+**🖥️ Console Interface**
+- Board is displayed with coordinates
+- Pieces represented as:
+
+    1. b -> black
+    1. r -> red
+    1. . -> empty
+
+
+
+- Prompts user for:
+    1) Start row/column
+    2) End row/column
+
+
+- Displays:
+    1) Invalid move messages
+    2) Turn indicator
+    3) Winner announcement
+
+**🏗️ Project Structure**
+- Checkers.java -> Game loop, input handling, turn switching
+- Checkerboard.java -> Board state, movement logic, win detection
+
+
+**🧠 Design Highlights**
+- Uses 2D array (int[][]) to represent the board
+- Encodes piece types using constraints
+
+_EMPTY = 0_
+
+_BLACK = 1_
+
+_RED = 2_
+
+_BLACK_KING = 3_
+
+_RED_KING = 4_
+
+
+
+
+- Uses direction abstraction to reduce duplicated logic
+- Separates game logic from presentation
+
+
+
+**📌 Future Improvements**
+- 🎨 GUI Version (JavaFX)
+- 🌐 Multiplayer support
+

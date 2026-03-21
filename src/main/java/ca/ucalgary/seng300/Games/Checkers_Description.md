@@ -36,4 +36,21 @@ Separate representation for:
 1) Black King
 2) Red King
 
+🧠 Game Logic & Validation
+Centralized move validation system (movePiece)
+Clean separation of:
+1) Game control logic (Checkers class)
+2) Board state and rules (Checkerboard class)
+Helper methods for clarity:
+1) isBlack()
+2) isRed()
+3) isKing()
+
+🏁 Win Detection
+A player wins if:
+1) The opponent has no pieces left,OR
+2) The opponent has no valid moves available
+Implemented using:
+1) checkWin()
+2) hasValidMove()
 

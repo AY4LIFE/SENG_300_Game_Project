@@ -19,4 +19,21 @@ Move validation prevents:
 2) Moving opponent's pieces
 3) Moving into occupied spaces
 
+⚔️ Capturing System
+Diagonal capture (jump over opponent piece)
+Captured pieces are removed from the board
+Supports both:
+1) Forward capture (normal pieces)
+2) Backward Capture
+
+👑 King System
+Pieces are promoted to King when they reach the last row
+Kings can:
+1) Move diagonally forward and backward
+2) Capture in all diagonal directions
+
+Separate representation for:
+1) Black King
+2) Red King
+
 

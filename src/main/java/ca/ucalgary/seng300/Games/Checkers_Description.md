@@ -77,3 +77,29 @@ Displays:
 1) Invalid move messages
 2) Turn indicator
 3) Winner announcement
+
+🏗️ Project Structure
+
+Checkers.java -> Game loop, input handling, turn switching
+
+Checkerboard.java -> Board state, movement logic, win detection
+
+🧠 Design Highlights
+Uses 2D array (int[][]) to represent the board
+Encodes piece types using constraints
+
+EMPTY = 0
+BLACK = 1
+RED = 2
+BLACK_KING = 3
+RED_KING = 4
+
+Uses direction abstraction to reduce duplicated logic
+Separates game logic from presentation
+
+
+📌 Future Improvements
+
+🎨 GUI Version (JavaFX)
+
+🌐 Multiplayer support

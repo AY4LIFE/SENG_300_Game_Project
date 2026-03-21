@@ -54,3 +54,26 @@ Implemented using:
 1) checkWin()
 2) hasValidMove()
 
+🔍 Move Availability Detection
+Scans entire board to determine if a player can move
+Supports
+1) Normal moves
+2) capture moves
+3) King movement logic
+Prevents illegal capture (eg jumping over own piece)
+
+🖥️ Console Interface
+Board is displayed with coordinates
+Pieces represented as:
+i) b -> black
+ii) r -> red
+iii) . -> empty
+
+Prompts user for:
+1) Start row/column
+2) End row/column
+
+Displays:
+1) Invalid move messages
+2) Turn indicator
+3) Winner announcement

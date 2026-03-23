@@ -71,6 +71,21 @@ public class Checkerboard {
     }
 
     /**
+     * Determines if the start or end position of a piece is out of bounds.
+     *
+     * @param startRow the row where the piece starts
+     * @param startCol the column where the piece starts
+     * @param endRow the row where the piece ends
+     * @param endCol the column where the piece ends
+     */
+    public boolean outOfBounds(int startRow, int startCol, int endRow, int endCol) {
+        return startRow < 0 || startRow >= SIZE ||
+                startCol < 0 || startCol >= SIZE ||
+                endRow < 0 || endRow >= SIZE ||
+                endCol < 0 || endCol >= SIZE;
+    }
+
+    /**
      *
      * @param startRow is the starting Row of the pieces
      * @param startCol is the starting Column of the pieces
@@ -83,10 +98,7 @@ public class Checkerboard {
                              int endCol, int currentPlayer) {
 
         // 1) Check boundaries
-        if (startRow < 0 || startRow >= SIZE ||
-                startCol < 0 || startCol >= SIZE ||
-                endRow < 0 || endRow >= SIZE ||
-                endCol < 0 || endCol >= SIZE) {
+        if (outOfBounds(startRow, startCol, endRow, endCol)) {
             return false;
         }
         int piece = checkerboard[startRow][startCol];
@@ -191,7 +203,7 @@ public class Checkerboard {
 
     /**
      *
-     * @param player is the player whom you're checking if has valid moves
+     * @param player is the player whom you're checking has valid moves
      * @return whether the player has any valid moves left or not
      */
     public boolean hasValidMove(int player) {

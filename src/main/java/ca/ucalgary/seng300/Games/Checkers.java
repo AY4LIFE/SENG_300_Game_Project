@@ -2,7 +2,7 @@ package ca.ucalgary.seng300.Games;
 import java.util.Scanner;
 
 // TODO: Recode as needed
-// TODO: Need Player class to get username (for startGame and getWinner)
+// TODO: Need Player class to get username (for getWinner)
 
 /**
  * The Checkers class handles game loop logic, such as switching turns and declaring when the game is over.
@@ -10,8 +10,8 @@ import java.util.Scanner;
 public class Checkers implements IGame {
     private Checkerboard checkerboard;
     private boolean gameOver;
-    private int currentPlayer; // TODO: Change to String (username)
-    private String winnerUsername; // TODO: Add to methods
+    private int currentPlayer;
+    private String winnerUsername;
     private boolean appliedMove;
     private Scanner scanner;
 
@@ -24,7 +24,7 @@ public class Checkers implements IGame {
 
     @Override
     public void startGame() {
-        while (true) {
+        while (!gameOver) {
             checkerboard.printBoard();
             // Tell the player who is starting
             if (currentPlayer == Checkerboard.BLACK)
@@ -61,9 +61,13 @@ public class Checkers implements IGame {
                     break;
                 }
                 // If there isn't, switch turns
-                if (currentPlayer == Checkerboard.BLACK) currentPlayer = Checkerboard.RED;
-                else currentPlayer = Checkerboard.BLACK;
-            } else System.out.println("Invalid move"); // Also announce invalid move if necessary
+                if (currentPlayer == Checkerboard.BLACK)
+                    currentPlayer = Checkerboard.RED;
+                else
+                    currentPlayer = Checkerboard.BLACK;
+            }
+            else
+                System.out.println("Invalid move"); // Also announce invalid move if necessary
         }
     }
 

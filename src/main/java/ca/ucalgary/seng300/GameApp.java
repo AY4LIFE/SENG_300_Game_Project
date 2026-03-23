@@ -18,7 +18,7 @@ public class GameApp extends Application {
         primaryStage.setHeight(600);
 
         // Load the Login as the first screen the player sees
-        screenManager.switchTo("LoginScreen");
+        screenManager.switchTo("Profile");
     }
     public static void main(String[] args) {
         launch(args);

@@ -97,6 +97,33 @@ public class Checkerboard {
                 currentPlayer == RED && !isRed(piece);
     }
 
+    public boolean removePiece(int startRow, int startCol, int endRow, int endCol, int piece,
+                               int capturedRow, int capturedCol) {
+        checkerboard[endRow][endCol] = piece;
+        checkerboard[startRow][startCol] = EMPTY;
+        checkerboard[capturedRow][capturedCol] = EMPTY;
+        return true;
+    }
+
+    public boolean kingNormalMove(int startRow, int startCol, int endRow, int endCol, int piece) {
+        checkerboard[endRow][endCol] = piece;
+        checkerboard[startRow][startCol] = EMPTY;
+        return true;
+    }
+
+    public boolean kingCaptureMove(int startRow, int startCol, int endRow, int endCol, int piece) {
+        int capturedRow = (startRow + endRow) / 2;
+        int capturedCol = (startCol + endCol) / 2;
+        int capturedPiece = checkerboard[capturedRow][capturedCol];
+
+        // If Captured move is valid, remove the captured pieces
+        if ((isBlack(piece) && isRed(capturedPiece)) ||
+                (isRed(piece) && isBlack(capturedPiece))){
+            return removePiece(startRow, startCol, endRow, endCol, piece, capturedRow, capturedCol);
+        }
+        return false;
+    }
+
     /**
      *
      * @param startRow is the starting Row of the pieces
@@ -119,40 +146,28 @@ public class Checkerboard {
 
         // 3) Check if the end positions are empty
         if (checkerboard[endRow][endCol] != EMPTY) return false;
-
         int rowDiff = endRow - startRow;
         int colDiff = endCol - startCol;
+
         // 4) Check normal move and capture move for kings
         if (isKing(piece)) {
             // Normal move
             if ((Math.abs(rowDiff) == 1) && Math.abs(colDiff) == 1) {
-                checkerboard[endRow][endCol] = piece;
-                checkerboard[startRow][startCol] = EMPTY;
-                return true;
+                return kingNormalMove(startRow, startCol, endRow, endCol, piece);
             }
             // Capture move
             if ((Math.abs(rowDiff) == 2) && Math.abs(colDiff) == 2) {
-                int capturedRow = (startRow + endRow) / 2;
-                int capturedCol = (startCol + endCol) / 2;
-                int capturedPiece = checkerboard[capturedRow][capturedCol];
-
-
-                // If Captured move is valid, remove the captured pieces
-                if ((isBlack(piece) && isRed(capturedPiece)) ||
-                        (isRed(piece) && isBlack(capturedPiece))){
-                    checkerboard[endRow][endCol] = piece;
-                    checkerboard[startRow][startCol] = EMPTY;
-                    checkerboard[capturedRow][capturedCol] = EMPTY;
-                    return true;
-                }
+                return kingCaptureMove(startRow, startCol, endRow, endCol, piece);
             }
             return false;
         }
         int direction;
-        if (isBlack(piece)){direction = 1;} else {direction = -1;}
+        if (isBlack(piece))
+            direction = 1;
+        else
+            direction = -1;
 
         // 5) Check normal move and Captured move for normal pieces
-
         // Checking normal moves
         if (rowDiff == direction && Math.abs(colDiff) == 1){
             checkerboard[endRow][endCol] = piece;
@@ -187,7 +202,6 @@ public class Checkerboard {
                 return true;
             }
         }
-
         return false;
     }
 

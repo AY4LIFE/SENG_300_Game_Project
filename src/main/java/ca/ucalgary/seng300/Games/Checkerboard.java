@@ -86,6 +86,18 @@ public class Checkerboard {
     }
 
     /**
+     * Determines if the player is using an invalid piece (the piece doesn't exist or is the wrong colour).
+     *
+     * @param piece the piece to check
+     * @param currentPlayer the player to check
+     */
+    public boolean usingInvalidPiece(int piece, int currentPlayer) {
+        return piece == EMPTY ||
+                currentPlayer == BLACK && !isBlack(piece) ||
+                currentPlayer == RED && !isRed(piece);
+    }
+
+    /**
      *
      * @param startRow is the starting Row of the pieces
      * @param startCol is the starting Column of the pieces
@@ -96,17 +108,14 @@ public class Checkerboard {
      */
     public boolean movePiece(int startRow, int startCol, int endRow,
                              int endCol, int currentPlayer) {
-
         // 1) Check boundaries
-        if (outOfBounds(startRow, startCol, endRow, endCol)) {
+        if (outOfBounds(startRow, startCol, endRow, endCol))
             return false;
-        }
         int piece = checkerboard[startRow][startCol];
 
-        // 2) Check if you are using the right pieces
-        if (piece == EMPTY) return false;
-        if (currentPlayer == BLACK && !isBlack(piece)) return false;
-        if (currentPlayer == RED && !isRed(piece)) return false;
+        // 2) Check if player is using the right pieces
+        if (usingInvalidPiece(piece, currentPlayer))
+            return false;
 
         // 3) Check if the end positions are empty
         if (checkerboard[endRow][endCol] != EMPTY) return false;

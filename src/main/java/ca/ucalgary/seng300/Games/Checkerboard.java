@@ -97,20 +97,68 @@ public class Checkerboard {
                 currentPlayer == RED && !isRed(piece);
     }
 
-    public boolean removePiece(int startRow, int startCol, int endRow, int endCol, int piece,
-                               int capturedRow, int capturedCol) {
+    /**
+     * Removes captured pieces from the board.
+     *
+     * @param startRow the row where the piece starts
+     * @param startCol the column where the piece starts
+     * @param endRow the row where the piece ends
+     * @param endCol the column where the piece ends
+     * @param piece the piece that moves
+     * @param capturedRow the row of the captured piece
+     * @param capturedCol the column of the captured piece
+     * @return true
+     */
+    public boolean capturePiece(int startRow, int startCol, int endRow, int endCol, int piece,
+                                int capturedRow, int capturedCol) {
         checkerboard[endRow][endCol] = piece;
         checkerboard[startRow][startCol] = EMPTY;
         checkerboard[capturedRow][capturedCol] = EMPTY;
         return true;
     }
 
+    /**
+     * Makes a piece a king if it reaches the end of the board.
+     *
+     * @param endRow the row where the piece ends
+     * @param endCol the column where the piece ends
+     * @param piece the piece to check
+     * @return true
+     */
+    public boolean makeKing(int endRow, int endCol, int piece) {
+        if (piece == BLACK && endRow == SIZE - 1)
+            checkerboard[endRow][endCol] = BLACK_KING;
+        if (piece == RED && endRow == 0)
+            checkerboard[endRow][endCol] = RED_KING;
+        return true;
+    }
+
+    /**
+     * Applies a normal move to a king piece.
+     *
+     * @param startRow the row where the piece starts
+     * @param startCol the column where the piece starts
+     * @param endRow the row where the piece ends
+     * @param endCol the column where the piece ends
+     * @param piece the piece that moves
+     * @return true
+     */
     public boolean kingNormalMove(int startRow, int startCol, int endRow, int endCol, int piece) {
         checkerboard[endRow][endCol] = piece;
         checkerboard[startRow][startCol] = EMPTY;
         return true;
     }
 
+    /**
+     * Applies a capture move to a king piece.
+     *
+     * @param startRow the row where the piece starts
+     * @param startCol the column where the piece starts
+     * @param endRow the row where the piece ends
+     * @param endCol the column where the piece ends
+     * @param piece the piece that moves
+     * @return true
+     */
     public boolean kingCaptureMove(int startRow, int startCol, int endRow, int endCol, int piece) {
         int capturedRow = (startRow + endRow) / 2;
         int capturedCol = (startCol + endCol) / 2;
@@ -119,7 +167,49 @@ public class Checkerboard {
         // If Captured move is valid, remove the captured pieces
         if ((isBlack(piece) && isRed(capturedPiece)) ||
                 (isRed(piece) && isBlack(capturedPiece))){
-            return removePiece(startRow, startCol, endRow, endCol, piece, capturedRow, capturedCol);
+            return capturePiece(startRow, startCol, endRow, endCol, piece, capturedRow, capturedCol);
+        }
+        return false;
+    }
+
+    /**
+     * Applies a normal move to a piece.
+     *
+     * @param startRow the row where the piece starts
+     * @param startCol the column where the piece starts
+     * @param endRow the row where the piece ends
+     * @param endCol the column where the piece ends
+     * @param piece the piece that moves
+     * @return true
+     */
+    public boolean normalMove(int startRow, int startCol, int endRow, int endCol, int piece) {
+        checkerboard[endRow][endCol] = piece;
+        checkerboard[startRow][startCol] = EMPTY;
+        // Checking possible promotions
+        return makeKing(endRow, endCol, piece);
+    }
+
+    /**
+     * Applies a capture move to a piece.
+     *
+     * @param startRow the row where the piece starts
+     * @param startCol the column where the piece starts
+     * @param endRow the row where the piece ends
+     * @param endCol the column where the piece ends
+     * @param piece the piece that moves
+     * @return true
+     */
+    public boolean captureMove(int startRow, int startCol, int endRow, int endCol, int piece) {
+        int capturedRow = (startRow + endRow) / 2;
+        int capturedCol = (startCol + endCol) / 2;
+        int capturedPiece = checkerboard[capturedRow][capturedCol];
+
+        // If captured move is valid, remove the captured pieces
+        if ((isBlack(piece) && isRed(capturedPiece)) ||
+                (isRed(piece) && isBlack(capturedPiece))){
+            capturePiece(startRow, startCol, endRow, endCol, piece, capturedRow, capturedCol);
+            // Checking possible promotions
+            return makeKing(endRow, endCol, piece);
         }
         return false;
     }
@@ -133,8 +223,7 @@ public class Checkerboard {
      * @param currentPlayer is the current piece colour
      * @return whether a move is valid or not
      */
-    public boolean movePiece(int startRow, int startCol, int endRow,
-                             int endCol, int currentPlayer) {
+    public boolean movePiece(int startRow, int startCol, int endRow, int endCol, int currentPlayer) {
         // 1) Check boundaries
         if (outOfBounds(startRow, startCol, endRow, endCol))
             return false;
@@ -170,37 +259,11 @@ public class Checkerboard {
         // 5) Check normal move and Captured move for normal pieces
         // Checking normal moves
         if (rowDiff == direction && Math.abs(colDiff) == 1){
-            checkerboard[endRow][endCol] = piece;
-            checkerboard[startRow][startCol] = EMPTY;
-            // Checking possible promotions
-            if (piece == BLACK && endRow == SIZE - 1)
-                checkerboard[endRow][endCol] = BLACK_KING;
-
-            if (piece == RED && endRow == 0)
-                checkerboard[endRow][endCol] = RED_KING;
-
-            return true;
+            return normalMove(startRow, startCol, endRow, endCol, currentPlayer);
         }
         // Checking capture moves
         if ((rowDiff == 2 * direction) && (Math.abs(colDiff) == 2)){
-            int capturedRow = (startRow + endRow) / 2;
-            int capturedCol = (startCol + endCol) / 2;
-            int capturedPiece = checkerboard[capturedRow][capturedCol];
-            // If captured move is valid, remove the captured pieces
-            if ((isBlack(piece) && isRed(capturedPiece)) ||
-                    (isRed(piece) && isBlack(capturedPiece))){
-                checkerboard[endRow][endCol] = piece;
-                checkerboard[startRow][startCol] = EMPTY;
-                checkerboard[capturedRow][capturedCol] = EMPTY;
-                // Checking possible promotions
-                if (piece == BLACK && endRow == SIZE - 1)
-                    checkerboard[endRow][endCol] = BLACK_KING;
-
-                if (piece == RED && endRow == 0)
-                    checkerboard[endRow][endCol] = RED_KING;
-
-                return true;
-            }
+            return captureMove(startRow, startCol, endRow, endCol, currentPlayer);
         }
         return false;
     }

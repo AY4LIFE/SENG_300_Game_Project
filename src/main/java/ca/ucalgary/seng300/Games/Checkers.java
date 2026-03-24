@@ -13,6 +13,10 @@ public class Checkers implements IGame {
     private int currentPlayer;
     private String winnerUsername;
     private boolean appliedMove;
+    private int startRow;
+    private int startCol;
+    private int endRow;
+    private int endCol;
     private Scanner scanner;
 
     public Checkers() {
@@ -20,6 +24,20 @@ public class Checkers implements IGame {
         gameOver = false;
         currentPlayer = Checkerboard.BLACK;
         scanner = new Scanner(System.in);
+    }
+
+    public void getPositions() {
+        System.out.print("Enter start row: ");
+        int startRow = scanner.nextInt();
+
+        System.out.print("Enter start col: ");
+        int startCol = scanner.nextInt();
+
+        System.out.print("Enter end row: ");
+        int endRow = scanner.nextInt();
+
+        System.out.print("Enter end col: ");
+        int endCol = scanner.nextInt();
     }
 
     @Override
@@ -32,21 +50,14 @@ public class Checkers implements IGame {
             else
                 System.out.println("Red's turn");
 
-            // Ask the user which piece they want to play and where they want to place it
-            System.out.print("Enter start row: ");
-            int startRow = scanner.nextInt();
-
-            System.out.print("Enter start col: ");
-            int startCol = scanner.nextInt();
-
-            System.out.print("Enter end row: ");
-            int endRow = scanner.nextInt();
-
-            System.out.print("Enter end col: ");
-            int endCol = scanner.nextInt();
+            // Ask the user which piece they want to play and where to place it
+            getPositions();
 
             appliedMove = checkerboard.movePiece(startRow, startCol, endRow, endCol, currentPlayer);// Validate the move
             if (appliedMove) {
+                boolean canJumpAgain = checkerboard.canJumpAgain(endRow, endCol);
+
+
                 int winner = checkerboard.checkWin(); // Checks if there is already declared a winner
                 if (winner != Checkerboard.EMPTY){
                     if (winner == Checkerboard.BLACK) {

@@ -214,6 +214,34 @@ public class Checkerboard {
         return false;
     }
 
+    public boolean canJumpAgain(int endRow, int endCol) {
+        int piece = checkerboard[endRow][endCol];
+        int newEndRow;
+        int newEndCol;
+        int capturedPiece;
+
+        if (isKing(piece) || isRed(piece)) {
+            // Jump up and left
+            newEndRow = endRow - 2;
+            newEndCol = endCol - 2;
+            capturedPiece = checkerboard[endRow + newEndRow / 2][endCol + newEndCol / 2];
+            if (!outOfBounds(endRow, endCol, newEndRow, newEndCol) && capturedPiece != EMPTY) {
+                return true;
+            }
+
+            // Jump up and right
+            newEndRow = endRow - 2;
+            newEndCol = endCol + 2;
+            capturedPiece = checkerboard[endRow + newEndRow / 2][endCol + newEndCol / 2];
+            if (!outOfBounds(endRow, endCol, newEndRow, newEndCol) && capturedPiece != EMPTY) {
+                return true;
+            }
+        }
+        else if (isKing(piece) || isBlack(piece)) {
+            // TODO
+        }
+    }
+
     /**
      *
      * @param startRow is the starting Row of the pieces
@@ -257,11 +285,11 @@ public class Checkerboard {
             direction = -1;
 
         // 5) Check normal move and Captured move for normal pieces
-        // Checking normal moves
+        // Normal move
         if (rowDiff == direction && Math.abs(colDiff) == 1){
             return normalMove(startRow, startCol, endRow, endCol, currentPlayer);
         }
-        // Checking capture moves
+        // Capture move
         if ((rowDiff == 2 * direction) && (Math.abs(colDiff) == 2)){
             return captureMove(startRow, startCol, endRow, endCol, currentPlayer);
         }
@@ -298,18 +326,14 @@ public class Checkerboard {
                 int piece = checkerboard[row][col];
                 if ((player == BLACK && isBlack(piece)) ||
                         (player == RED && isRed(piece))){
-
                     int[] directions = new int[0];
                     // Store all possible directions for every pieces
-                    if ((piece == BLACK_KING) || (piece == RED_KING)) {
+                    if ((piece == BLACK_KING) || (piece == RED_KING))
                         directions = new int[]{1, -1};
-                    }
-                    else if (piece == BLACK) {
+                    else if (piece == BLACK)
                         directions = new int[]{1};
-                    }
-                    else if (piece == RED) {
+                    else if (piece == RED)
                         directions = new int[]{-1};
-                    }
 
                     for (int direction : directions){
                         int[] colSteps = {1,-1}; // These are the possible column steps
@@ -338,7 +362,6 @@ public class Checkerboard {
                                                     (isRed(piece) && isBlack(middlePiece)))) {
                                         return true;
                                     }
-
                                 }
                             }
                         }

@@ -21,8 +21,8 @@
                 </ImageView>
                 <TextField fx:id="loginUserTextField" layoutX="63.0" layoutY="171.0" prefHeight="25.0" prefWidth="231.0" promptText="👥 Username" />
                 <PasswordField fx:id="loginPasswordField" layoutX="63.0" layoutY="214.0" prefHeight="25.0" prefWidth="232.0" promptText="🔒 Password" />
-                <Button fx:id="loginButton" layoutX="61.0" layoutY="300.0" mnemonicParsing="false" onAction="#loginButtonOnAction" prefHeight="25.0" prefWidth="233.0" style="-fx-background-color: #FA95B5;" text="LOG IN" textFill="WHITE" />
-                <Button fx:id="createAccountButton" layoutX="62.0" layoutY="369.0" mnemonicParsing="false" onAction="#createAccountButtonOnAction" prefHeight="25.0" prefWidth="233.0" style="-fx-background-color: #FA95B5;" text="CREATE ACCOUNT" textFill="WHITE" />
+                <Button fx:id="loginButton" layoutX="61.0" layoutY="300.0" mnemonicParsing="false" onAction="#loginButtonOnAction" prefHeight="25.0" prefWidth="233.0" style="-fx-background-color: #FF7aa8;" text="LOG IN" textFill="WHITE" />
+                <Button fx:id="createAccountButton" layoutX="62.0" layoutY="369.0" mnemonicParsing="false" onAction="#createAccountButtonOnAction" prefHeight="25.0" prefWidth="233.0" style="-fx-background-color: #FF7aa8;" text="CREATE ACCOUNT" textFill="WHITE" />
                 <Label layoutX="168.0" layoutY="341.0" text="OR" textFill="WHITE">
                     <font>
                         <Font size="13.0" />

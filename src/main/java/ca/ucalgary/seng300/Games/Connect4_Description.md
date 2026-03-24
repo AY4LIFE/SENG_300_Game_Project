@@ -55,3 +55,20 @@ This project is a console-based implementation of the classic Connect 4 game wri
 - `isGameOver()`: Checks if the game has ended
 - `getWinner()`(*Currently not implemented*): Returns the winner
 
+
+### **GamePlay Mechanics**
+- `dropToken()`: Handles player inputs and places tokens on the board
+- `changePlayer()`: Switches between players after each turn
+- `printBoard()`: Displays the current state of the board
+
+
+### **Validation & Checks**
+- `columnAvailableSpace(int col)`: Check if a column has space for a move
+- `checkforTies()`: Determines if the board is full
+- `checkWinner(int row, int col)`: Check if the last move resulted in a win
+- `countMatchingTokens()`:  Helper method to count consecutive matching tokens in a direction
+
+### Future Improvements
+- Add a Graphical User Interface (GUI)
+- Implement `getWinner()` properly
+- Refactor `applyMove()` for better modularity

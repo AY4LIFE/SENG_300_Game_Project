@@ -52,12 +52,16 @@ public class Checkers implements IGame {
 
             // Ask the user which piece they want to play and where to place it
             getPositions();
+            // Validate the move
+            appliedMove = checkerboard.movePiece(startRow, startCol, endRow, endCol, currentPlayer);
+            boolean canJumpAgain = checkerboard.canJumpAgain(endRow, endCol);
+            while (appliedMove && canJumpAgain) {
+                getPositions();
+                appliedMove = checkerboard.movePiece(startRow, startCol, endRow, endCol, currentPlayer);
+                canJumpAgain = checkerboard.canJumpAgain(endRow, endCol);
+            }
 
-            appliedMove = checkerboard.movePiece(startRow, startCol, endRow, endCol, currentPlayer);// Validate the move
             if (appliedMove) {
-                boolean canJumpAgain = checkerboard.canJumpAgain(endRow, endCol);
-
-
                 int winner = checkerboard.checkWin(); // Checks if there is already declared a winner
                 if (winner != Checkerboard.EMPTY){
                     if (winner == Checkerboard.BLACK) {

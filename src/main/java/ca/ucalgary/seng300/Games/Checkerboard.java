@@ -233,13 +233,25 @@ public class Checkerboard {
             newEndRow = endRow - 2;
             newEndCol = endCol + 2;
             capturedPiece = checkerboard[endRow + newEndRow / 2][endCol + newEndCol / 2];
+            return !outOfBounds(endRow, endCol, newEndRow, newEndCol)
+                    && capturedPiece != EMPTY;
+        }
+        else if (isKing(piece) || isBlack(piece)) {
+            // Jump down and left
+            newEndRow = endRow + 2;
+            newEndCol = endCol - 2;
+            capturedPiece = checkerboard[endRow + newEndRow / 2][endCol + newEndCol / 2];
             if (!outOfBounds(endRow, endCol, newEndRow, newEndCol) && capturedPiece != EMPTY) {
                 return true;
             }
+
+            // Jump down and right
+            newEndRow = endRow + 2;
+            newEndCol = endCol + 2;
+            capturedPiece = checkerboard[endRow + newEndRow / 2][endCol + newEndCol / 2];
+            return !outOfBounds(endRow, endCol, newEndRow, newEndCol) && capturedPiece != EMPTY;
         }
-        else if (isKing(piece) || isBlack(piece)) {
-            // TODO
-        }
+        return false;
     }
 
     /**

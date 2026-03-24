@@ -149,11 +149,11 @@ public class Connect4 implements IGame {
     }
     /**
      * checkWinners helper function to count the tokens that are matching
-     * @param Starting_Row
-     * @param Starting_Col
-     * @param Row_Offset
-     * @param Col_Offset
-     * @return an interger representing the number of matching tokens
+     * @param Starting_Row which row to start at when checking for tokens
+     * @param Starting_Col which column to start at when checking for tokens
+     * @param Row_Offset what's added to Starting_Col to check for tokens in a row
+     * @param Col_Offset what's added to Starting_Row to check for tokens in a row
+     * @return an integer representing the number of matching tokens
      */
     public static int countMatchingTokens(int Starting_Row, int Starting_Col, int Row_Offset, int Col_Offset) {
         int Matching_Tokens = 0;

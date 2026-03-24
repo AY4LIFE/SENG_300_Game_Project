@@ -15,7 +15,7 @@ public class loginController extends BaseController {
 
     // When the Create Account button is pressed an action will occur right now it's set to close the app
     public void createAccountButtonOnAction(ActionEvent event){
-        screenManager.switchTo("Homepage");
+        screenManager.switchTo("register");
     }
 
     @FXML

@@ -1,11 +1,11 @@
-**🕹️The Checkers Game**
+# **🕹️The Checkers Game**
 
 A fully functional console-based Checkers game built in Java,featuring core 
 gameplay mechanics, rule enforcement, and a clean object-oriented design
 
-**🚀Features**
+## **🚀Features**
 
-**🎯 Core Gameplay**
+### **🎯 Core Gameplay**
 
 - 8x8 checkers board
 - Two-player gameplay (Black vs Red)
@@ -13,7 +13,7 @@ gameplay mechanics, rule enforcement, and a clean object-oriented design
 - Console input for moves (row/column format)
 
 
-**♟️ Piece Movement**
+### **♟️ Piece Movement**
 - Diagonal movement only
 - Black pieces move downward
 - Red pieces move upward
@@ -22,7 +22,7 @@ gameplay mechanics, rule enforcement, and a clean object-oriented design
     2) Moving opponent's pieces
     3) Moving into occupied spaces
 
-**⚔️ Capturing System**
+### **⚔️ Capturing System**
 - Diagonal capture (jump over opponent piece)
 - Captured pieces are removed from the board
 - Supports both:
@@ -32,7 +32,7 @@ gameplay mechanics, rule enforcement, and a clean object-oriented design
 
 
 
-**👑 King System**
+### **👑 King System**
 - Pieces are promoted to King when they reach the last row
 - Kings can:
 
@@ -44,7 +44,7 @@ gameplay mechanics, rule enforcement, and a clean object-oriented design
     1) Black King
     2) Red King
 
-**🧠 Game Logic & Validation**
+## **🧠 Game Logic & Validation**
 - Centralized move validation system (movePiece)
 - Clean separation of:
 
@@ -56,7 +56,7 @@ gameplay mechanics, rule enforcement, and a clean object-oriented design
     2) isRed()
     3) isKing()
 
-**🏁 Win Detection**
+### **🏁 Win Detection**
 
 - A player wins if:
     1) The opponent has no pieces left,OR
@@ -66,7 +66,7 @@ gameplay mechanics, rule enforcement, and a clean object-oriented design
     1) checkWin()
     2) hasValidMove()
 
-**🔍 Move Availability Detection**
+### **🔍 Move Availability Detection**
 
 - Scans entire board to determine if a player can move
 - Supports:
@@ -75,7 +75,7 @@ gameplay mechanics, rule enforcement, and a clean object-oriented design
     3) King movement logic
 - Prevents illegal capture (eg jumping over own piece)
 
-**🖥️ Console Interface**
+## **🖥️ Console Interface**
 - Board is displayed with coordinates
 - Pieces represented as:
 
@@ -95,12 +95,12 @@ gameplay mechanics, rule enforcement, and a clean object-oriented design
     2) Turn indicator
     3) Winner announcement
 
-**🏗️ Project Structure**
+## **🏗️ Project Structure**
 - Checkers.java -> Game loop, input handling, turn switching
 - Checkerboard.java -> Board state, movement logic, win detection
 
 
-**🧠 Design Highlights**
+### **🧠 Design Highlights**
 - Uses 2D array (int[][]) to represent the board
 - Encodes piece types using constraints
 
@@ -114,15 +114,12 @@ _BLACK_KING = 3_
 
 _RED_KING = 4_
 
-
-
-
 - Uses direction abstraction to reduce duplicated logic
 - Separates game logic from presentation
 
 
 
-**📌 Future Improvements**
+## **📌 Future Improvements**
 - 🎨 GUI Version (JavaFX)
 - 🌐 Multiplayer support
 

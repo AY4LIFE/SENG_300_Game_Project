@@ -1,4 +1,34 @@
 **🕹️The Connect4 Game**
 
+**Overview**
+
+
 This project is a console-based implementation of the classic Connect 4 game written in Java. Two players take turns dropping tokens
  into a 6X7 grid, aiming to connect four of their tokens in a row - horizontally, vertically, or diagonally.
+
+
+ **Features**
+
+- 🎮 Two-player gameplay (Red 🔴 vs Yellow 🟡)
+- 📊 Score Tracking:
+    - Wins
+    - Losses
+    - Ties
+- 🧠 Win detection:
+    - Horizontal
+    - Vertical
+    - Diagonal (all directions)
+- 🚫 Input validation (only columns 1-7 allowed)
+- ⬇️ Gravity-based token placement (tokens fall to the lowest available space)
+- 🔁 Turn-based system with automatic player switching
+- 🟰 Tie detection when board is full
+
+
+**Game Board**
+- The board is a 6-row by 7-column grid
+- Empty spaces are represented by ⚫
+- Player tokens:
+    - Player 1: 🔴
+    - Player 2: 🟡
+
+

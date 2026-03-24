@@ -103,7 +103,9 @@ gameplay mechanics, rule enforcement, and a clean object-oriented design
 
 ## **Key Methods Overview**
 
-#### Checkerboard.java    
+#### Checkerboard.java
+
+The key methods in Checkerboard.java include:    
     - `initializeBoard()`: Set up initial position
     - `printBoard()`: Display the boards
     - `movePiece(...)`: Validates and applies move

@@ -1,13 +1,13 @@
-**🕹️The Connect4 Game**
+# **🕹️The Connect4 Game**
 
-**Overview**
+## **Overview**
 
 
 This project is a console-based implementation of the classic Connect 4 game written in Java. Two players take turns dropping tokens
  into a 6X7 grid, aiming to connect four of their tokens in a row - horizontally, vertically, or diagonally.
 
 
- **Features**
+ ### **Features**
 
 - 🎮 Two-player gameplay (Red 🔴 vs Yellow 🟡)
 - 📊 Score Tracking:
@@ -24,7 +24,7 @@ This project is a console-based implementation of the classic Connect 4 game wri
 - 🟰 Tie detection when board is full
 
 
-**Game Board**
+### **Game Board**
 - The board is a 6-row by 7-column grid
 - Empty spaces are represented by ⚫
 - Player tokens:
@@ -32,7 +32,7 @@ This project is a console-based implementation of the classic Connect 4 game wri
     - Player 2: 🟡
 
 
-***How To Play***
+### ***How To Play***
 1) Run the program
 2) The game starts with Player 1 (🔴)
 3) Players take turns entering a column number (1-7)
@@ -42,14 +42,14 @@ This project is a console-based implementation of the classic Connect 4 game wri
     - The board is full -> **Tie**
 
 
-**Project Structure**
+### **Project Structure**
 
-*Core Class*
+#### *Core Class*
 - `Connect4`
     Implements the game logic and the I-game interface
 
 
-**Key Methods**
+### **Key Methods**
 - `startGame()`: Initializes the board and set the starting player 
 - `main(String[] args)`: Runs the main game loop
 - `isGameOver()`: Checks if the game has ended

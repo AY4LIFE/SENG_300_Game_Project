@@ -9,7 +9,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.text.Font?>
 
-<AnchorPane fx:id="firstnameTextField" prefHeight="453.0" prefWidth="601.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="">
+<AnchorPane fx:id="firstnameTextField" prefHeight="453.0" prefWidth="601.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.RegisterController">
    <children>
       <AnchorPane prefHeight="80.0" prefWidth="601.0" style="-fx-background-color: #ff7aa8;">
          <children>

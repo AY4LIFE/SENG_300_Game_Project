@@ -40,3 +40,18 @@ This project is a console-based implementation of the classic Connect 4 game wri
 5) The game continues until:
     - A player connects 4 tokens - **Win**
     - The board is full -> **Tie**
+
+
+**Project Structure**
+
+*Core Class*
+- `Connect4`
+    Implements the game logic and the I-game interface
+
+
+**Key Methods**
+- `startGame()`: Initializes the board and set the starting player 
+- `main(String[] args)`: Runs the main game loop
+- `isGameOver()`: Checks if the game has ended
+- `getWinner()`(*Currently not implemented*): Returns the winner
+

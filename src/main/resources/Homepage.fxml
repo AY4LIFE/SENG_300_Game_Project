@@ -87,17 +87,17 @@
                      <children>
                         <ImageView fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../../../../../../../Uni/SENG%20300/images.png" />
+                              <Image url="@Images/Checkers.png" />
                            </image>
                         </ImageView>
-                        <Button fx:id="TicTacToeButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#TicTacToeButtonPressed" style="-fx-text-fill: white; -fx-background-color: #ff7aa8; -fx-background-radius: 8; -fx-font-size: 14; -fx-font-family: &quot;Comic Sans MS&quot;;" text=" Play Tic Tac Toe" textAlignment="CENTER" />
+                        <Button fx:id="TicTacToeButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#TicTacToeButtonPressed" style="-fx-text-fill: white; -fx-background-color: #ff7aa8; -fx-background-radius: 8; -fx-font-size: 14; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Play Checkers" textAlignment="CENTER" />
                      </children>
                   </VBox>
                   <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="150.0" prefWidth="150.0" spacing="20.0">
                      <children>
                         <ImageView fitHeight="151.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@../../../../../../../Uni/SENG%20300/060a5973-3d7a-4f43-9d1e-81977966e577-snapshot.png" />
+                              <Image url="@Images/Connect4.png" />
                            </image>
                         </ImageView>
                         <Button fx:id="Connect4Button" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#Connect4ButtonPressed" style="-fx-text-fill: white; -fx-background-color: #ff7aa8; -fx-background-radius: 8; -fx-font-size: 14; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Play Connect Four" textAlignment="CENTER" />

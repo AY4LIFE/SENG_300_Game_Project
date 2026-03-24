@@ -32,3 +32,11 @@ This project is a console-based implementation of the classic Connect 4 game wri
     - Player 2: 🟡
 
 
+***How To Play***
+1) Run the program
+2) The game starts with Player 1 (🔴)
+3) Players take turns entering a column number (1-7)
+4) The token is dropped into the lowest available position in that column
+5) The game continues until:
+    - A player connects 4 tokens - **Win**
+    - The board is full -> **Tie**

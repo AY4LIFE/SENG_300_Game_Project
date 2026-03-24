@@ -2,6 +2,15 @@ package ca.ucalgary.seng300.Games;
 
 import java.util.Scanner;
 
+/**
+ * The Connect4 class currently stores the pieces, the board, and all the logic for validation of moves and
+ * for the gameplay loop
+ *
+ * Could split this up the same way checkers is into:
+ * 1 class to class stores pieces, validates moves, and knows piece counts
+ * Another class that handles game loop logic, such as switching turns and declaring when the game is over.
+ */
+
 public class Connect4 implements IGame {
     static String[][] Connect_Four_Board = new String[6][7]; // reminder it goes: [ROW][COL]
     static Boolean Game_Over_Status = false;
@@ -19,8 +28,11 @@ public class Connect4 implements IGame {
     static int Player_2_Losses = 0;
     static int Ties = 0;
 
-    // IGame interface required methods below:
-    // Fills the board with empty space emoji, outputs who the current player is,
+    // IGame interface required methods follow:
+    /**
+     * This function initializes the game board for a new game of Connect 4
+     * Sets all the available spots in Connect_Four_Board to Empty_Space token
+     */
     public void startGame() {
         for (int i = 0; i < Connect_Four_Board.length; i++) {
             for (int j = 0; j < Connect_Four_Board[i].length; j++) {
@@ -29,28 +41,33 @@ public class Connect4 implements IGame {
         }
         System.out.println("The current player is: " + Current_Player);
     }
-
-    // UNSURE ABOUT THIS ONE: Returns if the move was applied, i.e. wasn't illegal
+    /**
+     * @return is boolean for if the latest move was applied, true it was, false is wasn't
+     */
     public Boolean applyMove() {
         return true;
     }
-
-    // Checks Game_Over_Status
+    /**
+     * @return the Game_Over_Status boolean, true if the game is over, false if it isn't
+     */
     public Boolean isGameOver() {
         if (Game_Over_Status == true) {
             return true;
         }
         return false;
     }
-
-    // Return a String that has the winners name in it
+    /**
+     * @return a String containing the winner in it
+     */
     public String getWinner() {
         return null;
     }
 
 
-    // Methods that aren't declared in the IGame interface below:
-    // Update Current_Player
+    // Methods not declared in the IGame interface follow:
+    /**
+     * This function changes the current player from 🔴 to 🟡 and vice versa
+     */
     public static void changePlayer() {
         if (Current_Player.equals(Player_1_token)) {
             Current_Player = Player_2_token;
@@ -59,7 +76,9 @@ public class Connect4 implements IGame {
         }
         System.out.println("The Current Player is: " + Current_Player);
     }
-    // Print out what the board currently looks like
+    /**
+     * This functions prints out what Connect_Four_Board currently looks like
+     */
     public static void printBoard() {
         System.out.println("The Board currently looks like: ");
         System.out.println("_1____2____3____4_____5____6____7____");
@@ -73,7 +92,9 @@ public class Connect4 implements IGame {
         }
         System.out.println("=====================================");
     }
-    // Check for ties
+    /**
+     * @return a boolean, true if the board is completely full, false if there's empty spaces
+     */
     public static boolean checkforTies() {
         for (int i = 0; i < Connect_Four_Board.length; i++) {
             for (int j = 0; j < Connect_Four_Board[i].length; j++) {
@@ -84,9 +105,12 @@ public class Connect4 implements IGame {
         }
         return true; // If it makes it here it's gone through the entire array and found no empty spaces, it is a tie
     }
-    // Check for a columns available space
+    /**
+     *
+     * @param Col is the column the player is currently trying to place a token in
+     * @return is a boolean, true is the column has available space, false if it doesn't
+     */
     public static boolean columnAvailableSpace(int Col) {
-        // Does this column have an available space?
         for (int i = 0; i < Connect_Four_Board.length; i++) {
             if (Connect_Four_Board[i][Col].equals(Empty_Space)) {
                 return true; // True it does
@@ -95,6 +119,13 @@ public class Connect4 implements IGame {
         return false; // False it doesn't
     }
     // Check if the most recent move cause someone to win
+
+    /**
+     *
+     * @param Starting_Row is the row the most recently performed move was put into
+     * @param Starting_Col is the column the most recently performed move was put into
+     * @return is a boolean, true if a winner has been declared, false if a winner hasn't been declared
+     */
     public static boolean checkWinner(int Starting_Row, int Starting_Col) {
         // Use the most recent move and helper function countMatchingTokens() to see if the move has won the game
         int[][] Offsets = { // Make the following negative to go in the opposite direction
@@ -116,7 +147,14 @@ public class Connect4 implements IGame {
         }
         return false; // No winner yet
     }
-    // checkWinners helper function to count up tokens that match
+    /**
+     * checkWinners helper function to count the tokens that are matching
+     * @param Starting_Row which row to start at when checking for tokens
+     * @param Starting_Col which column to start at when checking for tokens
+     * @param Row_Offset what's added to Starting_Col to check for tokens in a row
+     * @param Col_Offset what's added to Starting_Row to check for tokens in a row
+     * @return an integer representing the number of matching tokens
+     */
     public static int countMatchingTokens(int Starting_Row, int Starting_Col, int Row_Offset, int Col_Offset) {
         int Matching_Tokens = 0;
         int Check_Row = Starting_Row + Row_Offset;
@@ -141,6 +179,10 @@ public class Connect4 implements IGame {
         return Matching_Tokens;
     }
     // Method to check for legality and add a token to the board
+
+    /**
+     * this function checks the legality of a move and adds the token to the board
+     */
     public static void dropToken() {
         String Column;
         int Column_Choice;
@@ -175,6 +217,10 @@ public class Connect4 implements IGame {
         }
     }
 
+    /**
+     * Basic gameplay loop for Connect4, done in main for testing
+     * @param Args doesn't currently use any args
+     */
     public void main(String[] Args) {
         startGame();
         while (!isGameOver()) {

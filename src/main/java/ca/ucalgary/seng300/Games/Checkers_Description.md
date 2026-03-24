@@ -7,10 +7,11 @@ gameplay mechanics, rule enforcement, and a clean object-oriented design
 
 ### **🎯 Core Gameplay**
 
-- 8x8 checkers board
+- 8x8 checkers board initialization
 - Two-player gameplay (Black vs Red)
 - Turn-based system
 - Console input for moves (row/column format)
+- Console-based board validation
 
 
 ### **♟️ Piece Movement**
@@ -98,6 +99,18 @@ gameplay mechanics, rule enforcement, and a clean object-oriented design
 ## **🏗️ Project Structure**
 - Checkers.java -> Game loop, input handling, turn switching
 - Checkerboard.java -> Board state, movement logic, win detection
+
+
+## **Key Methods Overview**
+
+#### Checkerboard.java    
+    - `initializeBoard()`: Set up initial position
+    - `printBoard()`: Display the boards
+    - `movePiece(...)`: Validates and applies move
+    - `captureMove()`: Handles captures 
+    - `makeKing()`: Promotes pieces to kings
+    - `checkWin()`: Determines winners
+    - `hasValidMoves(int player)`: Checks if moves are available
 
 
 ### **🧠 Design Highlights**

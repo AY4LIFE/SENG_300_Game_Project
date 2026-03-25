@@ -24,22 +24,22 @@
             </Text>
          </children>
       </AnchorPane>
-      <Button fx:id="smenuChangeUsernameButton" layoutX="78.0" layoutY="150.0" mnemonicParsing="false" prefHeight="111.0" prefWidth="268.0" style="-fx-background-color: ff7aa8;" text="CHANGE USERNAME" textAlignment="CENTER" textFill="WHITE" wrapText="true">
+      <Button fx:id="smenuChangeUsernameButton" layoutX="78.0" layoutY="150.0" mnemonicParsing="false" onAction="#smenuChangeUsernameButtonPressed" prefHeight="111.0" prefWidth="268.0" style="-fx-background-color: ff7aa8;" text="CHANGE USERNAME" textAlignment="CENTER" textFill="WHITE" wrapText="true">
          <font>
             <Font size="14.0" />
          </font>
       </Button>
-      <Button fx:id="smenuChangePasswordButton" layoutX="78.0" layoutY="300.0" mnemonicParsing="false" prefHeight="111.0" prefWidth="268.0" style="-fx-background-color: ff7aa8;" text="CHANGE PASSWORD" textFill="WHITE">
+      <Button fx:id="smenuChangePasswordButton" layoutX="78.0" layoutY="300.0" mnemonicParsing="false" onAction="#smenuChangePasswordButtonPressed" prefHeight="111.0" prefWidth="268.0" style="-fx-background-color: ff7aa8;" text="CHANGE PASSWORD" textFill="WHITE">
          <font>
             <Font size="14.0" />
          </font>
       </Button>
-      <Button fx:id="smenuChangeEmailButton" layoutX="453.0" layoutY="150.0" mnemonicParsing="false" prefHeight="111.0" prefWidth="268.0" style="-fx-background-color: ff7aa8;" text="CHANGE EMAIL" textFill="WHITE">
+      <Button fx:id="smenuChangeEmailButton" layoutX="453.0" layoutY="150.0" mnemonicParsing="false" onAction="#smenuChangeEmailButtonPressed" prefHeight="111.0" prefWidth="268.0" style="-fx-background-color: ff7aa8;" text="CHANGE EMAIL" textFill="WHITE">
          <font>
             <Font size="14.0" />
          </font>
       </Button>
-      <Button fx:id="smenuLogoutButton" layoutX="453.0" layoutY="300.0" mnemonicParsing="false" prefHeight="111.0" prefWidth="268.0" style="-fx-background-color: ff7aa8;" text="LOGOUT" textFill="WHITE" />
-      <Button fx:id="smenuBackButton" layoutX="304.0" layoutY="487.0" mnemonicParsing="false" prefHeight="58.0" prefWidth="193.0" style="-fx-background-color: ff7aa8;" text="BACK" textFill="WHITE" />
+      <Button fx:id="smenuLogoutButton" layoutX="453.0" layoutY="300.0" mnemonicParsing="false" onAction="#smenuLogoutButtonPressed" prefHeight="111.0" prefWidth="268.0" style="-fx-background-color: ff7aa8;" text="LOGOUT" textFill="WHITE" />
+      <Button fx:id="smenuBackButton" layoutX="304.0" layoutY="487.0" mnemonicParsing="false" onAction="#smenuBackButtonPressed" prefHeight="58.0" prefWidth="193.0" style="-fx-background-color: ff7aa8;" text="BACK" textFill="WHITE" />
    </children>
 </AnchorPane>

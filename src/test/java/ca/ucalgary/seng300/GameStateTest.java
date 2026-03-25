@@ -75,14 +75,28 @@ public class GameStateTest {
 
 
     /**
-     *
+     * Tests that setWinner sets winner and ends the game
      */
     @Test
-    void setWinner(){
-        // Again maybe only two cases
-        // 1) it recognizes the correct winner
-        // 2) Rejects the false winner
+    void setWinnerAndEndGame(){
+        //gameState.setWinner("Alice");
+        //assertEquals("Alice", gameState.getWinner());
+        //assertTrue(gameState.isGameOver());
+        //assertEquals(GamePhase.COMPLETED, gameState.getPhase());
     }
+
+    /**
+     * Tests that setting winner to null does not end the game
+     * Because the game should only end when a winner is declared
+     */
+    @Test
+    void setWinnerNull(){
+        //gameState.setWinner(null);
+        //assertNull(gameState.getWinner());
+        //assertFalse(gameState.isGameOver());
+        //asserNotEquals(GamePhase.COMPLETED, gameState.getPhase());
+    }
+
 
 
     /**

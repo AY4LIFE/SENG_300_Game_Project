@@ -114,6 +114,14 @@ The key methods in Checkerboard.java include:
     - `checkWin()`: Determines winners
     - `hasValidMoves(int player)`: Checks if moves are available
 
+#### Checkers.java
+
+The key methods in Checkers.java include:
+    - `startGame()`: Main game loop
+    - `applyMove()`: Returns if last move was valid
+    - `isGameOver()`: Checks game state
+    - `getWinner()`: Returns the winner (planned for future use)
+
 
 ### **🧠 Design Highlights**
 - Uses 2D array (int[][]) to represent the board
@@ -135,6 +143,8 @@ _RED_KING = 4_
 
 
 ## **📌 Future Improvements**
-- 🎨 GUI Version (JavaFX)
-- 🌐 Multiplayer support
+- GUI Version (JavaFX)
+- Multiplayer support
+- Enforce advanced Checkers rules (forced captures, multi-jumps)
+
 

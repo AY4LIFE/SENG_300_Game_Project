@@ -145,6 +145,6 @@ _RED_KING = 4_
 ## **📌 Future Improvements**
 1. [ ] GUI Version (JavaFX)
 2. [ ] Multiplayer support
-3. [ ]Enforce advanced Checkers rules (forced captures, multi-jumps)
+3. [ ] Enforce advanced Checkers rules (forced captures, multi-jumps)
 
 

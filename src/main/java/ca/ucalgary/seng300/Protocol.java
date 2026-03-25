@@ -1,6 +1,6 @@
 package ca.ucalgary.seng300;
 
-public class protocol
+public class Protocol
 {
     public static final String LOGIN = "LOGIN";
     public static final String REGISTER = "REGISTER";

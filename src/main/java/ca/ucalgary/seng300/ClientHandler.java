@@ -74,44 +74,75 @@ public class ClientHandler implements Runnable {
      * Sends a login request to the server
      */
     public boolean sendLoginRequest(String username, String password) {
-
-        return false; }
+        if (isConnected) {
+            sendMessage(Protocol.LOGIN + Protocol.DELIMITER + username + Protocol.DELIMITER + password);
+            String response = receiveMessage();
+            return response != null && response.equals("SUCCESS");
+        }
+        return false;
+    }
 
     /**
      * Sends a register request to the server
      */
     public boolean sendRegisterRequest(String username, String password) {
+        if (isConnected) {
+            sendMessage(Protocol.LOGIN + Protocol.DELIMITER + username + Protocol.DELIMITER + password);
+            String response = receiveMessage();
+            return response != null && response.equals("SUCCESS");
+        }
         return false; }
 
     /**
      * Requests to join a lobby
      */
-    public void requestLobbyJoin(int lobbyID) {}
+    public void requestLobbyJoin(int lobbyID) {
+    }
 
     /**
      * Joins the matchmaking queue
      */
-    public boolean joinMatchmakingQueue() { return false; }
+    public boolean joinMatchmakingQueue() {
+        if (isConnected) {
+            sendMessage(Protocol.JOIN_QUEUE);
+            String response = receiveMessage();
+            return response != null && response.equals("SUCCESS");
+        }
+        return false;
+        }
 
     /**
      * Leaves the matchmaking queue
      */
-    public boolean leaveMatchmakingQueue() { return false; }
+    public boolean leaveMatchmakingQueue() {
+        if (isConnected) {
+            sendMessage(Protocol.LEAVE_QUEUE);
+            String response = receiveMessage();
+            return response != null && response.equals("SUCCESS");
+        }
+        return false; }
 
     /**
      * Kicks a player from a lobby
      */
-    public boolean kickPlayer(String username, String lobbyID) { return false; }
+    public boolean kickPlayer(String username, String lobbyID) {
+
+        return false; }
 
     /**
      * Checks if the client is connected
      */
-    public boolean isConnected() { return false; }
+    public boolean isConnected() {
+        return isConnected; }
 
     /**
      * Parses the server response
      */
-    public void parseServerResponse(String response) {}
+    public void parseServerResponse(String response) {
+        if (isConnected) {
+            sendMessage(Protocol.JOIN_LOBBY + Protocol.DELIMITER + lobbyID);
+        }
+    }
 
 
     /**

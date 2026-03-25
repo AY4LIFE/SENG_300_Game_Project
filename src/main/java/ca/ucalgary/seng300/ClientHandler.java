@@ -1,4 +1,6 @@
 package ca.ucalgary.seng300;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.net.Socket;
 import java.io.BufferedReader;
 import java.io.PrintWriter;
@@ -19,32 +21,67 @@ public class ClientHandler implements Runnable {
     /**
      * Connects to the server
      */
-    public boolean connectServer(String serverIP, int port) { return false; }
-
+    public boolean connectServer(String serverIP, int port) {
+        try {
+            socket = new Socket(serverIP, port);
+            inputStream = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            outputStream = new PrintWriter(socket.getOutputStream(), true);
+            isConnected = true;
+            return true;
+        } catch (IOException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
     /**
      * Disconnects from the server
      */
-    public void disconnect() {}
+    public void disconnect() {
+        try {
+            if (socket != null && !socket.isClosed()) {
+                socket.close();
+                isConnected = false;
+                System.out.println("Disconnected from server.");
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
     /**
      * Sends a message to the server
      */
-    public void sendMessage(String message) {}
+    public void sendMessage(String message) {
+        if (outputStream != null && isConnected) {
+            outputStream.println(message);
+        }
+    }
 
     /**
      * Receives a message from the server
      */
-    public String receiveMessage() { return ""; }
+    public String receiveMessage() {
+        try {
+            if (inputStream != null && isConnected) {
+                return inputStream.readLine();
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return ""; }
 
     /**
      * Sends a login request to the server
      */
-    public boolean sendLoginRequest(String username, String password) { return false; }
+    public boolean sendLoginRequest(String username, String password) {
+
+        return false; }
 
     /**
      * Sends a register request to the server
      */
-    public boolean sendRegisterRequest(String username, String password) { return false; }
+    public boolean sendRegisterRequest(String username, String password) {
+        return false; }
 
     /**
      * Requests to join a lobby

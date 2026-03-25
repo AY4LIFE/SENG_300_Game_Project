@@ -113,6 +113,7 @@ gameplay mechanics, rule enforcement, and a clean object-oriented design
     - `makeKing()`: Promotes pieces to kings
     - `checkWin()`: Determines winners
     - `hasValidMoves(int player)`: Checks if moves are available
+    - `canJumpAgain()`: Determines whether a multi-jump is available for a player
 
 #### Checkers.java
 

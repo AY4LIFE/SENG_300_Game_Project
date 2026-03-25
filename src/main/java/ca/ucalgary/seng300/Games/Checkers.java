@@ -20,8 +20,11 @@ public class Checkers implements IGame {
     private int endRow;
     private int endCol;
     private Scanner scanner;
+    private int lobbyID;
 
-    public Checkers() {
+
+    public Checkers(int lobbyID) {
+        this.lobbyID = lobbyID;
         checkerboard = new Checkerboard();
         gameOver = false;
         currentPlayer = Checkerboard.BLACK;
@@ -129,6 +132,7 @@ public class Checkers implements IGame {
         if (coords.length != 4) {
             return false;
         }
+        return checkerboard.isValidMove(coords[0], coords[1], coords[2], coords[3], currentPlayer);
     }
 
     /**
@@ -156,13 +160,18 @@ public class Checkers implements IGame {
     }
 
     /**
-     * TODO: Need to fix this
      * Returns the current game state as a GameState object
      * @return a GameState representing the current state of the game
      */
     @Override
     public GameState getGameState() {
-        return new GameState(getBoardStateString(), currentPlayer, gameOver, winnerUsername);
+        GameState state = new GameState(lobbyID);
+        state.setBoardData(getBoardStateString());
+        state.setGameOver(gameOver);
+        if (winnerUsername != null) {
+            state.setWinner(winnerUsername);
+        }
+        return state;
     }
 
 

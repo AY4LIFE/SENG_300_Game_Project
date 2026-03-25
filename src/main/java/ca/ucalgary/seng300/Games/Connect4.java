@@ -12,21 +12,36 @@ import java.util.Scanner;
  */
 
 public class Connect4 implements IGame {
-    static String[][] Connect_Four_Board = new String[6][7]; // reminder it goes: [ROW][COL]
-    static Boolean Game_Over_Status = false;
-    static String Player_1_token = "🔴";
-    static String Player_2_token = "🟡";
-    static String Current_Player = "🔴"; // Red starts
-    static String Empty_Space = "⚫";
-    static int[] Most_Recent_Move = {0,0};
-    static Scanner Player_Input = new Scanner(System.in);
+    // Updated the game, the fields need to be non static so that the instances don't share the same state
+
+    private String[][] board; // reminder it goes: [ROW][COL]
+    private boolean gameOver;
+    private String currentPlayer; // Red starts
+    private String winnerUsername;
+    private int[] mostRecentMove;
+    private Scanner scanner;
+    private int lobbyID;
+
+    private static final int ROWS = 6;
+    private static final int COLS = 7;
+    private static final String PLAYER_ONE_TOKEN = "🔴";
+    private static final String PLAYER_TWO_TOKEN = "🟡";
+    private static final String EMPTY_SPACE = "⚫";
     //  ⚫   🔴   🟡 for copy and pasting convenience
-    // Scoreboard Fields
-    static int Player_1_Wins = 0;
-    static int Player_2_Wins = 0;
-    static int Player_1_Losses = 0;
-    static int Player_2_Losses = 0;
-    static int Ties = 0;
+
+    /**
+     * Constructor for each game Object
+     * @param lobbyID the passed in lobby ID for the game
+     */
+    public Connect4(int lobbyID) {
+        this.lobbyID = lobbyID;
+        this.board = new String[ROWS][COLS];
+        this.gameOver = false;
+        this.currentPlayer = PLAYER_ONE_TOKEN; // Red starts
+        this.winnerUsername = null;
+        this.mostRecentMove = new int[]{0, 0};
+        this.scanner = new Scanner(System.in);
+    }
 
     // IGame interface required methods follow:
     /**
@@ -34,19 +49,40 @@ public class Connect4 implements IGame {
      * Sets all the available spots in Connect_Four_Board to Empty_Space token
      */
     public void startGame() {
-        for (int i = 0; i < Connect_Four_Board.length; i++) {
-            for (int j = 0; j < Connect_Four_Board[i].length; j++) {
-                Connect_Four_Board[i][j] = "⚫";
+        for (int i = 0; i < ROWS; i++) {
+            for (int j = 0; j < COLS; j++) {
+                board[i][j] = EMPTY_SPACE;
             }
         }
-        System.out.println("The current player is: " + Current_Player);
+        System.out.println("The current player is: " + currentPlayer);
     }
+
     /**
-     * @return is boolean for if the latest move was applied, true it was, false is wasn't
+     * Applies a move for the current player by dropping a token into the specified column.
+     * Expects move to be an Integer representing a column
+     * @return is boolean for if the latest move was valid and applied, true it was, false is wasn't
      */
-    public boolean applyMove() {
+    public boolean applyMove(Object move) {
+        if (!isValidMove(move, null)) {
+            return false;
+        }
+        int columnChoice = (Integer) move - 1; // 1-7 to array index (0-6)
+
+        // Drop the token to the lowest available row in the chosen column
+        for (int i = ROWS - 1; i >= 0; i--) {
+            if (board[i][columnChoice].equals(EMPTY_SPACE)) {
+                board[i][columnChoice] = currentPlayer;
+                mostRecentMove[0] = i;
+                mostRecentMove[1] = columnChoice;
+                break; //apply the move and then break
+            }
+        }
         return true;
     }
+
+
+
+    
     /**
      * @return the Game_Over_Status boolean, true if the game is over, false if it isn't
      */

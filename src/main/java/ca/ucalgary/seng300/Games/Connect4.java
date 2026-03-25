@@ -1,5 +1,7 @@
 package ca.ucalgary.seng300.Games;
 
+import ca.ucalgary.seng300.GameState;
+
 import java.util.Scanner;
 
 /**
@@ -80,48 +82,102 @@ public class Connect4 implements IGame {
         return true;
     }
 
-
-
-    
     /**
-     * @return the Game_Over_Status boolean, true if the game is over, false if it isn't
+     * Validates whether a move is legal without applying it.
+     * Checks that the move is an Integer in range 1-7 and that the column is not full.
+     * @param move an Integer representing the column (1-7)
+     * @param username the player attempting the move (reserved for future player validation)
+     * @return true if the move is legal, false otherwise
+     */
+    @Override
+    public boolean isValidMove(Object move, String username) {
+        if (!(move instanceof Integer)) {
+            return false;
+        }
+        int columnChoice = (Integer) move;
+        if (columnChoice < 1 || columnChoice > COLS) {
+            return false;
+        }
+        return columnHasSpace(columnChoice - 1);
+    }
+
+
+    /**
+     * @return the gameOver boolean, true if the game is over, false if it isn't
      */
     public boolean isGameOver() {
-        if (Game_Over_Status == true) {
-            return true;
-        }
-        return false;
+        return gameOver;
     }
+
     /**
-     * @return a String containing the winner in it
+     * @return a String containing the winner in it or null if not determined yet
      */
     public String getWinner() {
-        return null;
+        return winnerUsername;
+    }
+
+    /**
+     * @return the name of this game
+     */
+    @Override
+    public String getGameName() {
+        return "Connect4";
+    }
+
+    /**
+     * Returns the current game state as a GameState object.
+     * @return a GameState representing the current state of the game
+     */
+    @Override
+    public GameState getGameState() {
+        GameState state = new GameState(lobbyID);
+        state.setBoardData(getBoardStateString());
+        state.setGameOver(gameOver);
+        if (winnerUsername != null) {
+            state.setWinner(winnerUsername);
+        }
+        return state;
     }
 
 
-    // Methods not declared in the IGame interface follow:
+    /**
+     * Returns a string representation of the current board, suitable for sending to clients.
+     * @return board state as a String
+     */
+    @Override
+    public String getBoardStateString() {
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < ROWS; i++) {
+            for (int j = 0; j < COLS; j++) {
+                sb.append(board[i][j]).append(" ");
+            }
+            sb.append("\n");
+        }
+        return sb.toString();
+    }
+
+
     /**
      * This function changes the current player from 🔴 to 🟡 and vice versa
      */
-    public static void changePlayer() {
-        if (Current_Player.equals(Player_1_token)) {
-            Current_Player = Player_2_token;
+    public void changePlayer() {
+        if (currentPlayer.equals(PLAYER_ONE_TOKEN)) {
+            currentPlayer = PLAYER_TWO_TOKEN;
         } else {
-            Current_Player = Player_1_token;
+            currentPlayer = PLAYER_ONE_TOKEN;
         }
-        System.out.println("The Current Player is: " + Current_Player);
+        System.out.println("The Current Player is: " + currentPlayer);
     }
     /**
      * This functions prints out what Connect_Four_Board currently looks like
      */
-    public static void printBoard() {
+    public void printBoard() {
         System.out.println("The Board currently looks like: ");
         System.out.println("_1____2____3____4_____5____6____7____");
-        for (int i = 0; i < Connect_Four_Board.length; i++) {
+        for (int i = 0; i < ROWS; i++) {
             System.out.print("| ");
-            for (int j = 0; j < Connect_Four_Board[i].length; j++) {
-                System.out.print(Connect_Four_Board[i][j]);
+            for (int j = 0; j < COLS; j++) {
+                System.out.print(board[i][j]);
                 System.out.print(" | ");
             }
             System.out.println();
@@ -131,10 +187,10 @@ public class Connect4 implements IGame {
     /**
      * @return a boolean, true if the board is completely full, false if there's empty spaces
      */
-    public static boolean checkforTies() {
-        for (int i = 0; i < Connect_Four_Board.length; i++) {
-            for (int j = 0; j < Connect_Four_Board[i].length; j++) {
-                if (Connect_Four_Board[i][j].equals(Empty_Space)) {
+    public boolean checkforTies() {
+        for (int i = 0; i < ROWS; i++) {
+            for (int j = 0; j < COLS; j++) {
+                if (board[i][j].equals(EMPTY_SPACE)) {
                     return false; // false, not a tie, there's empty spaces
                 }
             }
@@ -143,12 +199,12 @@ public class Connect4 implements IGame {
     }
     /**
      *
-     * @param Col is the column the player is currently trying to place a token in
+     * @param col is the column the player is currently trying to place a token in
      * @return is a boolean, true is the column has available space, false if it doesn't
      */
-    public static boolean columnAvailableSpace(int Col) {
-        for (int i = 0; i < Connect_Four_Board.length; i++) {
-            if (Connect_Four_Board[i][Col].equals(Empty_Space)) {
+    public boolean columnHasSpace(int col) {
+        for (int i = 0; i < ROWS; i++) {
+            if (board[i][col].equals(EMPTY_SPACE)) {
                 return true; // True it does
             }
         }

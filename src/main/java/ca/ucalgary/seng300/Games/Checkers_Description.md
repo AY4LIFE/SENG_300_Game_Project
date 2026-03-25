@@ -105,7 +105,7 @@ gameplay mechanics, rule enforcement, and a clean object-oriented design
 
 #### Checkerboard.java
 
-The key methods in Checkerboard.java include:    
+- The key methods in Checkerboard.java include:    
     - `initializeBoard()`: Set up initial position
     - `printBoard()`: Display the boards
     - `movePiece(...)`: Validates and applies move
@@ -116,7 +116,7 @@ The key methods in Checkerboard.java include:
 
 #### Checkers.java
 
-The key methods in Checkers.java include:
+- The key methods in Checkers.java include:
     - `startGame()`: Main game loop
     - `applyMove()`: Returns if last move was valid
     - `isGameOver()`: Checks game state
@@ -143,8 +143,8 @@ _RED_KING = 4_
 
 
 ## **📌 Future Improvements**
-- GUI Version (JavaFX)
-- Multiplayer support
-- Enforce advanced Checkers rules (forced captures, multi-jumps)
+1. [ ] GUI Version (JavaFX)
+2. [ ] Multiplayer support
+3. [ ]Enforce advanced Checkers rules (forced captures, multi-jumps)
 
 

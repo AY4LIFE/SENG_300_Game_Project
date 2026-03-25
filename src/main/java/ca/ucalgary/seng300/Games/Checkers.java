@@ -1,4 +1,6 @@
 package ca.ucalgary.seng300.Games;
+import ca.ucalgary.seng300.GameState;
+
 import java.util.Scanner;
 
 // TODO: Recode as needed
@@ -112,6 +114,24 @@ public class Checkers implements IGame {
     }
 
     /**
+     * Validates whether a move is legal without applying it.
+     * TODO: need to fix this
+     * @param move an int[] containing {startRow, startCol, endRow, endCol}
+     * @param username the player attempting the move (reserved for future player validation)
+     * @return true if the move is legal, false otherwise
+     */
+    @Override
+    public boolean isValidMove(Object move, String username) {
+        if (!(move instanceof int[])) {
+            return false;
+        }
+        int[] coords = (int[]) move;
+        if (coords.length != 4) {
+            return false;
+        }
+    }
+
+    /**
      * @return true if game ended, false otherwise
      */
     @Override
@@ -127,13 +147,49 @@ public class Checkers implements IGame {
         return winnerUsername;
     }
 
-    
+    /**
+     * @return the name of this game
+     */
+    @Override
+    public String getGameName() {
+        return "Checkers";
+    }
+
+    /**
+     * TODO: Need to fix this
+     * Returns the current game state as a GameState object
+     * @return a GameState representing the current state of the game
+     */
+    @Override
+    public GameState getGameState() {
+        return new GameState(getBoardStateString(), currentPlayer, gameOver, winnerUsername);
+    }
 
 
+    /**
+     * Returns a string representation of the current board to send over internet
+     * @return board state as a String
+     */
+    @Override
+    public String getBoardStateString() {
+        return checkerboard.toString(); //make it as a string
+    }
 
-
-
-
-
+    /**
+     * Resets the game to its initial state so players can play again
+     * without creating a new Checkers object.
+     */
+    @Override
+    public void resetGame() { //set everything back to how it was
+        checkerboard = new Checkerboard();
+        gameOver = false;
+        currentPlayer = Checkerboard.BLACK;
+        winnerUsername = null;
+        appliedMove = false;
+        startRow = 0;
+        startCol = 0;
+        endRow = 0;
+        endCol = 0;
+    }
 }
 

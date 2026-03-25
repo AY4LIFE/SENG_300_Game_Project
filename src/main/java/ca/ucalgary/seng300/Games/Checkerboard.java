@@ -71,6 +71,23 @@ public class Checkerboard {
     }
 
     /**
+     * For transferring the board over the network for multiplayer
+     * @return
+     */
+    @Override
+    public String toString() {
+        StringBuilder sb = new StringBuilder();
+        for (int row = 0; row < SIZE; row++) {
+            for (int col = 0; col < SIZE; col++) {
+                sb.append(checkerboard[row][col]).append(" ");
+            }
+            sb.append("\n");
+        }
+        return sb.toString();
+    }
+
+
+    /**
      * Determines if the start or end position of a piece is out of bounds.
      *
      * @param startRow the row where the piece starts
@@ -255,6 +272,47 @@ public class Checkerboard {
     }
 
     /**
+     * Checks if the requested move is valid
+     * Used in the Checkers file to connect with the IGame interface
+     * Also connects to the move piece function
+     * @param startRow is the starting Row of the pieces
+     * @param startCol is the starting Column of the pieces
+     * @param endRow is the ending row of the pieces
+     * @param endCol is the ending column of the pieces
+     * @param currentPlayer is the current piece colour
+     * @return whether a move is valid or not
+     */
+    public boolean isValidMove(int startRow, int startCol, int endRow, int endCol, int currentPlayer) {
+        if (outOfBounds(startRow, startCol, endRow, endCol)) {
+            return false;
+        }
+        int piece = checkerboard[startRow][startCol];
+        if (usingInvalidPiece(piece, currentPlayer)) {
+            return false;
+        }
+        if (checkerboard[endRow][endCol] != EMPTY) {
+            return false;
+        }
+
+        int rowDiff = endRow - startRow;
+        int colDiff = endCol - startCol;
+
+        if (isKing(piece)) {
+            return (Math.abs(rowDiff) == 1 && Math.abs(colDiff) == 1) ||
+                    (Math.abs(rowDiff) == 2 && Math.abs(colDiff) == 2);
+        }
+
+        int direction;
+        if (isBlack(piece))
+            direction = 1;
+        else
+            direction = -1;
+        return (rowDiff == direction && Math.abs(colDiff) == 1) ||
+                (rowDiff == 2 * direction && Math.abs(colDiff) == 2);
+    }
+
+
+    /**
      *
      * @param startRow is the starting Row of the pieces
      * @param startCol is the starting Column of the pieces
@@ -264,21 +322,15 @@ public class Checkerboard {
      * @return whether a move is valid or not
      */
     public boolean movePiece(int startRow, int startCol, int endRow, int endCol, int currentPlayer) {
-        // 1) Check boundaries
-        if (outOfBounds(startRow, startCol, endRow, endCol))
+        if (!isValidMove(startRow, startCol, endRow, endCol, currentPlayer)) {
             return false;
+        }
+
         int piece = checkerboard[startRow][startCol];
-
-        // 2) Check if player is using the right pieces
-        if (usingInvalidPiece(piece, currentPlayer))
-            return false;
-
-        // 3) Check if the end positions are empty
-        if (checkerboard[endRow][endCol] != EMPTY) return false;
         int rowDiff = endRow - startRow;
         int colDiff = endCol - startCol;
 
-        // 4) Check normal move and capture move for kings
+        // Check normal move and capture move for kings
         if (isKing(piece)) {
             // Normal move
             if ((Math.abs(rowDiff) == 1) && Math.abs(colDiff) == 1) {
@@ -291,12 +343,13 @@ public class Checkerboard {
             return false;
         }
         int direction;
-        if (isBlack(piece))
+        if (isBlack(piece)) {
             direction = 1;
-        else
+        }
+        else {
             direction = -1;
-
-        // 5) Check normal move and Captured move for normal pieces
+        }
+        // Check normal move and Captured move for normal pieces
         // Normal move
         if (rowDiff == direction && Math.abs(colDiff) == 1){
             return normalMove(startRow, startCol, endRow, endCol, currentPlayer);

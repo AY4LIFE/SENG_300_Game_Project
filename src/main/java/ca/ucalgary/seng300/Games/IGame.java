@@ -1,6 +1,6 @@
 package ca.ucalgary.seng300.Games;
 
-import ca.ucalgary.seng300.GameState;package ca.ucalgary.seng300;
+import ca.ucalgary.seng300.GameState;
 
 /**
  * Interface that all the games must apply

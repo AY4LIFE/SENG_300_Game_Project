@@ -44,13 +44,13 @@ public class Connect4 implements IGame {
     /**
      * @return is boolean for if the latest move was applied, true it was, false is wasn't
      */
-    public Boolean applyMove() {
+    public boolean applyMove() {
         return true;
     }
     /**
      * @return the Game_Over_Status boolean, true if the game is over, false if it isn't
      */
-    public Boolean isGameOver() {
+    public boolean isGameOver() {
         if (Game_Over_Status == true) {
             return true;
         }

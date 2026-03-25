@@ -86,18 +86,54 @@ public class Checkers implements IGame {
         }
     }
 
+    /**
+     * Applies a move passed as an Object.
+     * Expects the move to be an int array: [startRow, startCol, endRow, endCol].
+     * @param move an int[] containing {startRow, startCol, endRow, endCol}
+      * @return true if the move was valid and applied, false otherwise
+     */
     @Override
-    public Boolean applyMove() {
+    public boolean applyMove(Object move) {
+        if (!(move instanceof int[])) {
+            return false; //move needs to be a int array
+        }
+        int[] coords = (int[]) move;
+        if (coords.length != 4) {
+            return false; //invalid move becuase we need the 4 param
+        }
+        startRow = coords[0];
+        startCol = coords[1];
+        endRow= coords[2];
+        endCol =coords[3];
+        appliedMove = checkerboard.movePiece(startRow, startCol, endRow, endCol, currentPlayer);
+        //function to move the piece
+
         return appliedMove;
     }
 
+    /**
+     * @return true if game ended, false otherwise
+     */
     @Override
-    public Boolean isGameOver() {
+    public boolean isGameOver() {
         return gameOver;
     }
 
+    /**
+     * @return the winners username or null if no winner yet
+     */
     @Override
     public String getWinner() {
         return winnerUsername;
     }
+
+    
+
+
+
+
+
+
+
 }
+

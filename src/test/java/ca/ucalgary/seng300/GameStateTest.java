@@ -94,56 +94,133 @@ public class GameStateTest {
         //gameState.setWinner(null);
         //assertNull(gameState.getWinner());
         //assertFalse(gameState.isGameOver());
-        //asserNotEquals(GamePhase.COMPLETED, gameState.getPhase());
+        //assertNotEquals(GamePhase.COMPLETED, gameState.getPhase());
+    }
+
+    /**
+     * Tests that setting a new winner overrides the previous one
+     */
+    @Test
+    void setWinnerOverridesPreviousWinner(){
+        //gameState.setWinner("Alice");
+        //gameState.setWinner("Bob");
+
+        //assertEquals("Bob", gameState.getWinner());
+    }
+
+
+    /**
+     * Tests that getWinner returns the correct username after setWinner
+     * is called
+     */
+    @Test
+    void getWinnerAfterSetWinner(){
+        //gameState.setWinner("Bob");
+        //assertEquals("Bob", gameState.getWinner());
     }
 
 
 
     /**
-     *
+     * Tests that setGameOver(false) makes sure the game is not set as over
      */
     @Test
-    void getWinner(){
-        // Just makes sure that it matches the output of setWinner
+    void setGameOverFalse(){
+        //gameState.setGameOver(false);
+        //assertFalse(gameState.isGameOver());
+        //assertEquals(GamePhase.WAITING, gameState.getPhase());
     }
 
     /**
-     *
+     * Tests that setGameOver(true) ends the game and sets phase
      */
     @Test
-    void isGameOver(){
-        // Maybe one test -> To test if it correctly recognizes that the game is over
-        // -> How would this pass, since we're in the infancy of the project
+    void setGameOverCorrectlyMarksGameOver(){
+        //gameState.setGameOver(true);
+        //assertTrue(gameState.isGameOver());
+        //assertEquals(GamePhase.COMPLETED, gameState.getPhase());
     }
 
     /**
-     *
+     * Tests that serialize can convert the default game state into a string
      */
     @Test
-    void setGameOver(){
-        // 2 cases:
-        // 1) should match the phase in gameOver
-        // 2) should NOT match the phase in gameOver
-        // -> if it's a list of phases, you can remove the state of gameOver and randomize the rest
-        // -> Only if I am reading the functionality correct, however, if the randomize idea is too taxing, just do it direct
+    void serializeInitialState(){
+        //String result = gameState.serialize();
+        //assertEquals("123|WAITING|null|false|null|", result);
+    }
+
+
+    /**
+     * Tests that serialize updates when a winner is set and the game is completed
+     */
+    @Test
+    void serializeWithWinner(){
+        //gameState.setWinner("Alice");
+        //String result = gameState.serialize();
+        //assertEquals("123|COMPLETED|Alice|true|null|", result);
     }
 
     /**
-     *
+     * Tests that serialize stores board data correctly
      */
     @Test
-    void serialize(){
-        // Research and understand what this does, because it apparently leads to the server
-        // -> which you would be testing so make sure you understand
+    void serializeWithBoardData(){
+        //gameState.setBoardData("Board state");
+        //String result = gameState.serialize();
+        //assertEquals("123|WAITING|null|false|Board state|", result);
     }
 
     /**
-     *
+     * Testing that deserialize correctly rebuilds a game state from a valid string
      */
     @Test
-    void deserialize(){
-        // Research and understand what this does, because it apparently leads to the server
-        // -> which you would be testing so make sure you understand
+    void deserializeRebuildsGameState(){
+        //String data = "123|COMPLETED|Alice|true|null|";
+        //GameState gameState = GameState.deserialize(data);
+
+        //assertEquals(GamePhase.COMPLETED, gameState.getPhase());
+        //assertEquals("Alice", gameState.getWinner());
+        //assertTrue(gameState.isGameOver());
+    }
+
+
+    /**
+     * Testing that deserialize correctly restores a game state of waiting (default state)
+     */
+    @Test
+    void deserializeDefaultState(){
+        //String data = "123|WAITING|null|false|null|";
+        //GameState gameState = GameState.deserialize(data);
+
+        //assertEquals(GamePhase.WAITING, gameState.getPhase());
+        //assertNull(gameState.getWinner());
+        //assertFalse(gameState.isGameOver());
+    }
+
+
+    /**
+     * Testing that deserialize correctly restores board data
+     */
+    @Test
+    void deserializeRestoresBoardData(){
+        //String data = "123|WAITING|null|false|board state|";
+        //GameState gameState = GameState.deserialize(data);
+
+        //assertEquals("board state", gameState.getBoardData());
+    }
+
+
+    /**
+     * Testing that deserialize makes sure that a completed game must have a winner
+     */
+    @Test
+    void deserializeCompletedGameMustHaveWinner(){
+        //String data = "123|COMPLETED|null|true|null|";
+        //GameState gameState = GameState.deserialize(data);
+
+        //assertTrue(gameState.isGameOver());
+        //assertNotNull(gameState.getWinner());
     }
 
 

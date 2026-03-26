@@ -70,4 +70,41 @@ public class Connect4Controller extends BaseController {
         turnLabel.setText("Player 1's Turn");
     }
 
+    // Called when any column button is clicked
+    // Reads the column number from the button's userData
+    @FXML
+    private void onColumnClicked(ActionEvent event) {
+        Button clickedButton = (Button) event.getSource();
+        int column = Integer.parseInt(clickedButton.getUserData().toString());
+
+        // TODO integration team: check it's the player's turn before sending the move
+        // TurnManager turnManager = ...
+        // if (!turnManager.isPlayerTurn(screenManager.getCurrentPlayer().getUsername())) {
+        //     screenManager.showErrorAlert("Not Your Turn", "Wait for your turn.");
+        //     return;
+        // }
+
+        // TODO integration team: send the move to the server via ClientHandler
+        // screenManager.getClientHandler().sendMessage(
+        //     "MAKE_MOVE" + Protocol.DELIMITER + column
+        // );
+
+        // Temporary visual for testing — drops a pink piece in the clicked column
+        dropPiece(column, Color.web("#ff7aa8"));
+    }
+
+    // Drops a piece into the lowest empty row in the given column
+    // Integration team replaces this with the real board state received from the server
+    private void dropPiece(int column, Color color) {
+        // Start from the bottom row and work upward to find the first empty cell
+        for (int row = 5; row >= 0; row--) {
+            if (board[row][column].getFill().equals(Color.web("#1a1a1a"))) {
+                board[row][column].setFill(color);
+                return;
+            }
+        }
+        // If no empty cell is found the column is full
+        screenManager.showErrorAlert("Column Full", "That column is full. Pick another one.");
+    }
+
 }

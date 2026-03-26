@@ -107,4 +107,41 @@ public class Connect4Controller extends BaseController {
         screenManager.showErrorAlert("Column Full", "That column is full. Pick another one.");
     }
 
+    // Updates a specific cell on the board
+    // Integration team calls this after each move comes back from the server
+    // player 1 = pink, player 2 = grey
+    public void updateCell(int row, int col, int player) {
+        if (player == 1) {
+            board[row][col].setFill(Color.web("#ff7aa8"));
+        } else if (player == 2) {
+            board[row][col].setFill(Color.web("#606060"));
+        }
+    }
+
+    // Updates the turn label — integration team calls this using TurnManager.getCurrentPlayer()
+    // e.g. setTurnLabel(turnManager.getCurrentPlayer())
+    public void setTurnLabel(String username) {
+        turnLabel.setText(username + "'s Turn");
+    }
+
+    // Called when the game ends — integration team passes in GameState.getWinner()
+    // e.g. onGameOver(gameState.getWinner())
+    public void onGameOver(String winnerUsername) {
+        // TODO integration team: send game over message to server
+        // screenManager.getClientHandler().sendMessage(Protocol.DISCONNECT);
+
+        // TODO integration team: update local player stats using Player.updateStats()
+        // Player currentPlayer = screenManager.getCurrentPlayer();
+        // boolean won = winnerUsername.equals(currentPlayer.getUsername());
+        // currentPlayer.updateStats(won);
+
+        screenManager.showInfoAlert("Game Over", winnerUsername + " wins!");
+    }
+
+    // Back button — goes back to the homepage
+    @FXML
+    private void onBackClicked(ActionEvent event) {
+        screenManager.switchTo("Homepage");
+    }
+
 }

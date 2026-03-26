@@ -21,7 +21,10 @@ public class settingsController extends BaseController {
     private Button logoutButton;
 
     @FXML
-    private Button backButton;
+    private Button smenubackButton;
+
+    @FXML
+    private Button changeUserBackButton;
 
     @FXML
     private Button saveButton;
@@ -40,7 +43,9 @@ public class settingsController extends BaseController {
 
     public void logoutButtonPressed(ActionEvent event){screenManager.switchTo("mainLogin");}
 
-    public void backButtonPressed(ActionEvent event){screenManager.switchTo("Homepage");}
+    public void smenuBackButtonPressed(ActionEvent event){screenManager.switchTo("Homepage");}
+
+    public void changeUserBackButtonPressed(ActionEvent event){screenManager.switchTo("settings");}
 
 
 }

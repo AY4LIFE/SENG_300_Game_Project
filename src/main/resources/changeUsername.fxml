@@ -30,6 +30,6 @@
       <Text fill="WHITE" layoutX="238.0" layoutY="235.0" strokeType="OUTSIDE" strokeWidth="0.0" text="New Username" />
       <Text fill="WHITE" layoutX="238.0" layoutY="305.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Confirm Username" />
       <Button fx:id="saveButton" layoutX="308.0" layoutY="407.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="185.0" style="-fx-background-color: #ff7aa8;" text="Save" />
-      <Button fx:id="backButton" layoutX="308.0" layoutY="450.0" mnemonicParsing="false" onAction="#backButtonPressed" prefHeight="25.0" prefWidth="185.0" style="-fx-background-color: #ff7aa8;" text="Back" />
+      <Button fx:id="changeUserBackButton" layoutX="308.0" layoutY="450.0" mnemonicParsing="false" onAction="#changeUserBackButtonPressed" prefHeight="25.0" prefWidth="185.0" style="-fx-background-color: #ff7aa8;" text="Back" />
    </children>
 </AnchorPane>

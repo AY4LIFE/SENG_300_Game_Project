@@ -50,6 +50,7 @@ public class Connect4 implements IGame {
      * This function initializes the game board for a new game of Connect 4
      * Sets all the available spots in Connect_Four_Board to Empty_Space token
      */
+    @Override
     public void startGame() {
         for (int i = 0; i < ROWS; i++) {
             for (int j = 0; j < COLS; j++) {
@@ -64,6 +65,7 @@ public class Connect4 implements IGame {
      * Expects move to be an Integer representing a column
      * @return is boolean for if the latest move was valid and applied, true it was, false is wasn't
      */
+    @Override
     public boolean applyMove(Object move) {
         if (!isValidMove(move, null)) {
             return false;
@@ -105,6 +107,7 @@ public class Connect4 implements IGame {
     /**
      * @return the gameOver boolean, true if the game is over, false if it isn't
      */
+    @Override
     public boolean isGameOver() {
         return gameOver;
     }
@@ -112,6 +115,7 @@ public class Connect4 implements IGame {
     /**
      * @return a String containing the winner in it or null if not determined yet
      */
+    @Override
     public String getWinner() {
         return winnerUsername;
     }
@@ -156,6 +160,18 @@ public class Connect4 implements IGame {
         return sb.toString();
     }
 
+    /**
+     * Resets the game to its initial state so players can play again
+     * without creating a new Connect4 object.
+     */
+    @Override
+    public void resetGame() {
+        gameOver = false;
+        currentPlayer = PLAYER_ONE_TOKEN;
+        winnerUsername = null;
+        mostRecentMove = new int[]{0, 0};
+        startGame(); // re-initializes the board
+    }
 
     /**
      * This function changes the current player from 🔴 to 🟡 and vice versa
@@ -187,7 +203,7 @@ public class Connect4 implements IGame {
     /**
      * @return a boolean, true if the board is completely full, false if there's empty spaces
      */
-    public boolean checkforTies() {
+    public boolean checkForTies() {
         for (int i = 0; i < ROWS; i++) {
             for (int j = 0; j < COLS; j++) {
                 if (board[i][j].equals(EMPTY_SPACE)) {
@@ -214,26 +230,25 @@ public class Connect4 implements IGame {
 
     /**
      *
-     * @param Starting_Row is the row the most recently performed move was put into
-     * @param Starting_Col is the column the most recently performed move was put into
+     * @param startingRow is the row the most recently performed move was put into
+     * @param startingCol is the column the most recently performed move was put into
      * @return is a boolean, true if a winner has been declared, false if a winner hasn't been declared
      */
-    public static boolean checkWinner(int Starting_Row, int Starting_Col) {
+    public boolean checkWinner(int startingRow, int startingCol) {
         // Use the most recent move and helper function countMatchingTokens() to see if the move has won the game
-        int[][] Offsets = { // Make the following negative to go in the opposite direction
+        int[][] offsets = { // Make the following negative to go in the opposite direction
                 {0, 1}, // Horizontally <- ->
                 {1, 0}, // Vertically ^ V
                 {1, 1}, // Diagonally \
                 {1, -1} // Diagonally /
         };
-        for (int OffsetIndex = 0; OffsetIndex < Offsets.length; OffsetIndex++) {
-            int Row_Offset = Offsets[OffsetIndex][0];
-            int Col_Offset = Offsets[OffsetIndex][1];
-            int Count = 1; // starts at one because we're using a recently placed move to check
-            int Matching_Forwards = countMatchingTokens(Starting_Row, Starting_Col, Row_Offset, Col_Offset);
-            int Matching_Backwards = countMatchingTokens(Starting_Row, Starting_Col, -Row_Offset, -Col_Offset);
-            Count = Count + Matching_Forwards + Matching_Backwards;
-            if (Count >= 4) {
+        for (int[] offset : offsets) {
+            int rowOffset = offset[0];
+            int colOffset = offset[1];
+            int count = 1; // starts at one because we're using a recently placed move to check
+            count += countMatchingTokens(startingRow, startingCol, rowOffset, colOffset);
+            count += countMatchingTokens(startingRow, startingCol, -rowOffset, -colOffset);
+            if (count >= 4) {
                 return true; // Winner
             }
         }
@@ -241,103 +256,80 @@ public class Connect4 implements IGame {
     }
     /**
      * checkWinners helper function to count the tokens that are matching
-     * @param Starting_Row which row to start at when checking for tokens
-     * @param Starting_Col which column to start at when checking for tokens
-     * @param Row_Offset what's added to Starting_Col to check for tokens in a row
-     * @param Col_Offset what's added to Starting_Row to check for tokens in a row
+     * @param startingRow which row to start at when checking for tokens
+     * @param startingCol which column to start at when checking for tokens
+     * @param rowOffset what's added to Starting_Col to check for tokens in a row
+     * @param colOffset what's added to Starting_Row to check for tokens in a row
      * @return an integer representing the number of matching tokens
      */
-    public static int countMatchingTokens(int Starting_Row, int Starting_Col, int Row_Offset, int Col_Offset) {
-        int Matching_Tokens = 0;
-        int Check_Row = Starting_Row + Row_Offset;
-        int Check_Col = Starting_Col + Col_Offset;
+    public int countMatchingTokens(int startingRow, int startingCol, int rowOffset, int colOffset) {
+        int matchingTokens = 0;
+        int checkRow = startingRow + rowOffset;
+        int checkCol = startingCol + colOffset;
         while (true) {
             // Make sure we're on the board
-            if (Check_Row < 0 || Check_Row >= Connect_Four_Board.length) {
+            if (checkRow < 0 || checkRow >= ROWS) {
                 break;
             }
-            if (Check_Col < 0 || Check_Col >= Connect_Four_Board[0].length) {
+            if (checkCol < 0 || checkCol >= COLS) {
                 break;
             }
-            if (!Connect_Four_Board[Check_Row][Check_Col].equals(Current_Player)) {
+            if (!board[checkRow][checkCol].equals(currentPlayer)) {
                 break;
             }
             // Token matches increment count
-            Matching_Tokens++;
-            // step again in the direction of the offsets
-            Check_Row = Check_Row + Row_Offset;
-            Check_Col = Check_Col + Col_Offset;
+            matchingTokens++;
+            checkRow += rowOffset;
+            checkCol += colOffset;
         }
-        return Matching_Tokens;
+        return matchingTokens;
     }
     // Method to check for legality and add a token to the board
 
     /**
      * this function checks the legality of a move and adds the token to the board
      */
-    public static void dropToken() {
-        String Column;
-        int Column_Choice;
-        boolean Inquire = true;
-
-        while (Inquire) {
+    public void dropToken() {
+        boolean inquire = true;
+        while (inquire) {
             System.out.println("Where do you want to drop your token? (Pick a Column 1-7): ");
-            Column = Player_Input.nextLine().trim();
-            if (!Column.matches("[1-7]")) { // Regex: if it's not a number from 1-7
-                System.out.println("Invalid Column, choose a number between 1-7");
-                continue; // INVALID CHOICE: Back to beginning
+            String column = scanner.nextLine().trim();
+            if (!column.matches("[1-7]")) {
+                System.out.println("Invalid column, choose a number between 1-7");
+                continue;
             }
-
-            // Parse answer into an integer then check if the Column is full
-            Column_Choice = Integer.parseInt(Column);
-            Column_Choice = Column_Choice - 1; // Adjustment: take number from human input to array index
-            boolean Drop_Token_Status = columnAvailableSpace(Column_Choice); // Check if it's a legal move
-            if (!Drop_Token_Status) {
+            // FIX: dropToken() now delegates to applyMove() and isValidMove() instead of
+            //      duplicating the validation logic inline
+            int columnChoice = Integer.parseInt(column);
+            if (!isValidMove(columnChoice, null)) {
                 System.out.println("That column is full! Choose a different one!");
-                continue; // INVALID CHOICE: Back to beginning
+                continue;
             }
-
-            Inquire = false;
-            for (int i = Connect_Four_Board.length - 1; i >= 0; i--) { // Starting from the bottom loop upwards
-                if (Connect_Four_Board[i][Column_Choice].equals(Empty_Space)) { // if the space if empty
-                    Connect_Four_Board[i][Column_Choice] = Current_Player; // Set index to current players token
-                    Most_Recent_Move[0] = i; // Set the most recent move
-                    Most_Recent_Move[1] = Column_Choice;
-                    break; // We've added the most recent token
-                }
-            }
+            applyMove(columnChoice);
+            inquire = false;
         }
     }
 
     /**
      * Basic gameplay loop for Connect4, done in main for testing
-     * @param Args doesn't currently use any args
      */
-    public void main(String[] Args) {
+    public void playGame() {
         startGame();
         while (!isGameOver()) {
             printBoard();
             dropToken();
-            boolean Winner =  checkWinner(Most_Recent_Move[0], Most_Recent_Move[1]);
-            boolean Tie = checkforTies();
-            if (Winner) {
+            boolean winner = checkWinner(mostRecentMove[0], mostRecentMove[1]);
+            boolean tie = checkForTies();
+            if (winner) {
                 printBoard();
-                System.out.println("The winner is: " + Current_Player);
-                if (Current_Player.equals("🔴")) {
-                    Player_1_Wins++;
-                    Player_2_Losses++;
-                } else {
-                    Player_1_Losses++;
-                    Player_2_Wins++;
-                }
-                Game_Over_Status = true;
+                System.out.println("The winner is: " + currentPlayer);
+                winnerUsername = currentPlayer;
+                gameOver = true;
                 break;
-            }
-            else if (Tie) {
+            } else if (tie) {
                 printBoard();
                 System.out.println("Tie game!");
-                Ties++;
-                Game_Over_Status = true;
+                gameOver = true;
                 break;
             }
             changePlayer();

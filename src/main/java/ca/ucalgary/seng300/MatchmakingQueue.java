@@ -63,35 +63,19 @@ public double calculateMatchScore(Player player1, Player player2) {
 
 /**
  * Creates a matched lobby for a list of players
+ * TODO: implement once CentralServer.getConnectedClients() and ClientHandler.getPlayer() exist
  */
 public Lobby createMatchedLobby(List<Player> players) {
-
-    // TODO add getters to client handler to fix error
-
-
-    for (Player player : players){
-        for (ClientHandler client : centralServer.getConnectedClients()) {
-            if (client.getPlayer().getUsername().equals(player.getUsername())) {
-                client.sendMessage(Protocol.MATCH_FOUND + Protocol.DELIMITER + lobbyID);
-            }
-        }
-    }
+    // TODO: notify matched clients and create lobby via LobbyManager
+    return null;
 }
 
 /**
  * Notifies players of a match result
+ * TODO: implement once CentralServer.getConnectedClients() and ClientHandler.getPlayer() exist
  */
 public void notifyPlayersOfMatch(int lobbyID, List<Player> players) {
-
-    // TODO add getters to client handler to fix error
-
-    for (Player player : players) {
-        for (ClientHandler client : centralServer.getConnectedClients()) {
-            if (client.getPlayer().getUsername().equals(player.getUsername())) {
-                client.sendMessage(Protocol.MATCH_FOUND + Protocol.DELIMITER + lobbyID);
-            }
-        }
-    }
+    // TODO: notify matched clients via their ClientHandler
 }
 
 }

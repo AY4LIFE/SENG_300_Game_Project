@@ -1,5 +1,6 @@
 package ca.ucalgary.seng300.Games;
 import ca.ucalgary.seng300.GameState;
+import ca.ucalgary.seng300.Player;
 
 import java.util.Scanner;
 
@@ -12,8 +13,14 @@ import java.util.Scanner;
 public class Checkers implements IGame {
     private Checkerboard checkerboard;
     private boolean gameOver;
-    private int currentPlayer;
-    private String winnerUsername;
+
+    private Player playerOne;
+    private Player playerTwo;
+    private Player currentPlayer;
+    private Player winner;
+
+    private int currentPlayerColor;
+
     private boolean appliedMove;
     private int startRow;
     private int startCol;
@@ -23,12 +30,15 @@ public class Checkers implements IGame {
     private int lobbyID;
 
 
-    public Checkers(int lobbyID) {
+    public Checkers(int lobbyID, Player playerOne, Player playerTwo) {
         this.lobbyID = lobbyID;
-        checkerboard = new Checkerboard();
-        gameOver = false;
-        currentPlayer = Checkerboard.BLACK;
-        scanner = new Scanner(System.in);
+        this.playerOne = playerOne;
+        this.playerTwo = playerTwo;
+        this.currentPlayer = playerOne;
+        this.currentPlayerColor = Checkerboard.BLACK; // BLACK always starts
+        this.checkerboard = new Checkerboard();
+        this.gameOver = false;
+        this.scanner = new Scanner(System.in);
     }
 
     public void getPositions() {
@@ -49,45 +59,44 @@ public class Checkers implements IGame {
     public void startGame() {
         while (!gameOver) {
             checkerboard.printBoard();
-            // Tell the player who is starting
-            if (currentPlayer == Checkerboard.BLACK)
-                System.out.println("Black's turn");
-            else
-                System.out.println("Red's turn");
+            // Tell the player whose turn it is using their username
+            System.out.println(currentPlayer.getUsername() + "'s turn");
 
-            // Ask the user which piece they want to play and where to place it
             getPositions();
-            // Validate the move
-            appliedMove = checkerboard.movePiece(startRow, startCol, endRow, endCol, currentPlayer);
+            appliedMove = checkerboard.movePiece(startRow, startCol, endRow, endCol, currentPlayerColor);
             boolean canJumpAgain = checkerboard.canJumpAgain(endRow, endCol);
+
+            // Allow chained jumps if available
             while (appliedMove && canJumpAgain) {
                 getPositions();
-                appliedMove = checkerboard.movePiece(startRow, startCol, endRow, endCol, currentPlayer);
+                appliedMove = checkerboard.movePiece(startRow, startCol, endRow, endCol, currentPlayerColor);
                 canJumpAgain = checkerboard.canJumpAgain(endRow, endCol);
             }
 
             if (appliedMove) {
-                int winner = checkerboard.checkWin(); // Checks if there is already declared a winner
-                if (winner != Checkerboard.EMPTY){
-                    if (winner == Checkerboard.BLACK) {
-                        // set winnerUsername to BLACK
-                        System.out.println("\nBLACK Wins!!!"); // TODO: Possibly delete later
+                int winnerColor = checkerboard.checkWin();
+                if (winnerColor != Checkerboard.EMPTY) {
+                    // Determine which Player object won based on the int colour
+                    if (winnerColor == Checkerboard.BLACK) {
+                        winner = playerOne;
+                    } else {
+                        winner = playerTwo;
                     }
-                    else {
-                        // set winnerUsername to RED
-                        System.out.println("\nRED Wins!!!"); // TODO: Possible delete later
-                    }
+                    System.out.println("\n" + winner.getUsername() + " Wins!!!");
                     gameOver = true;
                     break;
                 }
-                // If there isn't, switch turns
-                if (currentPlayer == Checkerboard.BLACK)
-                    currentPlayer = Checkerboard.RED;
-                else
-                    currentPlayer = Checkerboard.BLACK;
+                // Switch both the Player object and the int colour together so they stay in sync
+                if (currentPlayerColor == Checkerboard.BLACK) {
+                    currentPlayer = playerTwo;
+                    currentPlayerColor = Checkerboard.RED;
+                } else {
+                    currentPlayer = playerOne;
+                    currentPlayerColor = Checkerboard.BLACK;
+                }
+            } else {
+                System.out.println("Invalid move");
             }
-            else
-                System.out.println("Invalid move"); // Also announce invalid move if necessary
         }
     }
 
@@ -110,7 +119,7 @@ public class Checkers implements IGame {
         startCol = coords[1];
         endRow= coords[2];
         endCol =coords[3];
-        appliedMove = checkerboard.movePiece(startRow, startCol, endRow, endCol, currentPlayer);
+        appliedMove = checkerboard.movePiece(startRow, startCol, endRow, endCol, currentPlayerColor);
         //function to move the piece
 
         return appliedMove;
@@ -118,7 +127,6 @@ public class Checkers implements IGame {
 
     /**
      * Validates whether a move is legal without applying it.
-     * TODO: need to fix this
      * @param move an int[] containing {startRow, startCol, endRow, endCol}
      * @param username the player attempting the move (reserved for future player validation)
      * @return true if the move is legal, false otherwise
@@ -132,7 +140,7 @@ public class Checkers implements IGame {
         if (coords.length != 4) {
             return false;
         }
-        return checkerboard.isValidMove(coords[0], coords[1], coords[2], coords[3], currentPlayer);
+        return checkerboard.isValidMove(coords[0], coords[1], coords[2], coords[3], currentPlayerColor);
     }
 
     /**
@@ -148,7 +156,7 @@ public class Checkers implements IGame {
      */
     @Override
     public String getWinner() {
-        return winnerUsername;
+        return winner != null ? winner.getUsername() : null; // use Player object, not a plain string
     }
 
     /**
@@ -168,8 +176,8 @@ public class Checkers implements IGame {
         GameState state = new GameState(lobbyID);
         state.setBoardData(getBoardStateString());
         state.setGameOver(gameOver);
-        if (winnerUsername != null) {
-            state.setWinner(winnerUsername);
+        if (winner != null) {
+            state.setWinner(winner.getUsername()); // use Player object, not a plain string
         }
         return state;
     }
@@ -192,9 +200,9 @@ public class Checkers implements IGame {
     public void resetGame() { //set everything back to how it was
         checkerboard = new Checkerboard();
         gameOver = false;
-        currentPlayer = Checkerboard.BLACK;
-        winnerUsername = null;
-        appliedMove = false;
+        currentPlayer = playerOne; // reset to Player object
+        currentPlayerColor = Checkerboard.BLACK; // reset int colour alongside Player so they stay in sync
+        winner = null;
         startRow = 0;
         startCol = 0;
         endRow = 0;

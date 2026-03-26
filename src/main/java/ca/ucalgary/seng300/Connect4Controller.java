@@ -112,9 +112,9 @@ public class Connect4Controller extends BaseController {
     // player 1 = pink, player 2 = grey
     public void updateCell(int row, int col, int player) {
         if (player == 1) {
-            board[row][col].setFill(Color.web("#ff7aa8"));
+            board[row][col].setFill(Color.RED);
         } else if (player == 2) {
-            board[row][col].setFill(Color.web("#606060"));
+            board[row][col].setFill(Color.BLUE);
         }
     }
 

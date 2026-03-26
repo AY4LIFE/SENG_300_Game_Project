@@ -33,16 +33,16 @@ public class LeaderboardController extends BaseController{
     private Button SettingsButton;
 
     @FXML
-    private TableView<?> TableView;
+    private TableView<?> TableView; //this is the GUI component that holds each column of data
 
     @FXML
-    private TableColumn<?, ?> UsernameColumn;
+    private TableColumn<?, ?> UsernameColumn; //this is the column that will need to be filled with Username data from the database
 
     @FXML
-    private TableColumn<?, ?> WinRateColumn;
+    private TableColumn<?, ?> WinRateColumn; //this is the column that will need to be filled with Winrate data from the database
 
     @FXML
-    private TableColumn<?, ?> WinsColumn;
+    private TableColumn<?, ?> WinsColumn; //this is the column that will need to be filled with total wins data from the database
 
     @FXML
     void HomeButtonPressed(ActionEvent event) { //switch to the homepage screen after pressing the Home button from the Leaderboard

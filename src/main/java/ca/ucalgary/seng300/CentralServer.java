@@ -88,9 +88,8 @@ public class CentralServer {
         System.out.println("Server IP: " + serverIP);
         System.out.println("Port: " + PORT);
         System.out.println("Connected clients: " + connectedClients.size());
-        // TODO: display active lobbies when LobbyManager is ready
-        // TODO: display matchmaking queue size when MatchmakingQueue is ready
-    }
+        System.out.println("Active lobbies: " + lobbyManager.getAllLobbies().size());
+        System.out.println("Queue size: " + matchmakingQueue.getQueueSize());}
 
     /**
      * Matches players in queue based on their stats

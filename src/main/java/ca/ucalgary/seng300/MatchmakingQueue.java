@@ -1,9 +1,10 @@
 package ca.ucalgary.seng300;
 
+import java.util.List;
 import java.util.Queue;
 
 public class MatchmakingQueue {
-    private Queue<Player> waitingPlayer;
+    private Queue<Player> waitingPlayers;
     private LobbyManager lobbyManager;
     private int maxPlayersPerLobby;
     private int matchmakingThreshold;
@@ -13,38 +14,84 @@ public class MatchmakingQueue {
  * Adds a player to the matchmaking queue
  */
 public boolean addToQueue(Player player){
+    if (player != null && !waitingPlayers.contains(player)) {
+        waitingPlayers.add(player);
+        return true;
+    }
     return false;
 }
 
 /**
  * Removes a player from the matchmaking queue
  */
-public boolean removeFromQueue(String username) { return false; }
+public boolean removeFromQueue(String username) {
+    for (Player player : waitingPlayers) {
+        if (player.getUsername().equals(username)) {
+            waitingPlayers.remove(player);
+            return true;
+        }
+    }
+    return false;
+}
 
 /**
  * Gets the position of a player in the queue
  */
-public int getQueuePosition(String username) { return 0; }
+public int getQueuePosition(String username) {
+    int position = 0;
+    for (Player player : waitingPlayers) {
+        if (player.getUsername().equals(username)) {
+            return position;
+        }
+        position++;
+    }
+    return -1; }
 
 /**
  * Gets the current size of the queue
  */
-public int getQueueSize() { return 0; }
+public int getQueueSize() {
+    return waitingPlayers.size();
+}
 
 /**
  * Calculates the match score between two players
  */
-public double calculateMatchScore(Player player1, Player player2) { return 0.0; }
+public double calculateMatchScore(Player player1, Player player2) {
+
+    return 0.0; }
 
 /**
  * Creates a matched lobby for a list of players
  */
-public Lobby createMatchedLobby(List<Player> players) { return null; }
+public Lobby createMatchedLobby(List<Player> players) {
+
+    // TODO add getters to client handler to fix error
+
+
+    for (Player player : players){
+        for (ClientHandler client : centralServer.getConnectedClients()) {
+            if (client.getPlayer().getUsername().equals(player.getUsername())) {
+                client.sendMessage(Protocol.MATCH_FOUND + Protocol.DELIMITER + lobbyID);
+            }
+        }
+    }
+}
 
 /**
  * Notifies players of a match result
  */
-public void notifyPlayersOfMatch(int lobbyID, List<Player> players) {}
+public void notifyPlayersOfMatch(int lobbyID, List<Player> players) {
 
+    // TODO add getters to client handler to fix error
+
+    for (Player player : players) {
+        for (ClientHandler client : centralServer.getConnectedClients()) {
+            if (client.getPlayer().getUsername().equals(player.getUsername())) {
+                client.sendMessage(Protocol.MATCH_FOUND + Protocol.DELIMITER + lobbyID);
+            }
+        }
+    }
+}
 
 }

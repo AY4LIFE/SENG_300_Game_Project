@@ -100,7 +100,7 @@ public class LobbyHandler {
             return;
         }
         String message = Protocol.LOBBY_UPDATE +
-                Protocol.DELIMITER + player.;
+                Protocol.DELIMITER + player;
         clientHandler.sendMessage(message);
     }
 

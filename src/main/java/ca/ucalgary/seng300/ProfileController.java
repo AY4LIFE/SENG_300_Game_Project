@@ -35,8 +35,8 @@ public class ProfileController extends BaseController{
     }
 
     @FXML
-    void LeaderboardButtonPressed(ActionEvent event) {
-
+    void LeaderboardButtonPressed(ActionEvent event) { //switch to the leaderboard
+        screenManager.switchTo("Leaderboard");
     }
 
     @FXML

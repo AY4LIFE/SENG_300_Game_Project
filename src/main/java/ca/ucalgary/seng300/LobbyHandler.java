@@ -49,5 +49,64 @@ public class LobbyHandler {
         clientHandler.sendMessage(message);
     }
 
+    public Lobby getCurrentLobby(){
+        return currentLobby;
+    }
+
+    public void displayLobbyInfo(){
+        if (currentLobby == null){
+            System.out.println("No current lobby");
+            return;
+        }
+        System.out.println("Current Lobby: " + currentLobby);
+    }
+
+    public boolean joinMatchmaking(){
+        if (inQueue){
+            return false;
+        }
+        clientHandler.sendMessage(Protocol.JOIN_QUEUE);
+        inQueue = true;
+        return true;
+    }
+
+    public boolean leaveMatchmaking(){
+        if (inQueue){
+            return false;
+        }
+        clientHandler.sendMessage(Protocol.LEAVE_QUEUE);
+        inQueue = false;
+        return true;
+    }
+
+    public boolean kickPlayer(String username){
+        if (currentLobby == null){
+            return false;
+        }
+        String message = Protocol.KICK_PLAYER  +
+                Protocol.DELIMITER + username+
+                Protocol.DELIMITER + currentLobby.getLobbyID();
+        clientHandler.sendMessage(message);
+        return true;
+    }
+
+    public boolean isInQueue(){
+        return inQueue;
+    }
+
+    public void notifyLobbyUpdate(){
+        if (currentLobby == null){
+            System.out.println("No current lobby");
+            return;
+        }
+        String message = Protocol.LOBBY_UPDATE +
+                Protocol.DELIMITER + player.;
+        clientHandler.sendMessage(message);
+    }
+
+    public void onMatchFound(int lobbyID){
+        System.out.println("Match found: " + lobbyID + " ... Starting Game");
+
+    }
 }
 

@@ -15,4 +15,9 @@ public class Protocol
     public static final String ERROR = "ERROR";
     public static final String DISCONNECT = "DISCONNECT";
     public static final String DELIMITER = "DELIMITER";
+    public static final String CREATE_PRIVATE_LOBBY = "CREATE_PRIVATE_LOBBY";
+    public static final String LEAVE_LOBBY = "LEAVE_LOBBY";
+    public static final String GET_LEADERBOARD = "GET_LEADERBOARD";
+    public static final String SUCCESS = "SUCCESS";
+    public static final String LOBBY_UPDATE = "LOBBY_UPDATE";
 }

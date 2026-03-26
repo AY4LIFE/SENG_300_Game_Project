@@ -24,11 +24,11 @@
                 </Text>
             </children>
         </AnchorPane>
-        <TextField layoutX="236.0" layoutY="246.0" prefHeight="36.0" prefWidth="368.0" promptText="📧 New Email" />
-        <TextField layoutX="236.0" layoutY="315.0" prefHeight="36.0" prefWidth="368.0" promptText="📧 Confirm Email" />
+        <TextField fx:id="newEmailTextField" layoutX="236.0" layoutY="246.0" prefHeight="36.0" prefWidth="368.0" promptText="📧 New Email" />
+        <TextField fx:id="confirmEmailTextField" layoutX="236.0" layoutY="315.0" prefHeight="36.0" prefWidth="368.0" promptText="📧 Confirm Email" />
         <Text fill="WHITE" layoutX="238.0" layoutY="235.0" strokeType="OUTSIDE" strokeWidth="0.0" text="New Email" />
         <Text fill="WHITE" layoutX="238.0" layoutY="305.0" strokeType="OUTSIDE" strokeWidth="0.0" text="Confirm Email" />
-        <Button layoutX="308.0" layoutY="407.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="185.0" style="-fx-background-color: #ff7aa8;" text="Save" />
-        <Button layoutX="308.0" layoutY="450.0" mnemonicParsing="false" prefHeight="25.0" prefWidth="185.0" style="-fx-background-color: #ff7aa8;" text="Back" />
+        <Button fx:id="saveButton" layoutX="308.0" layoutY="407.0" mnemonicParsing="false" onAction="#saveButtonPressed" prefHeight="25.0" prefWidth="185.0" style="-fx-background-color: #ff7aa8;" text="Save" />
+        <Button fx:id="changeEmailBackButton" layoutX="308.0" layoutY="450.0" mnemonicParsing="false" onAction="#changeEmailBackButtonPressed" prefHeight="25.0" prefWidth="185.0" style="-fx-background-color: #ff7aa8;" text="Back" />
     </children>
 </AnchorPane>

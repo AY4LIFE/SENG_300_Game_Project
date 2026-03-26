@@ -35,6 +35,16 @@ public class settingsController extends BaseController {
     @FXML
     private TextField confirmUsernameTextField;
 
+    @FXML
+    private Button changeEmailBackButton;
+
+    @FXML
+    private TextField confirmEmailTextField;
+
+    @FXML
+    private TextField newEmailTextField;
+
+
     public void smenuChangeUsernameButtonPressed(ActionEvent event){screenManager.switchTo("changeUsername");}
 
     public void smenuChangeEmailButtonPressed(ActionEvent event){screenManager.switchTo("changeEmail");}
@@ -47,5 +57,9 @@ public class settingsController extends BaseController {
 
     public void changeUserBackButtonPressed(ActionEvent event){screenManager.switchTo("settings");}
 
-
+    public void changeEmailBackButtonPressed(ActionEvent event) {
+    screenManager.switchTo("settings");
+    }
+    public void saveButtonPressed(ActionEvent actionEvent) {
+    }
 }

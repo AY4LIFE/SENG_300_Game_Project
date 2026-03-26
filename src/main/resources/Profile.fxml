@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1000.0" style="-fx-background-color: #606060;;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.ProfileController">
+   <top>
+      <HBox alignment="CENTER_LEFT" prefHeight="80.0" prefWidth="600.0" spacing="20.0" style="-fx-background-color: #1a1a1a;; -fx-padding: 10 30 10 30;;" BorderPane.alignment="CENTER">
+         <children>
+            <ImageView fitHeight="60.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@images/Logo.png" />
+               </image>
+            </ImageView>
+            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="60.0" prefWidth="254.0" style="-fx-font-size: 26; -fx-font-family: &quot;Comic Sans MS&quot;; -fx-text-fill: #ff7aa8; -fx-font-weight: bold;" text="Unpaid Interns" textAlignment="CENTER" HBox.hgrow="ALWAYS">
+               <font>
+                  <Font name="Comic Sans MS" size="19.0" />
+               </font>
+            </Label>
+            <Region prefHeight="139.0" prefWidth="40.0" HBox.hgrow="ALWAYS" />
+            <Button fx:id="HomeButton" mnemonicParsing="false" onAction="#HomeButtonPressed" prefHeight="30.0" prefWidth="110.0" style="-fx-background-color: transparent; -fx-text-fill: #ff7aa8; -fx-font-size: 20; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Home">
+               <font>
+                  <Font name="Comic Sans MS" size="12.0" />
+               </font>
+            </Button>
+            <Button fx:id="LeaderboardButton" mnemonicParsing="false" onAction="#LeaderboardButtonPressed" prefHeight="165.0" prefWidth="118.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Leaderboard" />
+            <Button fx:id="SettingsButton" mnemonicParsing="false" onAction="#SettingsButtonPressed" prefHeight="165.0" prefWidth="118.0" style="-fx-background-color: transparent; -fx-text-fill: white; -fx-font-size: 14; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Settings" />
+            <Button fx:id="LogoutButton" mnemonicParsing="false" onAction="#LogoutButtonPressed" prefHeight="165.0" prefWidth="118.0" style="-fx-background-color: #ff7aa8; -fx-text-fill: white; -fx-font-size: 14; -fx-background-radius: 6; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Logout" />
+         </children>
+      </HBox>
+   </top>
+   <left>
+      <VBox alignment="CENTER" prefHeight="719.0" prefWidth="250.0" spacing="15.0" BorderPane.alignment="CENTER">
+         <children>
+            <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@images/profile%20silhouette.png" />
+               </image>
+            </ImageView>
+            <Label fx:id="UsernameText" style="-fx-font-family: &quot;Comic Sans MS&quot;;" text="Username" textFill="WHITE">
+               <font>
+                  <Font size="20.0" />
+               </font>
+            </Label>
+         </children>
+         <padding>
+            <Insets top="25.0" />
+         </padding>
+      </VBox>
+   </left>
+   <center>
+      <VBox prefHeight="200.0" prefWidth="100.0" spacing="20.0" BorderPane.alignment="TOP_LEFT">
+         <children>
+            <Label alignment="TOP_LEFT" text="Profile Information" textFill="WHITE">
+               <font>
+                  <Font name="Comic Sans MS" size="40.0" />
+               </font>
+            </Label>
+            <GridPane alignment="CENTER" hgap="15.0" prefHeight="168.0" prefWidth="750.0" vgap="15.0">
+              <columnConstraints>
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+                <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
+              </columnConstraints>
+              <rowConstraints>
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+              </rowConstraints>
+               <children>
+                  <Label style="-fx-font-family: &quot;Comic Sans MS&quot;;" text="First Name:" textFill="WHITE">
+                     <font>
+                        <Font size="27.0" />
+                     </font>
+                  </Label>
+                  <Label style="-fx-font-family: &quot;Comic Sans MS&quot;;" text="Last Name:" textFill="WHITE" GridPane.rowIndex="1">
+                     <font>
+                        <Font size="27.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="FirstnameText" style="-fx-font-family: &quot;Comic Sans MS&quot;;" text="John" textFill="WHITE" GridPane.columnIndex="1">
+                     <font>
+                        <Font size="27.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="LastnameText" style="-fx-font-family: &quot;Comic Sans MS&quot;;" text="Smith" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                     <font>
+                        <Font size="27.0" />
+                     </font>
+                  </Label>
+               </children>
+            </GridPane>
+         </children>
+         <padding>
+            <Insets top="30.0" />
+         </padding>
+      </VBox>
+   </center>
+   <bottom>
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+         <children>
+            <Button fx:id="SaveButton" mnemonicParsing="false" onAction="#SaveButtonPressed" prefHeight="58.0" prefWidth="118.0" style="-fx-background-color: #ff7aa8; -fx-text-fill: white; -fx-background-radius: 8; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Save Changes">
+               <font>
+                  <Font size="13.0" />
+               </font>
+            </Button>
+         </children>
+      </HBox>
+   </bottom>
+</BorderPane>

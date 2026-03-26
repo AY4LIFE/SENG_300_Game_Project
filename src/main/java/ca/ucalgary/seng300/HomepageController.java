@@ -37,7 +37,7 @@ public class HomepageController extends BaseController {
     }
     @FXML
     void Connect4ButtonPressed(ActionEvent event) { //Run the Connect 4 game after the button is pressed
-
+        screenManager.switchTo("Connect4");
     }
 
     @FXML

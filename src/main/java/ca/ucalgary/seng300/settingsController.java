@@ -1,0 +1,51 @@
+package ca.ucalgary.seng300;
+
+
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.TextField;
+import javafx.event.ActionEvent;
+
+public class settingsController extends BaseController {
+    //smenu is just to know these are coming from the settings menu
+    @FXML
+    private Button smenuChangeUsernameButton;
+
+    @FXML
+    private Button smenuChangeEmailButton;
+
+    @FXML
+    private Button smenuChangePasswordButton;
+
+    @FXML
+    private Button logoutButton;
+
+    @FXML
+    private Button smenubackButton;
+
+    @FXML
+    private Button changeUserBackButton;
+
+    @FXML
+    private Button saveButton;
+
+    @FXML
+    private TextField newUsernameTextField;
+
+    @FXML
+    private TextField confirmUsernameTextField;
+
+    public void smenuChangeUsernameButtonPressed(ActionEvent event){screenManager.switchTo("changeUsername");}
+
+    public void smenuChangeEmailButtonPressed(ActionEvent event){screenManager.switchTo("changeEmail");}
+
+    public void smenuChangePasswordButtonPressed(ActionEvent event){screenManager.switchTo("changePassword");}
+
+    public void logoutButtonPressed(ActionEvent event){screenManager.switchTo("mainLogin");}
+
+    public void smenuBackButtonPressed(ActionEvent event){screenManager.switchTo("Homepage");}
+
+    public void changeUserBackButtonPressed(ActionEvent event){screenManager.switchTo("settings");}
+
+
+}

@@ -6,6 +6,10 @@ import javafx.scene.control.Button;
 
 public class HomepageController extends BaseController {
 
+
+    @FXML
+    private Button CheckersButton;
+
     @FXML
     private Button Connect4Button;
 
@@ -25,45 +29,42 @@ public class HomepageController extends BaseController {
     private Button SettingsButton;
 
     @FXML
-    private Button TicTacToeButton;
-
-    @FXML
     private Button ViewStatsButton;
 
     @FXML
-    void Connect4ButtonPressed(ActionEvent event) {
+    void CheckersButtonPressed(ActionEvent event) { //Run Checkers after the button is pressed
+
+    }
+    @FXML
+    void Connect4ButtonPressed(ActionEvent event) { //Run the Connect 4 game after the button is pressed
 
     }
 
     @FXML
-    void HowtoPlayButtonPressed(ActionEvent event) {
+    void HowtoPlayButtonPressed(ActionEvent event) { //display a popup for the rules of each game when pressed
 
     }
 
     @FXML
-    void LeaderboardButtonPressed(ActionEvent event) {
+    void LeaderboardButtonPressed(ActionEvent event) { //switch to the leaderboard screen after being pressed
+        screenManager.switchTo("Leaderboard");
+    }
+
+    @FXML
+    void LogoutButtonPressed(ActionEvent event) { //quit the program after being pressed
 
     }
 
     @FXML
-    void LogoutButtonPressed(ActionEvent event) {
-
-    }
-
-    @FXML
-    void ProfileButtonPressed(ActionEvent event) {
-
+    void ProfileButtonPressed(ActionEvent event) { //switch to the profile page after being pressed
+        screenManager.switchTo("Profile");
     }
 
     @FXML
     void SettingsButtonPressed(ActionEvent event) {
-
+        screenManager.switchTo("settings");
     }
 
-    @FXML
-    void TicTacToeButtonPressed(ActionEvent event) {
-
-    }
 
     @FXML
     void ViewStatsButtonPressed(ActionEvent event) {

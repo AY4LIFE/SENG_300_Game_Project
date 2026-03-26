@@ -89,8 +89,8 @@ public class Connect4Controller extends BaseController {
         //     "MAKE_MOVE" + Protocol.DELIMITER + column
         // );
 
-        // Temporary visual for testing — drops a pink piece in the clicked column
-        dropPiece(column, Color.web("#ff7aa8"));
+        // Temporary visual for testing — drops a red piece in the clicked column
+        dropPiece(column, Color.RED);
     }
 
     // Drops a piece into the lowest empty row in the given column

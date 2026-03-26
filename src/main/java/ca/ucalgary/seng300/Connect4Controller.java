@@ -28,4 +28,18 @@ public class Connect4Controller extends BaseController {
     // Stores all circles in a 2D array so they can be accessed by row and column index
     private Circle[][] board;
 
+    // Called automatically by JavaFX when the screen finishes loading
+    @Override
+    public void initialize() {
+        // Build the 2D array so circles can be accessed by board[row][col]
+        board = new Circle[][] {
+                { c00, c01, c02, c03, c04, c05, c06 },
+                { c10, c11, c12, c13, c14, c15, c16 },
+                { c20, c21, c22, c23, c24, c25, c26 },
+                { c30, c31, c32, c33, c34, c35, c36 },
+                { c40, c41, c42, c43, c44, c45, c46 },
+                { c50, c51, c52, c53, c54, c55, c56 }
+        };
+    }
+
 }

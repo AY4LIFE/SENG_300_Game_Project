@@ -242,7 +242,6 @@ public class UserAuthenticate {
     /**
      * Builds a Player object from a LOGIN_SUCCESS server response.
      * Expected format: LOGIN_SUCCESS:username:wins:losses:matchesPlayed:winRate
-     *
      * If stats are missing from the response, defaults to zero.
      *
      * @param parts    the split response parts

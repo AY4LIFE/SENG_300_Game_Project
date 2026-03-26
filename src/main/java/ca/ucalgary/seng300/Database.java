@@ -11,7 +11,7 @@ import java.util.List;
 
 /**
  * Database.java
- * Server-side only. Manages all MongoDB interactions for the platform.
+ * Server side only. Manages all MongoDB interactions for the platform.
  * Handles user accounts (users collection) and match history (matches collection).
  * Database: seng300_platform
  * Collections: users, matches
@@ -32,7 +32,7 @@ public class Database {
     private static final String USERS_COLLECTION = "users";
     private static final String MATCHES_COLLECTION = "matches";
 
-    // Constructor
+    // Constructors
 
     /**
      * Creates a Database instance and connects to MongoDB.
@@ -136,7 +136,7 @@ public class Database {
      * after a game ends. Called by CentralServer when a game completes.
      *
      * @param username the player whose stats to update
-     * @param won      true if the player won, false if they lost
+     * @param won true if the player won, false if they lost
      */
     public void updateUserStats(String username, boolean won) {
         Document user = usersCollection.find(Filters.eq("username", username)).first();

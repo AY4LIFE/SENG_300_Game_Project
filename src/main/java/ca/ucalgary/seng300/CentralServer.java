@@ -10,9 +10,6 @@ public class CentralServer {
     private String serverIP;
     private int PORT;
     private ServerSocket serverSocket;
-
-    // Classes haven't been made yet
-
     private Database database;
     private LobbyManager lobbyManager;
     private List<ClientHandler> connectedClients;
@@ -78,6 +75,11 @@ public class CentralServer {
      */
     public void lobbyUpdate() {
 
+        if (lobbyManager != null) {
+            for (ClientHandler client : connectedClients) {
+                client.sendMessage(Protocol.LOBBY_UPDATE + Protocol.DELIMITER);
+            }
+        }
     }
 
     /**

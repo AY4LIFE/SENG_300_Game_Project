@@ -20,12 +20,12 @@ public class settingsController extends BaseController {
     public void smenuChangePasswordButtonPressed(ActionEvent event){screenManager.switchTo("changePassword");}
 
     @FXML
-    private Button smenuLogoutButton;
-    public void smenuLogoutButtonPressed(ActionEvent event){screenManager.switchTo("mainLogin");
+    private Button logoutButton;
+    public void logoutButtonPressed(ActionEvent event){screenManager.switchTo("mainLogin");
     }
 
     @FXML
-    private Button smenuBackButton;
-    public void smenuBackButtonPressed(ActionEvent event){screenManager.switchTo("Homepage");}
+    private Button backButton;
+    public void backButtonPressed(ActionEvent event){screenManager.switchTo("Homepage");}
 
 }

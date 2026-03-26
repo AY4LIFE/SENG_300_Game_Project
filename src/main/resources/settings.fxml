@@ -7,7 +7,6 @@
 <?import javafx.scene.text.Font?>
 <?import javafx.scene.text.Text?>
 
-
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: #606060;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.settingsController">
    <children>
       <AnchorPane prefHeight="89.0" prefWidth="800.0" style="-fx-background-color: #1a1a1A;">
@@ -39,7 +38,7 @@
             <Font size="14.0" />
          </font>
       </Button>
-      <Button fx:id="smenuLogoutButton" layoutX="453.0" layoutY="300.0" mnemonicParsing="false" onAction="#smenuLogoutButtonPressed" prefHeight="111.0" prefWidth="268.0" style="-fx-background-color: ff7aa8;" text="LOGOUT" textFill="WHITE" />
-      <Button fx:id="smenuBackButton" layoutX="304.0" layoutY="487.0" mnemonicParsing="false" onAction="#smenuBackButtonPressed" prefHeight="58.0" prefWidth="193.0" style="-fx-background-color: ff7aa8;" text="BACK" textFill="WHITE" />
+      <Button fx:id="logoutButton" layoutX="453.0" layoutY="300.0" mnemonicParsing="false" onAction="#logoutButtonPressed" prefHeight="111.0" prefWidth="268.0" style="-fx-background-color: ff7aa8;" text="LOGOUT" textFill="WHITE" />
+      <Button fx:id="backButton" layoutX="304.0" layoutY="487.0" mnemonicParsing="false" onAction="#backButtonPressed" prefHeight="58.0" prefWidth="193.0" style="-fx-background-color: ff7aa8;" text="BACK" textFill="WHITE" />
    </children>
 </AnchorPane>

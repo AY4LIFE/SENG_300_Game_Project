@@ -11,7 +11,7 @@ public class CentralServer {
     private int PORT;
     private ServerSocket serverSocket;
     private Database database;
-    private LobbyManager lobbyManager;
+  //  private LobbyManager lobbyManager;
     private List<ClientHandler> connectedClients;
     private MatchmakingQueue matchmakingQueue;
     private TurnManager turnManager;
@@ -73,14 +73,14 @@ public class CentralServer {
     /**
      * Updates the lobby list
      */
-    public void lobbyUpdate() {
-
-        if (lobbyManager != null) {
-            for (ClientHandler client : connectedClients) {
-                client.sendMessage(Protocol.LOBBY_UPDATE + Protocol.DELIMITER);
-            }
-        }
-    }
+//    public void lobbyUpdate() {
+//
+//        if (lobbyManager != null) {
+//            for (ClientHandler client : connectedClients) {
+//                client.sendMessage(Protocol.LOBBY_UPDATE + Protocol.DELIMITER);
+//            }
+//        }
+//    }
 
     /**
      * Shows all connected players,lobbies etc
@@ -90,7 +90,7 @@ public class CentralServer {
         System.out.println("Server IP: " + serverIP);
         System.out.println("Port: " + PORT);
         System.out.println("Connected clients: " + connectedClients.size());
-        System.out.println("Active lobbies: " + lobbyManager.getAllLobbies().size());
+     //   System.out.println("Active lobbies: " + lobbyManager.getAllLobbies().size());
         System.out.println("Queue size: " + matchmakingQueue.getQueueSize());}
 
     /**
@@ -98,7 +98,6 @@ public class CentralServer {
      */
     public void processMatchmakingQueue() {
         // TODO: implement full matchmaking logic in iteration 3
-
     }
 
 }

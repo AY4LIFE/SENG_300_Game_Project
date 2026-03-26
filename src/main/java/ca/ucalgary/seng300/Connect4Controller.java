@@ -42,4 +42,32 @@ public class Connect4Controller extends BaseController {
         };
     }
 
+    // Called by ScreenManager every time this screen becomes active
+    @Override
+    public void onNavigatedTo(Object data) {
+        // Reset the board to empty every time the screen opens
+        resetBoard();
+
+        // TODO integration team: receive GameState from server and render the board
+        // GameState gameState = (GameState) data;
+        // if (gameState != null && gameState.getBoardData() != null) {
+        //     renderBoard(gameState.getBoardData());
+        // }
+
+        // TODO integration team: show whose turn it is using TurnManager
+        // TurnManager turnManager = (TurnManager) data;
+        // setTurnLabel(turnManager.getCurrentPlayer());
+    }
+
+    // Resets all circles back to empty — called at the start of each game
+    private void resetBoard() {
+        for (int row = 0; row < 6; row++) {
+            for (int col = 0; col < 7; col++) {
+                board[row][col].setFill(Color.web("#1a1a1a"));
+            }
+        }
+        // Reset turn label back to Player 1
+        turnLabel.setText("Player 1's Turn");
+    }
+
 }

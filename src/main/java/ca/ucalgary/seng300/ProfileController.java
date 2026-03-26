@@ -51,7 +51,7 @@ public class ProfileController extends BaseController{
 
     @FXML
     void SettingsButtonPressed(ActionEvent event) {
-
+        screenManager.switchTo("settings");
     }
 
 }

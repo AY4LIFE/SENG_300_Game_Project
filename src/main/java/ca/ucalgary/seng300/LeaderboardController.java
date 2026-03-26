@@ -61,7 +61,7 @@ public class LeaderboardController extends BaseController{
 
     @FXML
     void SettingsButtonPressed(ActionEvent event) { //switch to the settings page after pressing the Settings button from the leaderboard screen
-
+        screenManager.switchTo("settings");
     }
 
 }

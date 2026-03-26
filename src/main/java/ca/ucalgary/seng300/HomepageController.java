@@ -62,7 +62,7 @@ public class HomepageController extends BaseController {
 
     @FXML
     void SettingsButtonPressed(ActionEvent event) {
-    screenManager.switchTo("settings");
+        screenManager.switchTo("settings");
     }
 
 

@@ -14,9 +14,33 @@ public class ClientHandler implements Runnable {
     private int serverPort;
     private BufferedReader inputStream;
     private PrintWriter outputStream;
-   // private Player player;
     private boolean isConnected;
     private Queue<String> inQueue;
+    private Database database;
+
+    /**
+     * Server-side constructor: called by CentralServer when a client connects.
+     */
+    public ClientHandler(Socket socket, Database database) {
+        this.database = database;
+        try {
+            this.socket = socket;
+            this.inputStream = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            this.outputStream = new PrintWriter(socket.getOutputStream(), true);
+            this.isConnected = true;
+            this.inQueue = new LinkedList<>();
+        } catch (IOException e) {
+            e.printStackTrace();
+            this.isConnected = false;
+        }
+    }
+
+    /**
+     * Client-side constructor: call connectServer() after creating.
+     */
+    public ClientHandler() {
+        this.inQueue = new LinkedList<>();
+    }
 
     /**
      * Connects to the server
@@ -137,17 +161,101 @@ public class ClientHandler implements Runnable {
 
     /**
      * Parses the server response
+     * TODO: implement response routing once Protocol handling is defined
      */
     public void parseServerResponse(String response) {
-        if (isConnected) {
-            sendMessage(Protocol.JOIN_LOBBY + Protocol.DELIMITER + lobbyID);
-        }
+        // TODO: parse and dispatch incoming server messages
     }
 
 
     /**
-     * Runs the client handler thread
+     * Runs the client handler thread.
+     * Loops reading messages from the client and dispatches each to handleMessage().
+     * Cleans up the connection when the client disconnects or an error occurs.
      */
     @Override
-    public void run() {}
+    public void run() {
+        try {
+            String message;
+            while (isConnected && (message = inputStream.readLine()) != null) {
+                handleMessage(message);
+            }
+        } catch (IOException e) {
+            System.out.println("[ClientHandler] Connection lost: " + e.getMessage());
+        } finally {
+            disconnect();
+        }
+    }
+
+    /**
+     * Parses an incoming message and routes it to the correct handler.
+     * Expected format: COMMAND:arg1:arg2
+     */
+    private void handleMessage(String message) {
+        String[] parts = message.split(":", 3);
+        String command = parts[0];
+
+        switch (command) {
+            case Protocol.LOGIN:
+                handleLogin(parts);
+                break;
+            case Protocol.REGISTER:
+                handleRegister(parts);
+                break;
+            case Protocol.DISCONNECT:
+                disconnect();
+                break;
+            default:
+                sendMessage(Protocol.ERROR + ":Unknown command: " + command);
+        }
+    }
+
+    /**
+     * Handles a LOGIN request.
+     * Authenticates against the database and responds with player stats on success.
+     * Response format: LOGIN_SUCCESS:username:wins:losses:matchesPlayed:winRate
+     */
+    private void handleLogin(String[] parts) {
+        if (parts.length < 3) {
+            sendMessage("LOGIN_FAIL:Invalid request format");
+            return;
+        }
+        String username = parts[1];
+        String password = parts[2];
+
+        if (database.authenticateUser(username, password)) {
+            Player player = database.getUserData(username);
+            if (player != null) {
+                sendMessage("LOGIN_SUCCESS:" + username + ":"
+                        + player.getWins() + ":"
+                        + player.getLosses() + ":"
+                        + player.getMatchesPlayed() + ":"
+                        + player.getWinRate());
+            } else {
+                sendMessage("LOGIN_FAIL:User data not found");
+            }
+        } else {
+            sendMessage("LOGIN_FAIL:Invalid credentials");
+        }
+    }
+
+    /**
+     * Handles a REGISTER request.
+     * Creates a new user in the database.
+     * Response format: REGISTER_SUCCESS or REGISTER_FAIL:reason
+     */
+    private void handleRegister(String[] parts) {
+        if (parts.length < 3) {
+            sendMessage("REGISTER_FAIL:Invalid request format");
+            return;
+        }
+        String username = parts[1];
+        String password = parts[2];
+
+        if (database.registerUser(username, password)) {
+            sendMessage("REGISTER_SUCCESS");
+        } else {
+            sendMessage("REGISTER_FAIL:Username already taken");
+        }
+    }
 }

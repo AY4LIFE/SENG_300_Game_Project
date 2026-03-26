@@ -20,42 +20,41 @@ import java.io.*;
  */
 public class Player {
 
-    // -------------------------------------------------------------------------
+
     // Account Info
-    // -------------------------------------------------------------------------
+
     private String playerId;   // UUID generated at connection time
     private String username;   // Display name, stored in MongoDB
     private String password;   // Plain text password, stored in MongoDB
 
-    // -------------------------------------------------------------------------
+
     // Game Statistics — persisted in MongoDB users collection
-    // -------------------------------------------------------------------------
+
     private int wins;
     private int losses;
     private int matchesPlayed; // stored explicitly, not derived, for clean DB queries
     private double winRate;    // stored for fast leaderboard sorting (recalculated on each update)
 
-    // -------------------------------------------------------------------------
+
     // Lobby State — runtime only, not stored in MongoDB
-    // -------------------------------------------------------------------------
+
     private int currentLobbyID = -1; // -1 = not in any lobby
     private boolean isHost = false;
 
-    // -------------------------------------------------------------------------
+
     // Network — runtime only, not stored in MongoDB
-    // -------------------------------------------------------------------------
+
     private Socket socket;
     private PrintWriter out;
     private BufferedReader in;
 
-    // -------------------------------------------------------------------------
+
     // Constructors
-    // -------------------------------------------------------------------------
 
     /**
      * No-arg constructor.
      * Used by Database.java to build a Player from MongoDB data.
-     * No socket or streams — this is a data-only object in that context.
+     * No socket or streams, this is a data-only object in that context.
      */
 
     public Player() {
@@ -83,13 +82,12 @@ public class Player {
         }
     }
 
-    // -------------------------------------------------------------------------
+
     // Network
-    // -------------------------------------------------------------------------
 
     /**
      * Sends a message to this player over their socket connection.
-     * Null-safe — does nothing if the player has no active connection.
+     * Null safe, does nothing if the player has no active connection.
      *
      * @param message the message to send
      */
@@ -99,9 +97,9 @@ public class Player {
         }
     }
 
-    // -------------------------------------------------------------------------
+
     // Account Getters & Setters
-    // -------------------------------------------------------------------------
+
 
     public String getPlayerId() {
         return playerId;
@@ -127,96 +125,7 @@ public class Player {
         this.password = newPassword;
     }
 
-    // -------------------------------------------------------------------------
     // Game Stats Getters & Setters
-    // -------------------------------------------------------------------------
-
-    public int getWins() {
-        return wins;
-    }
-
-    public void setWins(int wins) {
-        this.wins = wins;
-    }
-
-    public int getLosses() {
-        return losses;
-    }
-
-    public void setLosses(int losses) {
-        this.losses = losses;
-    }
-
-    public int getMatchesPlayed() {
-        return matchesPlayed;
-    }
-
-    public void setMatchesPlayed(int matchesPlayed) {
-        this.matchesPlayed = matchesPlayed;
-    }
-
-    public double getWinRate() {
-        return winRate;
-    }
-
-    public void setWinRate(double winRate) {
-        this.winRate = winRate;
-    }
-
-    /**
-     * Returns win rate as a display-friendly percentage string.
-     * e.g. 0.6667 → "66.67%"
-     */
-    public String getWinRateFormatted() {
-        return String.format("%.2f%%", winRate * 100);
-    }
-
-    /**
-     * Increments wins or losses locally and recalculates winRate.
-     * Note: the authoritative stat update is done server-side in Database.updateUserStats().
-     * This method is for local/UI use only.
-     *
-     * @param won true if won, false if lost
-     */
-    public void updateStats(boolean won) {
-        if (won) wins++;
-        else losses++;
-        matchesPlayed++;
-        winRate = (matchesPlayed > 0) ? (double) wins / matchesPlayed : 0.0;
-    }
-
-    // -------------------------------------------------------------------------
-    // Network
-    // -------------------------------------------------------------------------
-
-    /**
-     * Sends a message to this player over their socket connection.
-     * Null-safe — does nothing if the player has no active connection.
-     *
-     * @param message the message to send
-     */
-    public void sendMessage(String message) {
-        if (out != null) {
-            out.println(message);
-        }
-    }
-
-    // -------------------------------------------------------------------------
-    // Account Getters & Setters
-    // -------------------------------------------------------------------------
-
-    public String getPlayerId() { return playerId; }
-    public void setPlayerId(String playerId) { this.playerId = playerId; }
-
-    public String getUsername() { return username; }
-    public void setUsername(String newUsername) { this.username = newUsername; }
-
-    public String getPassword() { return password; }
-    public void setPassword(String newPassword) { this.password = newPassword; }
-
-    // -------------------------------------------------------------------------
-    // Game Stats Getters & Setters
-    // -------------------------------------------------------------------------
 
     public int getWins() { return wins; }
     public void setWins(int wins) { this.wins = wins; }
@@ -231,8 +140,8 @@ public class Player {
     public void setWinRate(double winRate) { this.winRate = winRate; }
 
     /**
-     * Returns win rate as a display-friendly percentage string.
-     * e.g. 0.6667 → "66.67%"
+     * Returns win rate as a percentage string.
+     * e.g. 0.6667 -> "66.67%"
      */
     public String getWinRateFormatted() {
         return String.format("%.2f%%", winRate * 100);
@@ -240,7 +149,7 @@ public class Player {
 
     /**
      * Increments wins or losses locally and recalculates winRate.
-     * Note: the authoritative stat update is done server-side in Database.updateUserStats().
+     * Note: that the authoritative stat update is done server-side in Database.updateUserStats().
      * This method is for local/UI use only.
      *
      * @param won true if won, false if lost

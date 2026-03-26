@@ -13,8 +13,6 @@ import java.util.Scanner;
 public class Checkers implements IGame {
     private Checkerboard checkerboard;
     private boolean gameOver;
-    //private int currentPlayer;
-    //private String winnerUsername;
 
     private Player playerOne;
     private Player playerTwo;

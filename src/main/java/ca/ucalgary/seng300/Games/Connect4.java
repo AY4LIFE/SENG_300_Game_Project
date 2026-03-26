@@ -1,6 +1,7 @@
 package ca.ucalgary.seng300.Games;
 
 import ca.ucalgary.seng300.GameState;
+import ca.ucalgary.seng300.Player;
 
 import java.util.Scanner;
 
@@ -18,11 +19,14 @@ public class Connect4 implements IGame {
 
     private String[][] board; // reminder it goes: [ROW][COL]
     private boolean gameOver;
-    private String currentPlayer; // Red starts
-    private String winnerUsername;
     private int[] mostRecentMove;
     private Scanner scanner;
     private int lobbyID;
+
+    private Player playerOne;
+    private Player playerTwo;
+    private Player currentPlayer;
+    private Player winner;
 
     private static final int ROWS = 6;
     private static final int COLS = 7;
@@ -35,14 +39,24 @@ public class Connect4 implements IGame {
      * Constructor for each game Object
      * @param lobbyID the passed in lobby ID for the game
      */
-    public Connect4(int lobbyID) {
+    public Connect4(int lobbyID, Player playerOne, Player playerTwo) {
         this.lobbyID = lobbyID;
+        this.playerOne = playerOne;
+        this.playerTwo = playerTwo;
+        this.currentPlayer = playerOne; // playerOne always starts
         this.board = new String[ROWS][COLS];
         this.gameOver = false;
-        this.currentPlayer = PLAYER_ONE_TOKEN; // Red starts
-        this.winnerUsername = null;
+        this.winner = null;
         this.mostRecentMove = new int[]{0, 0};
         this.scanner = new Scanner(System.in);
+    }
+
+    private String getCurrentPlayerToken() {
+        if (currentPlayer == playerOne) {
+            return PLAYER_ONE_TOKEN;
+        } else {
+            return PLAYER_TWO_TOKEN;
+        }
     }
 
     // IGame interface required methods follow:
@@ -57,7 +71,7 @@ public class Connect4 implements IGame {
                 board[i][j] = EMPTY_SPACE;
             }
         }
-        System.out.println("The current player is: " + currentPlayer);
+        System.out.println("The current player is: " + currentPlayer.getUsername());
     }
 
     /**
@@ -75,7 +89,7 @@ public class Connect4 implements IGame {
         // Drop the token to the lowest available row in the chosen column
         for (int i = ROWS - 1; i >= 0; i--) {
             if (board[i][columnChoice].equals(EMPTY_SPACE)) {
-                board[i][columnChoice] = currentPlayer;
+                board[i][columnChoice] = getCurrentPlayerToken();
                 mostRecentMove[0] = i;
                 mostRecentMove[1] = columnChoice;
                 break; //apply the move and then break
@@ -117,7 +131,11 @@ public class Connect4 implements IGame {
      */
     @Override
     public String getWinner() {
-        return winnerUsername;
+        if (winner != null) {
+            return winner.getUsername();
+        } else {
+            return null;
+        }
     }
 
     /**
@@ -137,8 +155,8 @@ public class Connect4 implements IGame {
         GameState state = new GameState(lobbyID);
         state.setBoardData(getBoardStateString());
         state.setGameOver(gameOver);
-        if (winnerUsername != null) {
-            state.setWinner(winnerUsername);
+        if (winner != null) {
+            state.setWinner(winner.getUsername());
         }
         return state;
     }
@@ -167,8 +185,8 @@ public class Connect4 implements IGame {
     @Override
     public void resetGame() {
         gameOver = false;
-        currentPlayer = PLAYER_ONE_TOKEN;
-        winnerUsername = null;
+        currentPlayer = playerOne;
+        winner = null;
         mostRecentMove = new int[]{0, 0};
         startGame(); // re-initializes the board
     }
@@ -177,12 +195,12 @@ public class Connect4 implements IGame {
      * This function changes the current player from 🔴 to 🟡 and vice versa
      */
     public void changePlayer() {
-        if (currentPlayer.equals(PLAYER_ONE_TOKEN)) {
-            currentPlayer = PLAYER_TWO_TOKEN;
+        if (currentPlayer == playerOne) {
+            currentPlayer = playerTwo;
         } else {
-            currentPlayer = PLAYER_ONE_TOKEN;
+            currentPlayer = playerOne;
         }
-        System.out.println("The Current Player is: " + currentPlayer);
+        System.out.println("The Current Player is: " + currentPlayer.getUsername());
     }
     /**
      * This functions prints out what Connect_Four_Board currently looks like
@@ -274,7 +292,7 @@ public class Connect4 implements IGame {
             if (checkCol < 0 || checkCol >= COLS) {
                 break;
             }
-            if (!board[checkRow][checkCol].equals(currentPlayer)) {
+            if (!board[checkRow][checkCol].equals(getCurrentPlayerToken())) {
                 break;
             }
             // Token matches increment count
@@ -318,12 +336,13 @@ public class Connect4 implements IGame {
         while (!isGameOver()) {
             printBoard();
             dropToken();
-            boolean winner = checkWinner(mostRecentMove[0], mostRecentMove[1]);
+            boolean hasWinner = checkWinner(mostRecentMove[0], mostRecentMove[1]);
             boolean tie = checkForTies();
-            if (winner) {
+            if (hasWinner) {
                 printBoard();
-                System.out.println("The winner is: " + currentPlayer);
-                winnerUsername = currentPlayer;
+                winner = currentPlayer;
+                System.out.println("The winner is: " + winner.getUsername());
+
                 gameOver = true;
                 break;
             } else if (tie) {

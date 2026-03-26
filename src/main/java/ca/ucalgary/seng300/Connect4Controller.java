@@ -1,5 +1,31 @@
 package ca.ucalgary.seng300;
 
+import javafx.fxml.FXML;
+import javafx.scene.control.Label;
+import javafx.scene.control.Button;
+import javafx.scene.layout.GridPane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
+import javafx.event.ActionEvent;
+
+// Controller for the Connect 4 board screen
 public class Connect4Controller extends BaseController {
+
+    // The turn indicator label at the top of the screen
+    @FXML private Label turnLabel;
+
+    // The board grid
+    @FXML private GridPane boardGrid;
+
+    // All 42 circles on the board — named by row and column e.g. c23 = row 2 column 3
+    @FXML private Circle c00, c01, c02, c03, c04, c05, c06;
+    @FXML private Circle c10, c11, c12, c13, c14, c15, c16;
+    @FXML private Circle c20, c21, c22, c23, c24, c25, c26;
+    @FXML private Circle c30, c31, c32, c33, c34, c35, c36;
+    @FXML private Circle c40, c41, c42, c43, c44, c45, c46;
+    @FXML private Circle c50, c51, c52, c53, c54, c55, c56;
+
+    // Stores all circles in a 2D array so they can be accessed by row and column index
+    private Circle[][] board;
 
 }

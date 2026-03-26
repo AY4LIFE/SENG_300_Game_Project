@@ -97,9 +97,8 @@ public class CentralServer {
      * Matches players in queue based on their stats
      */
     public void processMatchmakingQueue() {
-        // TODO: process matchmaking queue using MatchmakingQueue
-        // TODO: match players based on stats from Database
-        // TODO: create lobby using LobbyManager when match is found
+        // TODO: implement full matchmaking logic in iteration 3
+
     }
 
 }

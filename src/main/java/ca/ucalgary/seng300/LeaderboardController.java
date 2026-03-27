@@ -51,12 +51,19 @@ public class LeaderboardController extends BaseController{
 
     @FXML
     void LogoutButtonPressed(ActionEvent event) { //quit the program after pressing the logout button from the leaderboard screen
-
+        screenManager.switchTo("mainLogin");
     }
 
     @FXML
     void ProfileButtonPressed(ActionEvent event) { //switch to the profile page after pressing the Profile button from the Leaderboard screen
         screenManager.switchTo("Profile");
+    }
+
+    @FXML
+    void RefreshButtonPressed(ActionEvent event) { //refresh leaderboard data after button press
+        TableView.setVisible(false);
+        //in between these lines make any changes to the data from the database
+        TableView.setVisible(true);
     }
 
     @FXML

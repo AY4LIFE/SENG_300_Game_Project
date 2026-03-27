@@ -155,7 +155,7 @@ public class Lobby {
     }
 
     /**
-     * Returns true if the given username matches the host of this lobby.
+     * Returns true if the given username matches the host of this lobbyHad
      */
     public boolean isHost(String username){
         if(hostUsername.equals(username)){

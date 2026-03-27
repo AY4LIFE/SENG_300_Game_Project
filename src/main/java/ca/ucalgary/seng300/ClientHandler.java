@@ -14,7 +14,7 @@ public class ClientHandler implements Runnable {
     private int serverPort;
     private BufferedReader inputStream;
     private PrintWriter outputStream;
-   // private Player player;
+   private Player player;
     private boolean isConnected;
     private Queue<String> inQueue;
 

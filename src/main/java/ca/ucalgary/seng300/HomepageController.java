@@ -56,7 +56,7 @@ public class HomepageController extends BaseController {
     }
 
     @FXML
-    void ProfileButtonPressed(ActionEvent event) { //switch to the profile page after being pressed
+    void ProfileButtonPressed(ActionEvent event) {
         screenManager.switchTo("Profile");
     }
 
@@ -68,7 +68,7 @@ public class HomepageController extends BaseController {
 
     @FXML
     void ViewStatsButtonPressed(ActionEvent event) {
-
+        screenManager.switchTo("PersonalStats");
     }
 
 }

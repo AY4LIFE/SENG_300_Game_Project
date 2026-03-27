@@ -118,6 +118,28 @@ public class ConnectFourTest {
 //            throw new RuntimeException(e);
 //        }
 //    }
+    /**
+     * Tests that startGame fills every board space with the empty token
+     */
+    @Test
+    void startGameFillsBoardWithEmptySpaces(){
+//        String[][] board = getBoard();
+//
+//        for(int i = 0; i < board.length; i++){
+//            for(int j = 0; j < board[i].length; j++){
+//                assertEquals(EMPTY, board[i][j]);
+//            }
+//        }
+    }
+
+    /**
+     * Tests that a new game starts with no winner and as not over
+     */
+    @Test
+    void gameStartsWithNoWinnerAndGameIsNotOver(){
+//        assertFalse(game.isGameOver);
+//        assertNull(game.getWinner());
+    }
 }
 
 

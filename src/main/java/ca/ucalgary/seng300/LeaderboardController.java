@@ -60,6 +60,13 @@ public class LeaderboardController extends BaseController{
     }
 
     @FXML
+    void RefreshButtonPressed(ActionEvent event) { //refresh leaderboard data after button press
+        TableView.setVisible(false);
+        //in between these lines make any changes to the data from the database
+        TableView.setVisible(true);
+    }
+
+    @FXML
     void SettingsButtonPressed(ActionEvent event) { //switch to the settings page after pressing the Settings button from the leaderboard screen
         screenManager.switchTo("settings");
     }

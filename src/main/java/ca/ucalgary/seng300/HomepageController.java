@@ -52,7 +52,7 @@ public class HomepageController extends BaseController {
 
     @FXML
     void LogoutButtonPressed(ActionEvent event) { //quit the program after being pressed
-
+        screenManager.switchTo("mainLogin");
     }
 
     @FXML

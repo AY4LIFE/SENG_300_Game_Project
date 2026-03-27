@@ -51,7 +51,7 @@ public class LeaderboardController extends BaseController{
 
     @FXML
     void LogoutButtonPressed(ActionEvent event) { //quit the program after pressing the logout button from the leaderboard screen
-
+        screenManager.switchTo("mainLogin");
     }
 
     @FXML

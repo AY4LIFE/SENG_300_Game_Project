@@ -44,7 +44,7 @@ public class LobbyManager {
     /**
      * Returns a list of all currently active lobbies.
      */
-    public List<Lobby> getallLobbyList() {
+    public List<Lobby> getAllLobbies() {
         return new ArrayList<>(lobbies.values());
     }
 

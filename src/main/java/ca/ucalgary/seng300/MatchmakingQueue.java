@@ -70,8 +70,11 @@ public int getQueueSize() {
  * Calculates the match score between two players
  */
 public double calculateMatchScore(Player player1, Player player2) {
-
-    return 0.0; }
+    double winRate1 = player1.getWinRate();
+    double winRate2 = player2.getWinRate();
+    double difference = Math.abs(winRate1 - winRate2);
+    return 1.0 - difference;
+    }
 
 
 /**
@@ -79,15 +82,16 @@ public double calculateMatchScore(Player player1, Player player2) {
  */
 public Lobby createMatchedLobby(List<Player> players) {
 
-    // TODO add getters to client handler to fix error
-
-    for (Player player : players){
-        for (ClientHandler client : CentralServer.getConnectedClients()) {
-            if (client.getPlayer().getUsername().equals(player.getUsername())) {
-                client.sendMessage(Protocol.MATCH_FOUND + Protocol.DELIMITER + lobbyID);
-            }
+    if (lobbyManager != null && players != null) {
+        String hostUsername = players.get(0).getUsername();
+        Lobby lobby = lobbyManager.createPrivateLobby("Matched Lobby", hostUsername, players.size());
+        for (Player player : players) {
+            lobby.addPlayer(player.getUsername());
         }
+        notifyPlayersOfMatch(lobby.getLobbyID(), players);
+        return lobby;
     }
+    return null;
 }
 
 /**
@@ -98,7 +102,7 @@ public void notifyPlayersOfMatch(int lobbyID, List<Player> players) {
     // TODO add getters to client handler to fix error
 
     for (Player player : players) {
-        for (ClientHandler client : CentralServer.getConnectedClients()) {
+        for (ClientHandler client : centralServer.getConnectedClients()) {
             if (client.getPlayer().getUsername().equals(player.getUsername())) {
                 client.sendMessage(Protocol.MATCH_FOUND + Protocol.DELIMITER + lobbyID);
             }

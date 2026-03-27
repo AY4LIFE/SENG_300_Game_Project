@@ -17,8 +17,6 @@ public class CentralServer {
     private TurnManager turnManager;
 
 
-
-
     /**
      * Starts the server and begins listening for connections
      */
@@ -75,6 +73,13 @@ public class CentralServer {
     public String getServerIP() {
         return serverIP;
     }
+
+
+    public List<ClientHandler> getConnectedClients() {
+        return connectedClients;
+    }
+
+
 
     /**
      * Updates the lobby list

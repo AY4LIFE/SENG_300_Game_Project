@@ -16,7 +16,7 @@ public class ClientHandler implements Runnable {
     private PrintWriter outputStream;
    private Player player;
     private boolean isConnected;
-    private Queue<String> inQueue;
+    private Queue<String> inQueue = new LinkedList<>();
 
     public ClientHandler(Socket socket){
         this.socket = socket;
@@ -148,15 +148,40 @@ public class ClientHandler implements Runnable {
     public boolean isConnected() {
         return isConnected; }
 
-//    /**
-//     * Parses the server response
-//     */
-//    public void parseServerResponse(String response) {
-//      //  Lobby lobby = new Lobby();
-//        if (isConnected) {
-//            sendMessage(Protocol.JOIN_LOBBY + Protocol.DELIMITER + lobby.getLobbyID());
-//        }
-//    }
+    /**
+     * Parses the server response
+     */
+    public void parseServerResponse(String response) {
+    if (response == null || response.isEmpty()) {
+        System.err.println("ClientHandler Empty response received.");
+        return;
+    }
+
+    String[] parts = response.split(Protocol.DELIMITER);
+    String command = parts[0];
+
+    switch (command) {
+        case Protocol.SUCCESS:
+            System.out.println("ClientHandler Action successful.");
+            break;
+        case Protocol.ERROR:
+            System.out.println("ClientHandler Error: " + (parts.length > 1 ? parts[1] : "Unknown error"));
+            break;
+        case Protocol.MATCH_FOUND:
+            System.out.println("ClientHandler Match found Lobby ID: " + (parts.length > 1 ? parts[1] : "Unknown"));
+            break;
+        case Protocol.LOBBY_UPDATE:
+            System.out.println("ClientHandler Lobby updated: " + (parts.length > 1 ? parts[1] : ""));
+            break;
+        case Protocol.DISCONNECT:
+            System.out.println("ClientHandler Disconnected from server.");
+            disconnect();
+            break;
+        default:
+            System.out.println("ClientHandler Unknown command: " + command);
+            break;
+    }
+}
 
     public Player getPlayer() {
         return player;
@@ -167,6 +192,19 @@ public class ClientHandler implements Runnable {
      */
     @Override
     public void run() {
+        try {
+            inputStream = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            outputStream = new PrintWriter(socket.getOutputStream(), true);
+            isConnected = true;
 
+            String message;
+            while ((message = inputStream.readLine()) != null) {
+                parseServerResponse(message);
+            }
+        } catch (IOException e) {
+            System.err.println("ClientHandler Connection error: " + e.getMessage());
+        } finally {
+            disconnect();
+        }
     }
 }

@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1000.0" style="-fx-background-color: #606060;;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.PersonalStats">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1000.0" style="-fx-background-color: #606060;;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.PersonalStatsController">
    <top>
       <HBox alignment="CENTER_LEFT" prefHeight="80.0" prefWidth="600.0" spacing="20.0" style="-fx-background-color: #1a1a1a;; -fx-padding: 10 30 10 30;;" BorderPane.alignment="CENTER">
          <children>
@@ -61,7 +61,7 @@
    <bottom>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <Button fx:id="BacktoHomeButton" mnemonicParsing="false" onAction="#BacktoHomeButotnPressed" prefHeight="46.0" prefWidth="157.0" style="-fx-font-family: &quot;Comic Sans MS&quot;; -fx-background-color: #ff7aa8; -fx-text-fill: &quot;white&quot;; -fx-background-radius: 8; -fx-font-size: 14;" text="Back to Home" />
+            <Button fx:id="BacktoHomeButton" mnemonicParsing="false" onAction="#BacktoHomeButtonPressed" prefHeight="46.0" prefWidth="157.0" style="-fx-font-family: &quot;Comic Sans MS&quot;; -fx-background-color: #ff7aa8; -fx-text-fill: &quot;white&quot;; -fx-background-radius: 8; -fx-font-size: 14;" text="Back to Home" />
          </children>
       </HBox>
    </bottom>

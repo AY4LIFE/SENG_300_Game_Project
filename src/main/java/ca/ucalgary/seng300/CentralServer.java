@@ -7,14 +7,16 @@ import java.util.ArrayList;
 
 public class CentralServer {
 
-    private String serverIP;
-    private int PORT;
+    private String serverIP; // IP that server runs on
+    private int PORT; // the port number clients connect to
     private ServerSocket serverSocket;
     private Database database;
-  //  private LobbyManager lobbyManager;
-    private List<ClientHandler> connectedClients;
+    private LobbyManager lobbyManager;
+    private List<ClientHandler> connectedClients =  new ArrayList<>();;
     private MatchmakingQueue matchmakingQueue;
     private TurnManager turnManager;
+
+
 
 
     /**
@@ -49,14 +51,18 @@ public class CentralServer {
      * Accepts incoming client connections and assigns them a ClientHandler
      */
     public void acceptConnections() {
-        while (true){
+        while (true) {
             try {
-                Socket clientSocket = serverSocket.accept(); //waits for a client
+                Socket clientSocket = serverSocket.accept();
                 ClientHandler handler = new ClientHandler(clientSocket);
                 connectedClients.add(handler);
-                new Thread(handler).start(); // run each client on its own thread
-
-            }catch (IOException e){
+                new Thread(handler).start();
+                System.out.println("New client connected: " + clientSocket.getInetAddress());
+            } catch (IOException e) {
+                if (serverSocket.isClosed()) {
+                    System.out.println("Server stopped accepting connections.");
+                    break;
+                }
                 e.printStackTrace();
             }
         }
@@ -73,14 +79,14 @@ public class CentralServer {
     /**
      * Updates the lobby list
      */
-//    public void lobbyUpdate() {
-//
-//        if (lobbyManager != null) {
-//            for (ClientHandler client : connectedClients) {
-//                client.sendMessage(Protocol.LOBBY_UPDATE + Protocol.DELIMITER);
-//            }
-//        }
-//    }
+    public void lobbyUpdate() {
+
+        if (lobbyManager != null) {
+            for (ClientHandler client : connectedClients) {
+                client.sendMessage(Protocol.LOBBY_UPDATE + Protocol.DELIMITER);
+            }
+        }
+    }
 
     /**
      * Shows all connected players,lobbies etc
@@ -90,7 +96,7 @@ public class CentralServer {
         System.out.println("Server IP: " + serverIP);
         System.out.println("Port: " + PORT);
         System.out.println("Connected clients: " + connectedClients.size());
-     //   System.out.println("Active lobbies: " + lobbyManager.getAllLobbies().size());
+        System.out.println("Active lobbies: " + lobbyManager.getallLobbyList().size());
         System.out.println("Queue size: " + matchmakingQueue.getQueueSize());}
 
     /**

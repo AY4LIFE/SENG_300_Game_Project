@@ -18,6 +18,10 @@ public class ClientHandler implements Runnable {
     private boolean isConnected;
     private Queue<String> inQueue;
 
+    public ClientHandler(Socket socket){
+        this.socket = socket;
+    }
+
     /**
      * Connects to the server
      */
@@ -87,7 +91,7 @@ public class ClientHandler implements Runnable {
      */
     public boolean sendRegisterRequest(String username, String password) {
         if (isConnected) {
-            sendMessage(Protocol.LOGIN + Protocol.DELIMITER + username + Protocol.DELIMITER + password);
+            sendMessage(Protocol.REGISTER + Protocol.DELIMITER + username + Protocol.DELIMITER + password);
             String response = receiveMessage();
             return response != null && response.equals("SUCCESS");
         }
@@ -97,6 +101,9 @@ public class ClientHandler implements Runnable {
      * Requests to join a lobby
      */
     public void requestLobbyJoin(int lobbyID) {
+        if (isConnected) {
+            sendMessage(Protocol.JOIN_LOBBY + Protocol.DELIMITER + lobbyID);
+        }
     }
 
     /**
@@ -127,7 +134,13 @@ public class ClientHandler implements Runnable {
      */
     public boolean kickPlayer(String username, String lobbyID) {
 
-        return false; }
+        if (isConnected) {
+            sendMessage(Protocol.KICK_PLAYER + Protocol.DELIMITER + username + Protocol.DELIMITER + lobbyID);
+            String response = receiveMessage();
+            return response != null && response.equals("SUCCESS");
+        }
+        return false;
+    }
 
     /**
      * Checks if the client is connected
@@ -135,19 +148,25 @@ public class ClientHandler implements Runnable {
     public boolean isConnected() {
         return isConnected; }
 
-    /**
-     * Parses the server response
-     */
-    public void parseServerResponse(String response) {
-        if (isConnected) {
-            sendMessage(Protocol.JOIN_LOBBY + Protocol.DELIMITER + lobbyID);
-        }
-    }
+//    /**
+//     * Parses the server response
+//     */
+//    public void parseServerResponse(String response) {
+//      //  Lobby lobby = new Lobby();
+//        if (isConnected) {
+//            sendMessage(Protocol.JOIN_LOBBY + Protocol.DELIMITER + lobby.getLobbyID());
+//        }
+//    }
 
+    public Player getPlayer() {
+        return player;
+    }
 
     /**
      * Runs the client handler thread
      */
     @Override
-    public void run() {}
+    public void run() {
+
+    }
 }

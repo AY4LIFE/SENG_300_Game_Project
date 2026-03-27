@@ -1,19 +1,28 @@
 package ca.ucalgary.seng300;
 
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
 
 public class MatchmakingQueue {
-    private Queue<Player> waitingPlayers;
+    private Queue<Player> waitingPlayers = new LinkedList<>();
     private LobbyManager lobbyManager;
     private int maxPlayersPerLobby;
     private int matchmakingThreshold;
 
 
+    private CentralServer centralServer;
+
+    public MatchmakingQueue(CentralServer centralServer) {
+        this.centralServer = centralServer;
+        this.waitingPlayers = new LinkedList<>();
+    }
+
 /**
  * Adds a player to the matchmaking queue
  */
 public boolean addToQueue(Player player){
+
     if (player != null && !waitingPlayers.contains(player)) {
         waitingPlayers.add(player);
         return true;
@@ -54,12 +63,16 @@ public int getQueueSize() {
     return waitingPlayers.size();
 }
 
+
+
+// TODO
 /**
  * Calculates the match score between two players
  */
 public double calculateMatchScore(Player player1, Player player2) {
 
     return 0.0; }
+
 
 /**
  * Creates a matched lobby for a list of players
@@ -68,9 +81,8 @@ public Lobby createMatchedLobby(List<Player> players) {
 
     // TODO add getters to client handler to fix error
 
-
     for (Player player : players){
-        for (ClientHandler client : centralServer.getConnectedClients()) {
+        for (ClientHandler client : CentralServer.getConnectedClients()) {
             if (client.getPlayer().getUsername().equals(player.getUsername())) {
                 client.sendMessage(Protocol.MATCH_FOUND + Protocol.DELIMITER + lobbyID);
             }
@@ -86,7 +98,7 @@ public void notifyPlayersOfMatch(int lobbyID, List<Player> players) {
     // TODO add getters to client handler to fix error
 
     for (Player player : players) {
-        for (ClientHandler client : centralServer.getConnectedClients()) {
+        for (ClientHandler client : CentralServer.getConnectedClients()) {
             if (client.getPlayer().getUsername().equals(player.getUsername())) {
                 client.sendMessage(Protocol.MATCH_FOUND + Protocol.DELIMITER + lobbyID);
             }

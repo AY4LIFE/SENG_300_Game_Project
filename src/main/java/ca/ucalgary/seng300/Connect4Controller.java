@@ -138,9 +138,9 @@ public class Connect4Controller extends BaseController {
         screenManager.showInfoAlert("Game Over", winnerUsername + " wins!");
     }
 
-    // Back button — goes back to the homepage
+    // Exit button — goes back to the homepage
     @FXML
-    private void onBackClicked(ActionEvent event) {
+    private void onExitClicked(ActionEvent event) {
         screenManager.switchTo("Homepage");
     }
 

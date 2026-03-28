@@ -167,34 +167,56 @@ Our team is organized into specialized groups, each responsible for different as
 
 ## 🚀 Getting Started
 
+### Prerequisites
+
+- **JDK 25**
+- **Maven** (or use the included Maven Wrapper — no install needed)
+- **MongoDB** running locally on `localhost:27017`, or a remote Atlas URI
+
 ### Installation
 
-2. **Install dependencies** --> **TODO**
+1. **Clone the repository**
 ```bash
-   # Add your specific installation commands
-   npm install
-   # or
-   pip install -r requirements.txt
-   # or
-   mvn install
+git clone <repo-url>
+cd <repo-directory>
 ```
 
-3. **Set up environment** --> **TODO**
+2. **Install dependencies** (Maven downloads everything automatically on first run)
 ```bash
-   # Copy example config
-   cp .env.example .env
-   # Edit .env with your settings
+./mvnw install       # macOS / Linux
+.\mvnw.cmd install   # Windows
 ```
 
-4. **Run the project** --> **TBD**
-```bash
-   # Add your run commands
-   npm start
-   # or
-   python main.py
-   # or
-   ./gradlew run
+### Environment Setup
+
+The app reads the database connection string from the `MONGODB_URI` environment variable.
+If the variable is not set, it defaults to `mongodb://localhost:27017`.
+
+To use a custom URI (e.g. MongoDB Atlas), create a `.env` file in the project root:
 ```
+MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/
+```
+
+Then set it in your shell before running, or configure it in your IDE's run configuration:
+```bash
+export MONGODB_URI=mongodb+srv://...   # macOS / Linux
+$env:MONGODB_URI="mongodb+srv://..."   # Windows PowerShell
+```
+
+### Run the Project
+
+**Option A — IntelliJ (recommended)**
+1. Open the Maven tool window
+2. Expand: Project → Plugins → javafx
+3. Double-click **javafx:run**
+
+**Option B — Terminal (Maven Wrapper)**
+```bash
+./mvnw javafx:run       # macOS / Linux
+.\mvnw.cmd javafx:run   # Windows
+```
+
+> Do **not** run `GameApp` directly via the green play button — JavaFX must be launched through Maven to load correctly.
 
 ## 🔄 Development Workflow
 

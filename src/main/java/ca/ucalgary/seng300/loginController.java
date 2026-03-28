@@ -76,4 +76,8 @@ public class loginController extends BaseController {
     @FXML
     private Label InvalidMessage;
 
+    @Override
+    public void initialize() {
+        InvalidMessage.setVisible(false);
+    }
 }

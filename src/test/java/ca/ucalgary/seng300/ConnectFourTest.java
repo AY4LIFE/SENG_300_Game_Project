@@ -7,6 +7,7 @@ import java.io.*;
 import java.util.*;
 import java.lang.reflect.*;
 //Need reflection to access private fields, like board, currentPlayer, gameOver, winnerUsername, and scanner
+//Had help from chatGpt on how to access these fields, so everything with "Helper for reflection"
 
 public class ConnectFourTest {
 
@@ -137,8 +138,162 @@ public class ConnectFourTest {
      */
     @Test
     void gameStartsWithNoWinnerAndGameIsNotOver(){
-//        assertFalse(game.isGameOver);
+//        assertFalse(game.isGameOver());
 //        assertNull(game.getWinner());
+    }
+
+
+    /**
+     * Tests that applyMove() drops the token into the lowest available row
+     */
+    @Test
+    void applyMoveDropsTokenInBottomRow(){
+//        boolean result = game.applyMove(1);
+//        String[][] board = getBoard();
+//        int bottomRow = board.length - 1;
+//        int chosenCol = 1;
+//        int colIndex = chosenCol - 1;
+//        assertTrue(result);
+//        assertEquals(RED, board[bottomRow][colIndex]);
+    }
+
+    /**
+     * Tests that applyMove() returns true for a valid move
+     */
+    @Test
+    void applyMoveIsTrueForValidMove(){
+//        assertTrue(game.applyMove(1));
+    }
+
+
+    /**
+     * Tests that applyMove() allows stacks of different tokens in the same column
+     */
+    @Test
+    void applyMoveStacksTokensInSameColumn(){
+//        int move = 1;
+//        game.applyMove(move);
+//        game.changePlayer();
+//        game.applyMove(move);
+
+//        String[][] board = getBoard();
+//        int bottomRow = board.length - 1;
+//        int colIndex = move - 1;
+
+//        assertEquals(RED, board[bottomRow][colIndex]);
+//        assertEquals(YELLOW, board[bottomRow - 1][colIndex]);
+    }
+
+
+
+    /**
+     * Tests that applyMove() returns false for invalid moves, non-int and out of range col inputs
+     */
+    @Test
+    void applyMoveReturnsFalseForInvalidMove(){
+//        String[][] board = getBoard();
+//        int  invalidCol = board[0].length + 1;
+
+//        assertFalse(game.applyMove("string, supposed to be int"));
+//        assertFalse(game.applyMove(0));
+//        assertFalse(game.applyMove(invalidCol));
+    }
+
+    /**
+     * Tests that isValidMove() returns true for a valid open column
+     */
+    @Test
+    void isValidMoveReturnsTrueForOpenColumn(){
+//        String username = "testUser";
+//        assertTrue(game.isValidMove(1, username));
+    }
+
+    /**
+     * Tests that isValidMove() correctly rejects non-int & out of range inputs
+     */
+    @Test
+    void isValidMoveRejectsInvalidInputs(){
+//        String[][] board = getBoard();
+//        int  invalidCol = board[0].length + 1;
+//        String username = "testUser";
+
+//        assertFalse(game.isValidMove("3", username));
+//        assertFalse(game.isValidMove(0, username));
+//        assertFalse(game.isValidMove(invalidCol, username));
+    }
+
+
+    /**
+     * Tests that isValidMove() correctly returns false when a col is full
+     */
+    @Test
+    void isValidMoveReturnsFalseWhenColumnIsFull(){
+//        String[][] board = getBoard();
+//        int  rows = board.length;
+//        int move = 1;
+//        String username = "testUser";
+
+//        for(int i = 0; i < rows; i++){
+//            game.applyMove(move);
+//            if(i < rows - 1){
+//                game.changePlayer();
+//            }
+//        }
+
+//        assertFalse(game.isValidMove(move, username));
+    }
+
+    /**
+     * Tests that getBoardStateString() reflects a move on the board
+     */
+    @Test
+    void getBoardStateStringShowsPlacedToken(){
+//        game.applyMove(1);
+//        String boardState = game.getBoardStateString();
+//        assertTrue(boardState.contains(RED));
+    }
+
+
+    /**
+     * Tests that getGameState() shows the correct board data after making a move
+     */
+    @Test
+    void getGameStateShowsCorrectDataAfterOneMove(){
+//        game.applyMove(1);
+//        GameState state = game.getGameState();
+//        assertEquals(game.getBoardStateString(), state.getBoardData()); //Board data should match actual board
+//        assertFalse(state.isGameOver()); //Game should not be over after 1 move
+//        assertNull(state.getWinner()); //There should also be no winner yet
+    }
+
+
+    /**
+     * Tests that resetGame() clears the board and resets state values
+     */
+    @Test
+    void resetGameClearsBoardAndResetsStateValues() {
+//        game.applyMove(1);
+//        game.changePlayer();
+//        setWinnerUsername(RED); //Faking a winner
+//        setGameOver(true); //Faking & Making the game over
+
+//        game.resetGame();
+//        String[][] board = getBoard();
+
+//        assertFalse(game.isGameOver()); //Game should no longer be over after reset
+//        assertNull(game.getWinner()); //Also should be no winner
+//        for(int i = 0; i < board.length; i++){
+//            for(int j = 0; j < board[i].length; j++){
+//                assertEquals(EMPTY, board[i][j]); //Board should be empty again
+//            }
+//        }
+
+//        int move = 1;
+//        int bottomRow = board.length - 1;
+//        int colIndex = move - 1;
+//
+//        game.applyMove(move); //First move because of reset, so it should be red
+//        assertEquals(RED, board[bottomRow][colIndex]);
     }
 }
 

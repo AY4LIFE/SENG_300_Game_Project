@@ -26,8 +26,9 @@ public class Database {
     private MongoCollection<Document> usersCollection;
     private MongoCollection<Document> matchesCollection;
 
-    // Connection string - update host/port if needed
-    private static final String CONNECTION_STRING = "mongodb://localhost:27017";
+    private static final String CONNECTION_STRING = System.getenv("MONGODB_URI") != null
+            ? System.getenv("MONGODB_URI")
+            : "mongodb://localhost:27017";
     private static final String DATABASE_NAME = "seng300_platform";
     private static final String USERS_COLLECTION = "users";
     private static final String MATCHES_COLLECTION = "matches";

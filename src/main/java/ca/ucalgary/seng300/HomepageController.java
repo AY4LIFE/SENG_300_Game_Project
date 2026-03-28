@@ -32,7 +32,7 @@ public class HomepageController extends BaseController {
 
     @FXML
     void CheckersButtonPressed(ActionEvent event) {
-
+        screenManager.switchTo("Checkers");
     }
 
     @FXML

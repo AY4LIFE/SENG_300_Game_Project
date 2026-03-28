@@ -2,8 +2,8 @@ package ca.ucalgary.seng300;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public class CentralServer {
 
@@ -74,14 +74,14 @@ public class CentralServer {
     /**
      * Updates the lobby list
      */
-    public void lobbyUpdate() {
-
-        if (lobbyManager != null) {
-            for (ClientHandler client : connectedClients) {
-                client.sendMessage(Protocol.LOBBY_UPDATE + Protocol.DELIMITER);
-            }
-        }
-    }
+//    public void lobbyUpdate() {
+//
+//        if (lobbyManager != null) {
+//            for (ClientHandler client : connectedClients) {
+//                client.sendMessage(Protocol.LOBBY_UPDATE + Protocol.DELIMITER);
+//            }
+//        }
+//    }
 
     /**
      * Shows all connected players,lobbies etc
@@ -91,16 +91,14 @@ public class CentralServer {
         System.out.println("Server IP: " + serverIP);
         System.out.println("Port: " + PORT);
         System.out.println("Connected clients: " + connectedClients.size());
-        System.out.println("Active lobbies: " + lobbyManager.getAllLobbies().size());
+     //   System.out.println("Active lobbies: " + lobbyManager.getAllLobbies().size());
         System.out.println("Queue size: " + matchmakingQueue.getQueueSize());}
 
     /**
      * Matches players in queue based on their stats
      */
     public void processMatchmakingQueue() {
-        // TODO: process matchmaking queue using MatchmakingQueue
-        // TODO: match players based on stats from Database
-        // TODO: create lobby using LobbyManager when match is found
+        // TODO: implement full matchmaking logic in iteration 3
     }
 
 }

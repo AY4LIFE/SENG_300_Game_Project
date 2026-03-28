@@ -90,7 +90,7 @@
                               <Image url="@Images/Checkers.png" />
                            </image>
                         </ImageView>
-                        <Button fx:id="TicTacToeButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#TicTacToeButtonPressed" style="-fx-text-fill: white; -fx-background-color: #ff7aa8; -fx-background-radius: 8; -fx-font-size: 14; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Play Checkers" textAlignment="CENTER" />
+                        <Button fx:id="CheckersButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#CheckersButtonPressed" style="-fx-text-fill: white; -fx-background-color: #ff7aa8; -fx-background-radius: 8; -fx-font-size: 14; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Play Checkers" textAlignment="CENTER" />
                      </children>
                   </VBox>
                   <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="150.0" prefWidth="150.0" spacing="20.0">

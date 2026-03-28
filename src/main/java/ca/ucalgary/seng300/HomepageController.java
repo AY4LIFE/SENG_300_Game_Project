@@ -7,6 +7,9 @@ import javafx.scene.control.Button;
 public class HomepageController extends BaseController {
 
     @FXML
+    private Button CheckersButton;
+
+    @FXML
     private Button Connect4Button;
 
     @FXML
@@ -25,10 +28,12 @@ public class HomepageController extends BaseController {
     private Button SettingsButton;
 
     @FXML
-    private Button TicTacToeButton;
+    private Button ViewStatsButton;
 
     @FXML
-    private Button ViewStatsButton;
+    void CheckersButtonPressed(ActionEvent event) {
+
+    }
 
     @FXML
     void Connect4ButtonPressed(ActionEvent event) {
@@ -44,7 +49,7 @@ public class HomepageController extends BaseController {
 
     @FXML
     void LeaderboardButtonPressed(ActionEvent event) {
-        screenManager.showInfoAlert("Leaderboard", "Coming Soon!");
+        screenManager.switchTo("Leaderboard");
     }
 
     @FXML
@@ -65,12 +70,7 @@ public class HomepageController extends BaseController {
 
     @FXML
     void SettingsButtonPressed(ActionEvent event) {
-        screenManager.showInfoAlert("Settings", "Coming Soon!");
-    }
-
-    @FXML
-    void TicTacToeButtonPressed(ActionEvent event) {
-        screenManager.switchTo("Checkers");
+        screenManager.switchTo("settings");
     }
 
     @FXML

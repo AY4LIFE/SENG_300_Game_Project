@@ -160,6 +160,24 @@ public class ClientHandler implements Runnable {
         return isConnected; }
 
     /**
+     * Requests the leaderboard from the server.
+     * Returns a list of String arrays: [username, wins, losses, matchesPlayed, winRate]
+     */
+    public java.util.List<String[]> requestLeaderboard() {
+        if (!isConnected) return null;
+        sendMessage(Protocol.GET_LEADERBOARD);
+        String response = receiveMessage();
+        if (response == null || !response.startsWith("LEADERBOARD_SUCCESS:")) return null;
+        String data = response.substring("LEADERBOARD_SUCCESS:".length());
+        java.util.List<String[]> entries = new java.util.ArrayList<>();
+        if (data.isEmpty()) return entries;
+        for (String entry : data.split("\\|")) {
+            entries.add(entry.split(",", 5));
+        }
+        return entries;
+    }
+
+    /**
      * Parses the server response
      * TODO: implement response routing once Protocol handling is defined
      */
@@ -204,6 +222,9 @@ public class ClientHandler implements Runnable {
                 break;
             case Protocol.DISCONNECT:
                 disconnect();
+                break;
+            case Protocol.GET_LEADERBOARD:
+                handleGetLeaderboard();
                 break;
             default:
                 sendMessage(Protocol.ERROR + ":Unknown command: " + command);
@@ -257,5 +278,24 @@ public class ClientHandler implements Runnable {
         } else {
             sendMessage("REGISTER_FAIL:Username already taken");
         }
+    }
+
+    /**
+     * Handles a GET_LEADERBOARD request.
+     * Response format: LEADERBOARD_SUCCESS:user1,wins,losses,matches,winRate|user2,...
+     */
+    private void handleGetLeaderboard() {
+        java.util.List<Player> leaderboard = database.getLeaderboard(20);
+        StringBuilder sb = new StringBuilder("LEADERBOARD_SUCCESS:");
+        for (int i = 0; i < leaderboard.size(); i++) {
+            if (i > 0) sb.append("|");
+            Player p = leaderboard.get(i);
+            sb.append(p.getUsername()).append(",")
+              .append(p.getWins()).append(",")
+              .append(p.getLosses()).append(",")
+              .append(p.getMatchesPlayed()).append(",")
+              .append(p.getWinRate());
+        }
+        sendMessage(sb.toString());
     }
 }

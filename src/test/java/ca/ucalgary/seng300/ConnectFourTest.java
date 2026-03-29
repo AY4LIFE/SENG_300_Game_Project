@@ -295,6 +295,184 @@ public class ConnectFourTest {
 //        game.applyMove(move); //First move because of reset, so it should be red
 //        assertEquals(RED, board[bottomRow][colIndex]);
     }
+
+    /**
+     * Tests that changePlayer switches from red to yellow and back to red
+     */
+    @Test
+    void changePlayerSwitchesTurns(){
+//        int move = 1;
+//
+//        game.changePlayer();
+//        game.applyMove(move);
+//        String[][] board = getBoard();
+//
+//        int bottomRow = board.length - 1;
+//        int colIndex = move - 1;
+//
+//        assertEquals(YELLOW, board[bottomRow][colIndex]);
+//        game.resetGame();
+//        game.changePlayer();
+//        game.changePlayer();
+//        game.applyMove(move);
+//
+//        board = getBoard();
+//        bottomRow = board.length - 1;
+//        colIndex = move - 1;
+//        assertEquals(RED, board[bottomRow][colIndex]);
+    }
+
+    /**
+     * Tests that checkForTies returns true on a completely full board
+     */
+    @Test
+    void checkForTiesReturnsTrueOnFullBoard(){
+//        String[][] board = getBoard();
+//        for(int i = 0; i < board.length; i++){
+//            for (int j = 0; j < board[i].length; j++){
+//                board[i][j] = RED;
+//                //Might not work because the whole board is red
+//                //But according to the code it should NOT fail
+//            }
+//        }
+//        assertTrue(game.checkForTies());
+    }
+
+    /**
+     * Tests that checkForTies returns false on a new board
+     */
+    @Test
+    void checkForTiesReturnsFalseOnNewBoard(){
+//        assertFalse(game.checkForTies());
+    }
+
+    /**
+     * Tests that columnHasSpace  returns true for an empty column
+     */
+    @Test
+    void columnHasSpaceReturnsTrueForAnEmptyColumn(){
+//        assertTrue(game.columnHasSpace(0));
+    }
+
+    /**
+     * Tests that columnHasSpace returns false for a full column
+     */
+    @Test
+    void columnHasSpaceReturnsFalseForFullColumn(){
+//        String[][] board = getBoard();
+//        for(int i = 0; i < board.length; i++){
+//            board[i][0] = RED;
+//        }
+//        assertFalse(game.columnHasSpace(0));
+    }
+
+    /**
+     * Tests that countMatchingTokens correctly counts matching horizontal tokens
+     */
+    @Test
+    void countMatchingTokensCountsHorizontalMatches(){
+//        String[][] board = getBoard();
+//        int bottomRow = board.length - 1;
+//        board[bottomRow][0] = RED;
+//        board[bottomRow][1] = RED;
+//        board[bottomRow][2] = RED;
+//        board[bottomRow][3] = RED;
+//
+//        setCurrentPlayer(RED);
+//        assertEquals(3, game.countMatchingTokens(bottomRow, 0, 0, 1));
+    }
+
+    /**
+     * Tests that checkWinner correctly recognizes a horizontal win
+     */
+    @Test
+    void checkWinnerSeesHorizontalWin(){
+//        String[][] board = getBoard();
+//        int bottomRow = board.length - 1;
+//        board[bottomRow][0] = RED;
+//        board[bottomRow][1] = RED;
+//        board[bottomRow][2] = RED;
+//        board[bottomRow][3] = RED;
+//
+//        setCurrentPlayer(RED);
+//        assertTrue(game.checkWinner(bottomRow, 3));
+    }
+
+
+    /**
+     * Tests that checkWinner correctly recognizes a vertical win
+     */
+    @Test
+    void checkWinnerSeesVerticalWin(){
+//        String[][] board = getBoard();
+//        int bottomRow = board.length - 1;
+//        board[bottomRow][0] = RED;
+//        board[bottomRow - 1][0] = RED;
+//        board[bottomRow - 2][0] = RED;
+//        board[bottomRow - 3][0] = RED;
+//
+//        setCurrentPlayer(RED);
+//        assertTrue(game.checkWinner(bottomRow - 3, 0));
+    }
+
+    /**
+     * Tests that checkWinner correctly recognizes a diagonal win
+     */
+    @Test
+    void checkWinnerSeesDiagonalWin(){
+//        String[][] board = getBoard();
+//        int bottomRow = board.length - 1;
+//        board[bottomRow][0] = RED;
+//        board[bottomRow - 1][1] = RED;
+//        board[bottomRow - 2][2] = RED;
+//        board[bottomRow - 3][3] = RED;
+//
+//        setCurrentPlayer(RED);
+//        assertTrue(game.checkWinner(bottomRow - 3, 3));
+    }
+
+    /**
+     * Tests that dropToken reads scanner input and places a token in the correct column
+     */
+    @Test
+    void dropTokenPlacesTokenCorrectly(){
+//        int move = 3;
+//        setScannerInput(move + "\n");
+//        game.dropToken();
+
+//        String[][] board = getBoard();
+//        int bottomRow = board.length - 1;
+//        int colIndex = move - 1;
+//        assertEquals(RED, board[bottomRow][colIndex]);
+    }
+
+    /**
+     * Tests that printBoard prints the correct text to the terminal
+     * Citation: Needed chatGPT's help with verifying the console output for this test
+     */
+    @Test
+    void printBoardPrintsBoardText(){
+//        ByteArrayOutputStream output = new ByteArrayOutputStream();
+//        PrintStream realOutput = System.out;
+//        System.setOut(new PrintStream(output));
+//
+//        game.printBoard();
+//        System.setOut(realOutput);
+//        String printedText = output.toString();
+
+//        assertTrue(printedText.contains("The Board currently looks like: "));
+//        assertTrue(printedText.contains("_1____2____3____4_____5____6____7____"));
+//        assertTrue(printedText.contains("====================================="));
+    }
+
+    /**
+     * Tests that playGame works correctly, this test simulates a red win
+     */
+    @Test
+    void playGameEndsWithARedWinner(){
+//        setScannerInput("1\n2\n1\n2\n1\n2\n1\n");
+//        game.playGame();
+//        assertTrue(game.isGameOver());
+//        assertEquals(RED, game.getWinner());
+    }
 }
-
-

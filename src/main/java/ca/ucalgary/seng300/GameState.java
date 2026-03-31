@@ -84,8 +84,11 @@ public class GameState {
      * @param username the username of the winner is returned
      */
     public void setWinner(String username){
+        if (username == null) {
+            return; //no winner doesn't end the game
+        }
         this.winner = username;
-        setGameOver(true); //it is now true if there is a winner
+        setGameOver(true);
     }
 
 
@@ -124,9 +127,9 @@ public class GameState {
      * @return GameState object
      */
     public static GameState deserialize(String data) {
-        String[] parts = data.split("\\|"); //stop any time a | is encountered
+        String[] parts = data.split("\\|");
         int lobbyID = Integer.parseInt(parts[0]);
-        GameState state = new GameState(lobbyID); //call constructor
+        GameState state = new GameState(lobbyID);
         state.setPhase(GamePhase.valueOf(parts[1]));
 
         if (parts[2].equals("null")) {
@@ -135,6 +138,22 @@ public class GameState {
             state.winner = parts[2];
         }
         state.isGameOver = Boolean.parseBoolean(parts[3]);
+
+        // Restore board data
+        if (parts.length > 4 && !parts[4].equals("null")) {
+            state.setBoardData(parts[4]);
+        }
+
         return state;
     }
+
+    /**
+     * Ends the game as a draw with no winner.
+     */
+    public void setDraw() {
+        this.winner = "DRAW";
+        setGameOver(true);
+    }
+
+
 }

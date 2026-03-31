@@ -41,6 +41,41 @@ public class Checkers implements IGame {
         this.scanner = new Scanner(System.in);
     }
 
+    // --- UI helpers ---
+
+    public Checkerboard getCheckerboard() { return checkerboard; }
+    public Player getCurrentPlayer() { return currentPlayer; }
+    public int getCurrentPlayerColor() { return currentPlayerColor; }
+
+    /** Switches the current player and color. Called by UI after a successful move. */
+    public void changePlayer() {
+        if (currentPlayerColor == Checkerboard.BLACK) {
+            currentPlayer = playerTwo;
+            currentPlayerColor = Checkerboard.RED;
+        } else {
+            currentPlayer = playerOne;
+            currentPlayerColor = Checkerboard.BLACK;
+        }
+    }
+
+    /**
+     * Checks the board for a winner and marks the game over if found.
+     * @return true if the game is over.
+     */
+    public boolean checkAndMarkWinner() {
+        int winnerColor = checkerboard.checkWin();
+        if (winnerColor == Checkerboard.BLACK) {
+            winner = playerOne;
+            gameOver = true;
+            return true;
+        } else if (winnerColor == Checkerboard.RED) {
+            winner = playerTwo;
+            gameOver = true;
+            return true;
+        }
+        return false;
+    }
+
     public void getPositions() {
         System.out.print("Enter start row: ");
         int startRow = scanner.nextInt();

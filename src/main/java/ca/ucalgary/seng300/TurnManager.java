@@ -126,17 +126,23 @@ public class TurnManager {
      * @return true if player was removed, false if not found
      */
     public boolean removePlayer(String username) {
-        boolean removed = playerOrder.remove(username);
-
-        if (removed) { //make sure it was successfully removed
-            // Adjust current turn index if needed
-            if (currentTurnIndex >= playerOrder.size() && !playerOrder.isEmpty()) {
-                currentTurnIndex = 0;
-            }
-            System.out.println("[TurnManager] Removed player: " + username);
+        int removedIndex = playerOrder.indexOf(username);
+        if (removedIndex == -1) {
+            return false;
         }
 
-        return removed;
+        playerOrder.remove(removedIndex);
+
+        if (removedIndex < currentTurnIndex) {
+            // A player before the current one was removed so we need to shift index
+            currentTurnIndex--;
+        } else if (currentTurnIndex >= playerOrder.size() && !playerOrder.isEmpty()) {
+            // Current player was at the end and the list shrank so wrap around
+            currentTurnIndex = 0;
+        }
+
+        System.out.println("[TurnManager] Removed player: " + username);
+        return true;
     }
 
     /**

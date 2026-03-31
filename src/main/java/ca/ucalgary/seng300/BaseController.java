@@ -8,15 +8,14 @@ public abstract class BaseController {
     protected ScreenManager screenManager;
 
     // Access to the logged in player so any controller can show or use their info
-    // Placeholder: protected Player player;
+    protected Player player;
 
     // Called by ScreenManager when the screen is loaded
     public void setScreenManager(ScreenManager screenManager) {
         this.screenManager = screenManager;
     }
 
-    // Uncomment once platform team implements Player
-    // Placeholder: public void setPlayer(Player player) { this.player = player; }
+    public void setPlayer(Player player) { this.player = player; }
 
     // JavaFX calls this automatically once the .fxml file finishes loading
     // Override this to set up any default UI state when the screen first builds

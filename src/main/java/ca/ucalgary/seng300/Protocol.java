@@ -20,4 +20,7 @@ public class Protocol
     public static final String GET_LEADERBOARD = "GET_LEADERBOARD";
     public static final String SUCCESS = "SUCCESS";
     public static final String LOBBY_UPDATE = "LOBBY_UPDATE";
+    public static final String JOIN_LOBBY = "JOIN_LOBBY";
+
+
 }

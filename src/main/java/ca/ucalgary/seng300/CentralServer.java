@@ -2,17 +2,17 @@ package ca.ucalgary.seng300;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public class CentralServer {
 
     private String serverIP;
-    private int PORT;
+    private static final int PORT = 12345;
     private ServerSocket serverSocket;
     private Database database;
     private LobbyManager lobbyManager;
-    private List<ClientHandler> connectedClients;
+    private List<ClientHandler> connectedClients = new ArrayList<>();
     private MatchmakingQueue matchmakingQueue;
     private TurnManager turnManager;
 
@@ -22,6 +22,7 @@ public class CentralServer {
      */
     public void startServer(){
         try{
+            database = new Database();
             serverSocket = new ServerSocket(PORT);
             System.out.println("Server started on port " + PORT);
             acceptConnections();
@@ -49,14 +50,18 @@ public class CentralServer {
      * Accepts incoming client connections and assigns them a ClientHandler
      */
     public void acceptConnections() {
-        while (true){
+        while (true) {
             try {
                 Socket clientSocket = serverSocket.accept(); //waits for a client
-                ClientHandler handler = new ClientHandler(clientSocket);
+                ClientHandler handler = new ClientHandler(clientSocket, database);
                 connectedClients.add(handler);
-                new Thread(handler).start(); // run each client on its own thread
-
-            }catch (IOException e){
+                new Thread(handler).start();
+                System.out.println("New client connected: " + clientSocket.getInetAddress());
+            } catch (IOException e) {
+                if (serverSocket.isClosed()) {
+                    System.out.println("Server stopped accepting connections.");
+                    break;
+                }
                 e.printStackTrace();
             }
         }
@@ -69,6 +74,13 @@ public class CentralServer {
     public String getServerIP() {
         return serverIP;
     }
+
+
+    public List<ClientHandler> getConnectedClients() {
+        return connectedClients;
+    }
+
+
 
     /**
      * Updates the lobby list
@@ -90,16 +102,14 @@ public class CentralServer {
         System.out.println("Server IP: " + serverIP);
         System.out.println("Port: " + PORT);
         System.out.println("Connected clients: " + connectedClients.size());
-        System.out.println("Active lobbies: " + lobbyManager.getAllLobbies().size());
+        System.out.println("Active lobbies: " + lobbyManager.getallLobbyList().size());
         System.out.println("Queue size: " + matchmakingQueue.getQueueSize());}
 
     /**
      * Matches players in queue based on their stats
      */
     public void processMatchmakingQueue() {
-        // TODO: process matchmaking queue using MatchmakingQueue
-        // TODO: match players based on stats from Database
-        // TODO: create lobby using LobbyManager when match is found
+        // TODO: implement full matchmaking logic in iteration 3
     }
 
 }

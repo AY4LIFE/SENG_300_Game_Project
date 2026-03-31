@@ -75,24 +75,46 @@
               <rowConstraints>
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                 <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
+                <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
               </rowConstraints>
                <children>
-                  <Label style="-fx-font-family: &quot;Comic Sans MS&quot;;" text="First Name:" textFill="WHITE">
+                  <Label style="-fx-font-family: &quot;Comic Sans MS&quot;;" text="Wins:" textFill="WHITE">
                      <font>
                         <Font size="27.0" />
                      </font>
                   </Label>
-                  <Label style="-fx-font-family: &quot;Comic Sans MS&quot;;" text="Last Name:" textFill="WHITE" GridPane.rowIndex="1">
+                  <Label style="-fx-font-family: &quot;Comic Sans MS&quot;;" text="Losses:" textFill="WHITE" GridPane.rowIndex="1">
                      <font>
                         <Font size="27.0" />
                      </font>
                   </Label>
-                  <Label fx:id="FirstnameText" style="-fx-font-family: &quot;Comic Sans MS&quot;;" text="John" textFill="WHITE" GridPane.columnIndex="1">
+                  <Label style="-fx-font-family: &quot;Comic Sans MS&quot;;" text="Matches Played:" textFill="WHITE" GridPane.rowIndex="2">
                      <font>
                         <Font size="27.0" />
                      </font>
                   </Label>
-                  <Label fx:id="LastnameText" style="-fx-font-family: &quot;Comic Sans MS&quot;;" text="Smith" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                  <Label style="-fx-font-family: &quot;Comic Sans MS&quot;;" text="Win Rate:" textFill="WHITE" GridPane.rowIndex="3">
+                     <font>
+                        <Font size="27.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="FirstnameText" style="-fx-font-family: &quot;Comic Sans MS&quot;;" text="0" textFill="WHITE" GridPane.columnIndex="1">
+                     <font>
+                        <Font size="27.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="LastnameText" style="-fx-font-family: &quot;Comic Sans MS&quot;;" text="0" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                     <font>
+                        <Font size="27.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="MatchesPlayedText" style="-fx-font-family: &quot;Comic Sans MS&quot;;" text="0" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                     <font>
+                        <Font size="27.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="WinRateText" style="-fx-font-family: &quot;Comic Sans MS&quot;;" text="0.00%" textFill="WHITE" GridPane.columnIndex="1" GridPane.rowIndex="3">
                      <font>
                         <Font size="27.0" />
                      </font>
@@ -106,14 +128,6 @@
       </VBox>
    </center>
    <bottom>
-      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
-         <children>
-            <Button fx:id="SaveButton" mnemonicParsing="false" onAction="#SaveButtonPressed" prefHeight="58.0" prefWidth="118.0" style="-fx-background-color: #ff7aa8; -fx-text-fill: white; -fx-background-radius: 8; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Save Changes">
-               <font>
-                  <Font size="13.0" />
-               </font>
-            </Button>
-         </children>
-      </HBox>
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER" />
    </bottom>
 </BorderPane>

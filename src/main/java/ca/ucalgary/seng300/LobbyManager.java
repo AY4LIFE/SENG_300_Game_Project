@@ -1,10 +1,16 @@
 package ca.ucalgary.seng300;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.List;
 
+/**
+ * LobbyManager.java
+ * Manages active lobbies on the server.
+ * TODO: implement full lobby creation, lookup, and removal logic.
+ */
 public class LobbyManager {
 
-    private Map<Integer, Lobby> lobbies;
+    private List<Lobby> activeLobbies = new ArrayList<>();
 
     private int nextLobbyID;
 

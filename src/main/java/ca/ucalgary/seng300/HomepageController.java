@@ -7,6 +7,9 @@ import javafx.scene.control.Button;
 public class HomepageController extends BaseController {
 
     @FXML
+    private Button CheckersButton;
+
+    @FXML
     private Button Connect4Button;
 
     @FXML
@@ -25,49 +28,53 @@ public class HomepageController extends BaseController {
     private Button SettingsButton;
 
     @FXML
-    private Button TicTacToeButton;
-
-    @FXML
     private Button ViewStatsButton;
 
     @FXML
-    void Connect4ButtonPressed(ActionEvent event) {
+    void CheckersButtonPressed(ActionEvent event) {
+        screenManager.switchTo("Checkers");
+    }
 
+    @FXML
+    void Connect4ButtonPressed(ActionEvent event) {
+        screenManager.switchTo("Connect4");
     }
 
     @FXML
     void HowtoPlayButtonPressed(ActionEvent event) {
-
+        screenManager.showInfoAlert("How to Play",
+                "Connect Four: Click the arrow buttons to drop your token into a column. Get 4 in a row to win!\n\n" +
+                "Checkers: Click a piece to select it, then click the destination square. Capture opponent pieces by jumping over them.");
     }
 
     @FXML
     void LeaderboardButtonPressed(ActionEvent event) {
-
+        screenManager.switchTo("Leaderboard");
     }
 
     @FXML
     void LogoutButtonPressed(ActionEvent event) {
-
+        ClientHandler clientHandler = screenManager.getClientHandler();
+        if (clientHandler != null) {
+            clientHandler.disconnect();
+        }
+        screenManager.setClientHandler(null);
+        screenManager.setCurrentPlayer(null);
+        screenManager.switchTo("mainLogin");
     }
 
     @FXML
     void ProfileButtonPressed(ActionEvent event) {
-
+        screenManager.switchTo("Profile");
     }
 
     @FXML
     void SettingsButtonPressed(ActionEvent event) {
-
-    }
-
-    @FXML
-    void TicTacToeButtonPressed(ActionEvent event) {
-
+        screenManager.switchTo("settings");
     }
 
     @FXML
     void ViewStatsButtonPressed(ActionEvent event) {
-
+        screenManager.switchTo("Profile");
     }
-
 }

@@ -20,48 +20,83 @@ public class LobbyManagerTest {
      * Tests that createPrivateLobby actually creates lobby
      */
     @Test
-    void test1(){
-
+    void createPrivateLobbyCreatesLobby(){
+        Lobby newLobby = lobbyManager.createPrivateLobby("Room3", "Bob", 3);
+        assertNotNull(newLobby);
     }
 
     /**
      * Tests that createPrivateLobby actually saves the previously created lobby
      */
     @Test
-    void test2(){
-
+    void createPrivateLobbySavesLobby(){
+        Lobby newLobby = lobbyManager.createPrivateLobby("Room3", "Bob", 4);
+        Lobby findLobby = lobbyManager.getLobbyByID(3);
+        assertEquals(newLobby, findLobby);
     }
 
     /**
      * Tests that createPrivateLobby increases the ids when lobbies are created
      */
     @Test
-    void test3(){
-
+    void createPrivateLobbyIncreasesIds(){
+        Lobby newLobby = lobbyManager.createPrivateLobby("Room3", "Bob", 4);
+        assertEquals(lobby1, lobbyManager.getLobbyByID(1));
+        assertEquals(lobby2, lobbyManager.getLobbyByID(2));
+        assertEquals(newLobby, lobbyManager.getLobbyByID(3));
     }
 
     /**
      * Tests that createPrivateLobby saves the correct host name
      */
     @Test
-    void test4(){
-
+    void createPrivateLobbySavesHostnameCorrectly(){
+        Lobby newLobby = lobbyManager.createPrivateLobby("Room3", "Bob", 4);
+        assertEquals("Bob", newLobby.getHostUsername());
+    }
+    /**
+     * Test that the host should automatically be the first player in the lobby
+     */
+    @Test
+    void createPrivateLobbyHostIsTheFirstPlayer(){
+        Lobby newLobby = lobbyManager.createPrivateLobby("Room3", "Bob", 4);
+        assertEquals(1, newLobby.getPlayerCount());
     }
 
     /**
      * Tests createPrivateLobby to see what happens when lobby name is null
      */
     @Test
-    void test5(){
+    void createPrivateLobbyNullLobbyNameBehaviour(){
+        boolean throwsException = false;
+        Lobby newLobby = null;
 
+        try{
+            newLobby = lobbyManager.createPrivateLobby(null, "Bob", 4);
+        } catch (Exception e) {
+            throwsException = true;
+        }
+
+        assertFalse(throwsException);
+        assertNotNull(newLobby); //should this fail? since the lobby has null for a name?
     }
 
     /**
      * Tests createPrivateLobby to see what happens when hostname is null
      */
     @Test
-    void test7(){
+    void createPrivateLobbyNullLobbyHostnameBehaviour(){
+        boolean throwsException = false;
 
+        try{
+            newLobby = lobbyManager.createPrivateLobby("Room3", null, 4);
+        } catch (Exception e) {
+            throwsException = true;
+        }
+
+        assertTrue(throwsException);
+        assertEquals(2, lobbyManager.getallLobbyList().size());
+        //An exception should be thrown and lobbies should not be created when the host username is null
     }
 
     /**
@@ -69,17 +104,34 @@ public class LobbyManagerTest {
      * How does it handle that case
      */
     @Test
-    void test8(){
+    void createPrivateLobbyWithZeroPlayersThrowsExceptions(){
+        boolean throwsException = false;
 
+        try{
+            newLobby = lobbyManager.createPrivateLobby("Room3", "Bob", 0);
+        } catch (Exception e) {
+            throwsException = true;
+        }
+
+        assertTrue(throwsException);
+        assertEquals(2, lobbyManager.getallLobbyList().size());
     }
 
 
     /**
-     * Tests createPrivateLobby adds the first player which is a host
+     * Tests createPrivateLobby does not allow a negative amount of players
      */
     @Test
-    void test6(){
+    void createPrivateLobbyRejectsNegativeNumberOfPlayers(){
+        boolean throwsException = false;
 
+        try{
+           lobbyManager.createPrivateLobby("Room3", "Bob", -2);
+        } catch (Exception e) {
+            throwsException = true;
+        }
+        assertTrue(throwsException);
+        assertEquals(2, lobbyManager.getallLobbyList().size());
     }
 
     /**

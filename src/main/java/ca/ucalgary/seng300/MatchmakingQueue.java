@@ -1,19 +1,28 @@
 package ca.ucalgary.seng300;
 
+import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
 
 public class MatchmakingQueue {
-    private Queue<Player> waitingPlayers;
+    private Queue<Player> waitingPlayers = new LinkedList<>();
     private LobbyManager lobbyManager;
     private int maxPlayersPerLobby;
     private int matchmakingThreshold;
 
 
+    private CentralServer centralServer;
+
+    public MatchmakingQueue(CentralServer centralServer) {
+        this.centralServer = centralServer;
+        this.waitingPlayers = new LinkedList<>();
+    }
+
 /**
  * Adds a player to the matchmaking queue
  */
 public boolean addToQueue(Player player){
+
     if (player != null && !waitingPlayers.contains(player)) {
         waitingPlayers.add(player);
         return true;
@@ -54,12 +63,19 @@ public int getQueueSize() {
     return waitingPlayers.size();
 }
 
+
+
+// TODO
 /**
  * Calculates the match score between two players
  */
 public double calculateMatchScore(Player player1, Player player2) {
+    double winRate1 = player1.getWinRate();
+    double winRate2 = player2.getWinRate();
+    double difference = Math.abs(winRate1 - winRate2);
+    return 1.0 - difference;
+    }
 
-    return 0.0; }
 
 /**
  * Creates a matched lobby for a list of players

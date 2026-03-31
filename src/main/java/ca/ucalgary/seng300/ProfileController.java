@@ -27,9 +27,6 @@ public class ProfileController extends BaseController{
     private Button LogoutButton;
 
     @FXML
-    private Button SaveButton;
-
-    @FXML
     private Button SettingsButton;
 
     @FXML
@@ -47,7 +44,7 @@ public class ProfileController extends BaseController{
     }
 
     @FXML
-    void HomeButtonPressed(ActionEvent event) {
+    void HomeButtonPressed(ActionEvent event) { //switch to the homepage
         screenManager.switchTo("Homepage");
     }
 
@@ -68,12 +65,7 @@ public class ProfileController extends BaseController{
     }
 
     @FXML
-    void SaveButtonPressed(ActionEvent event) {
-
-    }
-
-    @FXML
-    void SettingsButtonPressed(ActionEvent event) {
+    void SettingsButtonPressed(ActionEvent event) { //switch to the settings page
         screenManager.switchTo("settings");
     }
 

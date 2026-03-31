@@ -111,7 +111,7 @@ public class ClientHandler implements Runnable {
      */
     public boolean sendRegisterRequest(String username, String password) {
         if (isConnected) {
-            sendMessage(Protocol.LOGIN + Protocol.DELIMITER + username + Protocol.DELIMITER + password);
+            sendMessage(Protocol.REGISTER + Protocol.DELIMITER + username + Protocol.DELIMITER + password);
             String response = receiveMessage();
             return response != null && response.equals("SUCCESS");
         }
@@ -121,6 +121,9 @@ public class ClientHandler implements Runnable {
      * Requests to join a lobby
      */
     public void requestLobbyJoin(int lobbyID) {
+        if (isConnected) {
+            sendMessage(Protocol.JOIN_LOBBY + Protocol.DELIMITER + lobbyID);
+        }
     }
 
     /**
@@ -151,7 +154,13 @@ public class ClientHandler implements Runnable {
      */
     public boolean kickPlayer(String username, String lobbyID) {
 
-        return false; }
+        if (isConnected) {
+            sendMessage(Protocol.KICK_PLAYER + Protocol.DELIMITER + username + Protocol.DELIMITER + lobbyID);
+            String response = receiveMessage();
+            return response != null && response.equals("SUCCESS");
+        }
+        return false;
+    }
 
     /**
      * Checks if the client is connected
@@ -185,6 +194,35 @@ public class ClientHandler implements Runnable {
         // TODO: parse and dispatch incoming server messages
     }
 
+    String[] parts = response.split(Protocol.DELIMITER);
+    String command = parts[0];
+
+    switch (command) {
+        case Protocol.SUCCESS:
+            System.out.println("ClientHandler Action successful.");
+            break;
+        case Protocol.ERROR:
+            System.out.println("ClientHandler Error: " + (parts.length > 1 ? parts[1] : "Unknown error"));
+            break;
+        case Protocol.MATCH_FOUND:
+            System.out.println("ClientHandler Match found Lobby ID: " + (parts.length > 1 ? parts[1] : "Unknown"));
+            break;
+        case Protocol.LOBBY_UPDATE:
+            System.out.println("ClientHandler Lobby updated: " + (parts.length > 1 ? parts[1] : ""));
+            break;
+        case Protocol.DISCONNECT:
+            System.out.println("ClientHandler Disconnected from server.");
+            disconnect();
+            break;
+        default:
+            System.out.println("ClientHandler Unknown command: " + command);
+            break;
+    }
+}
+
+    public Player getPlayer() {
+        return player;
+    }
 
     /**
      * Runs the client handler thread.

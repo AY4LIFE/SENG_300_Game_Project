@@ -67,7 +67,7 @@
    <bottom>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
          <children>
-            <Button fx:id="RefreshButton" mnemonicParsing="false" prefHeight="46.0" prefWidth="84.0" style="-fx-font-family: &quot;Comic Sans MS&quot;; -fx-background-color: #ff7aa8; -fx-text-fill: &quot;white&quot;; -fx-background-radius: 8; -fx-font-size: 14;" text="Refresh" />
+            <Button fx:id="RefreshButton" mnemonicParsing="false" onAction="#RefreshButtonPressed" prefHeight="46.0" prefWidth="84.0" style="-fx-font-family: &quot;Comic Sans MS&quot;; -fx-background-color: #ff7aa8; -fx-text-fill: &quot;white&quot;; -fx-background-radius: 8; -fx-font-size: 14;" text="Refresh" />
          </children>
       </HBox>
    </bottom>

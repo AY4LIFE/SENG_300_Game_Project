@@ -19,6 +19,8 @@ public class Checkerboard {
         initializeBoard();
     }
 
+    public int[][] getBoard() { return checkerboard; }
+
     // These are the helper functions to help check whether a peace is Red, Black, or even a King
     private boolean isBlack(int piece) {
         return piece == BLACK || piece == BLACK_KING;

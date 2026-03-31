@@ -6,7 +6,6 @@ import javafx.scene.control.Button;
 
 public class HomepageController extends BaseController {
 
-
     @FXML
     private Button CheckersButton;
 
@@ -32,31 +31,40 @@ public class HomepageController extends BaseController {
     private Button ViewStatsButton;
 
     @FXML
-    void CheckersButtonPressed(ActionEvent event) { //Run Checkers after the button is pressed
-
-    }
-    @FXML
-    void Connect4ButtonPressed(ActionEvent event) { //Run the Connect 4 game after the button is pressed
-
+    void CheckersButtonPressed(ActionEvent event) {
+        screenManager.switchTo("Checkers");
     }
 
     @FXML
-    void HowtoPlayButtonPressed(ActionEvent event) { //display a popup for the rules of each game when pressed
-
+    void Connect4ButtonPressed(ActionEvent event) {
+        screenManager.switchTo("Connect4");
     }
 
     @FXML
-    void LeaderboardButtonPressed(ActionEvent event) { //switch to the leaderboard screen after being pressed
+    void HowtoPlayButtonPressed(ActionEvent event) {
+        screenManager.showInfoAlert("How to Play",
+                "Connect Four: Click the arrow buttons to drop your token into a column. Get 4 in a row to win!\n\n" +
+                "Checkers: Click a piece to select it, then click the destination square. Capture opponent pieces by jumping over them.");
+    }
+
+    @FXML
+    void LeaderboardButtonPressed(ActionEvent event) {
         screenManager.switchTo("Leaderboard");
     }
 
     @FXML
-    void LogoutButtonPressed(ActionEvent event) { //quit the program after being pressed
-
+    void LogoutButtonPressed(ActionEvent event) {
+        ClientHandler clientHandler = screenManager.getClientHandler();
+        if (clientHandler != null) {
+            clientHandler.disconnect();
+        }
+        screenManager.setClientHandler(null);
+        screenManager.setCurrentPlayer(null);
+        screenManager.switchTo("mainLogin");
     }
 
     @FXML
-    void ProfileButtonPressed(ActionEvent event) { //switch to the profile page after being pressed
+    void ProfileButtonPressed(ActionEvent event) {
         screenManager.switchTo("Profile");
     }
 
@@ -65,10 +73,8 @@ public class HomepageController extends BaseController {
         screenManager.switchTo("settings");
     }
 
-
     @FXML
     void ViewStatsButtonPressed(ActionEvent event) {
-
+        screenManager.switchTo("Profile");
     }
-
 }

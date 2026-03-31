@@ -2,17 +2,17 @@ package ca.ucalgary.seng300;
 import java.io.IOException;
 import java.net.ServerSocket;
 import java.net.Socket;
-import java.util.List;
 import java.util.ArrayList;
+import java.util.List;
 
 public class CentralServer {
 
     private String serverIP;
-    private int PORT;
+    private static final int PORT = 12345;
     private ServerSocket serverSocket;
     private Database database;
-  //  private LobbyManager lobbyManager;
-    private List<ClientHandler> connectedClients;
+    private LobbyManager lobbyManager;
+    private List<ClientHandler> connectedClients = new ArrayList<>();
     private MatchmakingQueue matchmakingQueue;
     private TurnManager turnManager;
 
@@ -22,6 +22,7 @@ public class CentralServer {
      */
     public void startServer(){
         try{
+            database = new Database();
             serverSocket = new ServerSocket(PORT);
             System.out.println("Server started on port " + PORT);
             acceptConnections();
@@ -52,7 +53,7 @@ public class CentralServer {
         while (true){
             try {
                 Socket clientSocket = serverSocket.accept(); //waits for a client
-                ClientHandler handler = new ClientHandler(clientSocket);
+                ClientHandler handler = new ClientHandler(clientSocket, database);
                 connectedClients.add(handler);
                 new Thread(handler).start(); // run each client on its own thread
 

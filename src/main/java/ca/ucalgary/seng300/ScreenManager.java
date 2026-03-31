@@ -38,7 +38,7 @@ public class ScreenManager {
 
             // Give the controller what it needs to function
             controller.setScreenManager(this);
-            // controller.setPlayer(currentPlayer);
+            controller.setPlayer(currentPlayer);
 
             // Notify the controller it is now active so it can load fresh data
             controller.onNavigatedTo(data);
@@ -76,15 +76,14 @@ public class ScreenManager {
         return primaryStage; }
 
     // Used to send and receive messages from the server
-    // Placeholder: private ClientHandler clientHandler;
+    private ClientHandler clientHandler;
 
     // Stores the current logged in player's info
-    // Placeholder: private Player currentPlayer;
+    private Player currentPlayer;
 
-    // Uncomment these once platform team implements ClientHandler and Player
-    // public ClientHandler getClientHandler() { return clientHandler; }
-    // public void setClientHandler(ClientHandler clientHandler) { this.clientHandler = clientHandler; }
-    // public Player getCurrentPlayer() { return currentPlayer; }
-    // public void setCurrentPlayer(Player currentPlayer) { this.currentPlayer = currentPlayer; }
+    public ClientHandler getClientHandler() { return clientHandler; }
+    public void setClientHandler(ClientHandler clientHandler) { this.clientHandler = clientHandler; }
+    public Player getCurrentPlayer() { return currentPlayer; }
+    public void setCurrentPlayer(Player currentPlayer) { this.currentPlayer = currentPlayer; }
 }
 

@@ -30,9 +30,9 @@ public class Connect4 implements IGame {
 
     private static final int ROWS = 6;
     private static final int COLS = 7;
-    private static final String PLAYER_ONE_TOKEN = "🔴";
-    private static final String PLAYER_TWO_TOKEN = "🟡";
-    private static final String EMPTY_SPACE = "⚫";
+    public static final String PLAYER_ONE_TOKEN = "🔴";
+    public static final String PLAYER_TWO_TOKEN = "🟡";
+    public static final String EMPTY_SPACE = "⚫";
     //  ⚫   🔴   🟡 for copy and pasting convenience
 
     /**
@@ -190,6 +190,18 @@ public class Connect4 implements IGame {
         mostRecentMove = new int[]{0, 0};
         startGame(); // re-initializes the board
     }
+
+    // --- UI helpers ---
+
+    public String[][] getBoard() { return board; }
+    public Player getCurrentPlayer() { return currentPlayer; }
+    public int[] getMostRecentMove() { return mostRecentMove; }
+
+    /** Marks the current player as winner and ends the game. Called by UI after checkWinner(). */
+    public void markCurrentPlayerAsWinner() { winner = currentPlayer; gameOver = true; }
+
+    /** Marks the game as a tie. Called by UI after checkForTies(). */
+    public void markTie() { gameOver = true; }
 
     /**
      * This function changes the current player from 🔴 to 🟡 and vice versa

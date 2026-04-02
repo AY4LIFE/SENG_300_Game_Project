@@ -1,6 +1,7 @@
 package ca.ucalgary.seng300;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 
 /**
@@ -10,6 +11,7 @@ import java.util.List;
  */
 public class LobbyManager {
 
+    private final HashMap<Object, Object> lobbies;
     private List<Lobby> activeLobbies = new ArrayList<>();
 
     private int nextLobbyID;

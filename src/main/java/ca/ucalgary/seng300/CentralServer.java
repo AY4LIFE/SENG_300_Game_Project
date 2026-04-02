@@ -102,7 +102,7 @@ public class CentralServer {
         System.out.println("Server IP: " + serverIP);
         System.out.println("Port: " + PORT);
         System.out.println("Connected clients: " + connectedClients.size());
-        System.out.println("Active lobbies: " + lobbyManager.getallLobbyList().size());
+        System.out.println("Active lobbies: " + lobbyManager.getAllLobbies().size());
         System.out.println("Queue size: " + matchmakingQueue.getQueueSize());}
 
     /**

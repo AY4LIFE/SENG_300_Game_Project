@@ -14,6 +14,9 @@ public class Connect4Controller extends BaseController {
     // The turn indicator label at the top of the screen
     @FXML private Label turnLabel;
 
+    // The invalid move indicator label — shown in the bottom left when a move is not allowed
+    @FXML private Label invalidMoveLabel;
+
     // The board grid
     @FXML private GridPane boardGrid;
 
@@ -59,7 +62,8 @@ public class Connect4Controller extends BaseController {
         // setTurnLabel(turnManager.getCurrentPlayer());
     }
 
-    // Resets all circles back to empty — called at the start of each game
+    // Resets all circles back to empty and clears the invalid move label
+    // Called at the start of each game
     private void resetBoard() {
         for (int row = 0; row < 6; row++) {
             for (int col = 0; col < 7; col++) {
@@ -68,6 +72,9 @@ public class Connect4Controller extends BaseController {
         }
         // Reset turn label back to Player 1
         turnLabel.setText("Player 1's Turn");
+
+        // Hide the invalid move label
+        invalidMoveLabel.setVisible(false);
     }
 
     // Called when any column button is clicked
@@ -80,7 +87,7 @@ public class Connect4Controller extends BaseController {
         // TODO integration team: check it's the player's turn before sending the move
         // TurnManager turnManager = ...
         // if (!turnManager.isPlayerTurn(screenManager.getCurrentPlayer().getUsername())) {
-        //     screenManager.showErrorAlert("Not Your Turn", "Wait for your turn.");
+        //     showInvalidMove("It is not your turn.");
         //     return;
         // }
 
@@ -104,12 +111,12 @@ public class Connect4Controller extends BaseController {
             }
         }
         // If no empty cell is found the column is full
-        screenManager.showErrorAlert("Column Full", "That column is full. Pick another one.");
+        showInvalidMove("Column is full. Pick another one.");
     }
 
     // Updates a specific cell on the board
     // Integration team calls this after each move comes back from the server
-    // player 1 = pink, player 2 = grey
+    // player 1 = red, player 2 = blue
     public void updateCell(int row, int col, int player) {
         if (player == 1) {
             board[row][col].setFill(Color.RED);
@@ -122,6 +129,23 @@ public class Connect4Controller extends BaseController {
     // e.g. setTurnLabel(turnManager.getCurrentPlayer())
     public void setTurnLabel(String username) {
         turnLabel.setText(username + "'s Turn");
+    }
+
+    // Shows the invalid move indicator in the bottom left for 2 seconds then hides it
+    // Integration team can also call this directly when the server rejects a move
+    public void showInvalidMove(String reason) {
+        invalidMoveLabel.setText("INVALID MOVE: " + reason);
+        invalidMoveLabel.setVisible(true);
+
+        // Hide it after 2 seconds
+        new Thread(() -> {
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            javafx.application.Platform.runLater(() -> invalidMoveLabel.setVisible(false));
+        }).start();
     }
 
     // Called when the game ends — integration team passes in GameState.getWinner()

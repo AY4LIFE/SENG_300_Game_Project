@@ -12,7 +12,6 @@ import javafx.event.ActionEvent;
 import javafx.scene.input.MouseEvent;
 
 // Controller for the Checkers board screen
-// UI side is done — integration team links the game logic to the TODO sections
 public class CheckersController extends BaseController {
 
     // Turn indicator label
@@ -103,6 +102,124 @@ public class CheckersController extends BaseController {
 
         // Clear all highlights
         clearHighlights();
+    }
+
+    // Called when any square is clicked
+    @FXML
+    private void onSquareClicked(MouseEvent event) {
+        StackPane clicked = (StackPane) event.getSource();
+
+        // Figure out which row and col was clicked
+        int[] pos = getSquarePosition(clicked);
+        int row = pos[0];
+        int col = pos[1];
+
+        // If nothing is selected yet — try to select this square
+        if (selectedSquare == null) {
+            if (hasPiece(clicked)) {
+                // Select this piece and highlight it
+                selectedSquare = clicked;
+                selectedRow = row;
+                selectedCol = col;
+                highlightSquare(clicked);
+            } else {
+                showInvalidMove("Select one of your pieces first.");
+            }
+            return;
+        }
+
+        // Clicked the same square — deselect it
+        if (clicked == selectedSquare) {
+            clearHighlights();
+            selectedSquare = null;
+            selectedRow = -1;
+            selectedCol = -1;
+            return;
+        }
+
+        // TODO integration team: validate the move with the Rules/Validation team's Checkers logic
+        // boolean valid = checkersGame.applyMove(new int[]{selectedRow, selectedCol, row, col});
+        // if (!valid) {
+        //     showInvalidMove("That is not a valid move.");
+        //     clearHighlights();
+        //     selectedSquare = null;
+        //     return;
+        // }
+
+        // TODO integration team: send the move to the server via ClientHandler
+        // screenManager.getClientHandler().sendMessage(
+        //     "MAKE_MOVE" + Protocol.DELIMITER + selectedRow + Protocol.DELIMITER
+        //     + selectedCol + Protocol.DELIMITER + row + Protocol.DELIMITER + col
+        // );
+
+        // Temporary local move for testing — moves the piece visually
+        movePiece(selectedRow, selectedCol, row, col);
+        clearHighlights();
+        selectedSquare = null;
+        selectedRow = -1;
+        selectedCol = -1;
+    }
+
+    // Moves a piece from one square to another visually
+    // Integration team replaces this with real board state from the server
+    private void movePiece(int fromRow, int fromCol, int toRow, int toCol) {
+        StackPane from = squares[fromRow][fromCol];
+        StackPane to = squares[toRow][toCol];
+
+        // Get the piece from the source square
+        Circle piece = getPiece(from);
+        if (piece == null) return;
+
+        // Check destination is empty
+        if (hasPiece(to)) {
+            showInvalidMove("That square is already occupied.");
+            return;
+        }
+
+        // Move the piece — remove from source, add to destination
+        Color pieceColor = (Color) piece.getFill();
+        from.getChildren().removeIf(node -> node instanceof Circle);
+        Circle newPiece = new Circle(24, pieceColor);
+        to.getChildren().add(newPiece);
+    }
+
+    // Highlights a selected square with a pink border
+    private void highlightSquare(StackPane square) {
+        square.setStyle("-fx-border-color: #ff7aa8; -fx-border-width: 3;");
+    }
+
+    // Clears all square highlights
+    private void clearHighlights() {
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
+                squares[row][col].setStyle("");
+            }
+        }
+    }
+
+    // Returns the row and column of a given square
+    private int[] getSquarePosition(StackPane square) {
+        for (int row = 0; row < 8; row++) {
+            for (int col = 0; col < 8; col++) {
+                if (squares[row][col] == square) {
+                    return new int[]{row, col};
+                }
+            }
+        }
+        return new int[]{-1, -1};
+    }
+
+    // Returns true if a square has a piece on it
+    private boolean hasPiece(StackPane square) {
+        return square.getChildren().stream().anyMatch(node -> node instanceof Circle);
+    }
+
+    // Returns the Circle piece on a square, or null if empty
+    private Circle getPiece(StackPane square) {
+        return (Circle) square.getChildren().stream()
+                .filter(node -> node instanceof Circle)
+                .findFirst()
+                .orElse(null);
     }
 
 }

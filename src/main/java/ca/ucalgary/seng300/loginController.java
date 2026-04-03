@@ -10,7 +10,7 @@ import javafx.event.*;
 
 public class loginController extends BaseController {
 
-    private static final String SERVER_IP = "10.44.124.23";
+    private static final String SERVER_IP = "155.248.221.156";
     private static final int SERVER_PORT = 12345;
 
     @FXML

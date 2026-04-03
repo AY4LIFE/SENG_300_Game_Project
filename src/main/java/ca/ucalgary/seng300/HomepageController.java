@@ -32,13 +32,13 @@ public class HomepageController extends BaseController {
     private Button ViewStatsButton;
 
     @FXML
-    void CheckersButtonPressed(ActionEvent event) { //Run Checkers after the button is pressed
+    void CheckersButtonPressed(ActionEvent event) { //switch to checkers lobby
 
     }
     @FXML
     void Connect4ButtonPressed(ActionEvent event) { //Run the Connect 4 game after the button is pressed
-        screenManager.switchTo("Connect4");
-    }
+        screenManager.switchTo("Connect4Lobby");
+    } //change this to switch to the lobby before connect 4
 
     @FXML
     void HowtoPlayButtonPressed(ActionEvent event) { //display a popup for the rules of each game when pressed

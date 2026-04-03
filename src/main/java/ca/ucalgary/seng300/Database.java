@@ -26,7 +26,7 @@ public class Database {
     private MongoCollection<Document> usersCollection;
     private MongoCollection<Document> matchesCollection;
 
-    private static final String CONNECTION_STRING = "mongodb+srv://kaedanbuckler_db_user:<db_password>@cluster0.1zqikyx.mongodb.net/?appName=Cluster0";
+    private static final String CONNECTION_STRING = "mongodb+srv://kaedanbuckler_db_user:ygZ4TXU3ewTJuKL2@cluster0.1zqikyx.mongodb.net/?appName=Cluster0";
     private static final String DATABASE_NAME = "seng300_platform";
     private static final String USERS_COLLECTION = "users";
     private static final String MATCHES_COLLECTION = "matches";

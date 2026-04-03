@@ -284,33 +284,45 @@ public class Checkerboard {
      * @param currentPlayer is the current piece colour
      * @return whether a move is valid or not
      */
-    public boolean isValidMove(int startRow, int startCol, int endRow, int endCol, int currentPlayer) {
+    public MoveResult validateMove(int startRow, int startCol, int endRow, int endCol, int currentPlayer) {
         if (outOfBounds(startRow, startCol, endRow, endCol)) {
-            return false;
+            return MoveResult.OUT_OF_BOUNDS;
         }
         int piece = checkerboard[startRow][startCol];
         if (usingInvalidPiece(piece, currentPlayer)) {
-            return false;
+            return MoveResult.INVALID_PIECE;
         }
         if (checkerboard[endRow][endCol] != EMPTY) {
-            return false;
+            return MoveResult.DESTINATION_OCCUPIED;
         }
 
         int rowDiff = endRow - startRow;
         int colDiff = endCol - startCol;
 
         if (isKing(piece)) {
-            return (Math.abs(rowDiff) == 1 && Math.abs(colDiff) == 1) ||
-                    (Math.abs(rowDiff) == 2 && Math.abs(colDiff) == 2);
+            if (Math.abs(rowDiff) == 1 && Math.abs(colDiff) == 1) {
+                return MoveResult.SUCCESS;
+            }
+            if (Math.abs(rowDiff) == 2 && Math.abs(colDiff) == 2) {
+                return MoveResult.SUCCESS;
+            }
+            return MoveResult.ILLEGAL_DIRECTION;
+        }
+        int direction;
+        if (isBlack(piece)) {
+            direction = 1;
+        }
+        else {
+            direction = -1;
         }
 
-        int direction;
-        if (isBlack(piece))
-            direction = 1;
-        else
-            direction = -1;
-        return (rowDiff == direction && Math.abs(colDiff) == 1) ||
-                (rowDiff == 2 * direction && Math.abs(colDiff) == 2);
+        if (rowDiff == direction && Math.abs(colDiff) == 1){
+            return MoveResult.SUCCESS;
+        }
+        if (rowDiff == 2 * direction && Math.abs(colDiff) == 2){
+            return MoveResult.SUCCESS;
+        }
+        return MoveResult.ILLEGAL_DIRECTION;
     }
 
 
@@ -324,7 +336,9 @@ public class Checkerboard {
      * @return whether a move is valid or not
      */
     public boolean movePiece(int startRow, int startCol, int endRow, int endCol, int currentPlayer) {
-        if (!isValidMove(startRow, startCol, endRow, endCol, currentPlayer)) {
+        MoveResult result = validateMove(startRow, startCol, endRow, endCol, currentPlayer);
+
+        if (result != MoveResult.SUCCESS){
             return false;
         }
 

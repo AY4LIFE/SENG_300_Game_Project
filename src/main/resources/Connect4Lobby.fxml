@@ -2,6 +2,7 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -44,12 +45,12 @@
    <center>
       <VBox alignment="CENTER" prefHeight="200.0" spacing="30.0" style="-fx-background-color: #303030;" BorderPane.alignment="CENTER">
          <children>
-            <Label alignment="CENTER" prefHeight="121.0" prefWidth="515.0" style="-fx-text-fill: #ff7aa8; -fx-font-size: 36; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Unpaid Interns Game Page">
+            <Label alignment="CENTER" prefHeight="121.0" prefWidth="515.0" style="-fx-text-fill: #ff7aa8; -fx-font-size: 36; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Connect 4 Lobby">
                <font>
                   <Font name="Comic Sans MS" size="25.0" />
                </font>
             </Label>
-            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="51.0" prefWidth="197.0" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 18; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Pick a Game to Play">
+            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="51.0" prefWidth="197.0" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 18; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Host or Join a Lobby">
                <font>
                   <Font name="Comic Sans MS" size="24.0" />
                </font>
@@ -58,22 +59,34 @@
                <children>
                   <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="150.0" prefWidth="150.0" spacing="20.0">
                      <children>
-                        <ImageView fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@Images/Checkers.png" />
+                              <Image url="@Images/HostIcon.png" />
                            </image>
                         </ImageView>
-                        <Button fx:id="CheckersButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#CheckersButtonPressed" style="-fx-text-fill: white; -fx-background-color: #ff7aa8; -fx-background-radius: 8; -fx-font-size: 14; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Play Checkers" textAlignment="CENTER" />
+                        <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="60.0" prefWidth="254.0" style="-fx-font-size: 18; -fx-font-family: &quot;Comic Sans MS&quot;; -fx-text-fill: #ff7aa8; -fx-font-weight: bold;" text="Host a Lobby" textAlignment="CENTER">
+                           <font>
+                              <Font name="Comic Sans MS" size="19.0" />
+                           </font>
+                        </Label>
+                        <Region prefHeight="62.0" prefWidth="150.0" />
+                        <Button fx:id="HostButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#HostButtonPressed" prefHeight="47.0" prefWidth="81.0" style="-fx-text-fill: white; -fx-background-color: #ff7aa8; -fx-background-radius: 8; -fx-font-size: 14; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Host" textAlignment="CENTER" />
                      </children>
                   </VBox>
                   <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="150.0" prefWidth="150.0" spacing="20.0">
                      <children>
-                        <ImageView fitHeight="151.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
+                        <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
                            <image>
-                              <Image url="@Images/Connect4.png" />
+                              <Image url="@Images/JoinIcon.png" />
                            </image>
                         </ImageView>
-                        <Button fx:id="Connect4Button" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#Connect4ButtonPressed" style="-fx-text-fill: white; -fx-background-color: #ff7aa8; -fx-background-radius: 8; -fx-font-size: 14; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Play Connect Four" textAlignment="CENTER" />
+                        <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="60.0" prefWidth="254.0" style="-fx-font-size: 18; -fx-font-family: &quot;Comic Sans MS&quot;; -fx-text-fill: #ff7aa8; -fx-font-weight: bold;" text="Join a Lobby" textAlignment="CENTER">
+                           <font>
+                              <Font name="Comic Sans MS" size="19.0" />
+                           </font>
+                        </Label>
+                        <TextField fx:id="IPAddress" promptText="Enter IP Address..." style="-fx-background-color: #202020; -fx-font-family: &quot;Comic Sans MS&quot;; -fx-text-fill: &quot;white&quot;;" />
+                        <Button fx:id="JoinButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#JoinButtonPressed" prefHeight="54.0" prefWidth="87.0" style="-fx-text-fill: white; -fx-background-color: #ff7aa8; -fx-background-radius: 8; -fx-font-size: 14; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Join" textAlignment="CENTER" />
                      </children>
                   </VBox>
                </children>

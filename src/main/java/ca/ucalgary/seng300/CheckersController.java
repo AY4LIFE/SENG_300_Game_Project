@@ -12,6 +12,7 @@ import javafx.event.ActionEvent;
 import javafx.scene.input.MouseEvent;
 
 // Controller for the Checkers board screen
+// UI side is done — integration team links the game logic to the TODO sections
 public class CheckersController extends BaseController {
 
     // Turn indicator label
@@ -63,6 +64,45 @@ public class CheckersController extends BaseController {
                 { s60, s61, s62, s63, s64, s65, s66, s67 },
                 { s70, s71, s72, s73, s74, s75, s76, s77 }
         };
+    }
+
+    // Called by ScreenManager every time this screen becomes active
+    @Override
+    public void onNavigatedTo(Object data) {
+        resetBoard();
+
+        // TODO integration team: receive GameState from server and render the board
+        // GameState gameState = (GameState) data;
+        // if (gameState != null && gameState.getBoardData() != null) {
+        //     renderBoard(gameState.getBoardData());
+        // }
+
+        // TODO integration team: show whose turn it is using TurnManager
+        // TurnManager turnManager = (TurnManager) data;
+        // setTurnLabel(turnManager.getCurrentPlayer());
+    }
+
+    // Resets the board back to the starting position
+    private void resetBoard() {
+        // Clear selection
+        selectedSquare = null;
+        selectedRow = -1;
+        selectedCol = -1;
+
+        // Reset captured counts
+        player1Captured = 0;
+        player2Captured = 0;
+        player1CapturedLabel.setText("0");
+        player2CapturedLabel.setText("0");
+
+        // Reset turn label
+        turnLabel.setText("Player 1's Turn");
+
+        // Hide invalid move label
+        invalidMoveLabel.setVisible(false);
+
+        // Clear all highlights
+        clearHighlights();
     }
 
 }

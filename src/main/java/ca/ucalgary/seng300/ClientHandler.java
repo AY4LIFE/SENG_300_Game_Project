@@ -17,6 +17,7 @@ public class ClientHandler implements Runnable {
     private boolean isConnected;
     private Queue<String> inQueue;
     private Database database;
+    private Player player;
 
     /**
      * Server-side constructor: called by CentralServer when a client connects.
@@ -57,6 +58,7 @@ public class ClientHandler implements Runnable {
             return false;
         }
     }
+
     /**
      * Disconnects from the server
      */
@@ -92,7 +94,8 @@ public class ClientHandler implements Runnable {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        return ""; }
+        return "";
+    }
 
     /**
      * Sends a login request to the server
@@ -115,7 +118,8 @@ public class ClientHandler implements Runnable {
             String response = receiveMessage();
             return response != null && response.equals("SUCCESS");
         }
-        return false; }
+        return false;
+    }
 
     /**
      * Requests to join a lobby
@@ -136,7 +140,7 @@ public class ClientHandler implements Runnable {
             return response != null && response.equals("SUCCESS");
         }
         return false;
-        }
+    }
 
     /**
      * Leaves the matchmaking queue
@@ -147,7 +151,8 @@ public class ClientHandler implements Runnable {
             String response = receiveMessage();
             return response != null && response.equals("SUCCESS");
         }
-        return false; }
+        return false;
+    }
 
     /**
      * Kicks a player from a lobby
@@ -166,7 +171,8 @@ public class ClientHandler implements Runnable {
      * Checks if the client is connected
      */
     public boolean isConnected() {
-        return isConnected; }
+        return isConnected;
+    }
 
     /**
      * Requests the leaderboard from the server.
@@ -192,33 +198,34 @@ public class ClientHandler implements Runnable {
      */
     public void parseServerResponse(String response) {
         // TODO: parse and dispatch incoming server messages
+
+
+        String[] parts = response.split(Protocol.DELIMITER);
+        String command = parts[0];
+
+        switch (command) {
+            case Protocol.SUCCESS:
+                System.out.println("ClientHandler Action successful.");
+                break;
+            case Protocol.ERROR:
+                System.out.println("ClientHandler Error: " + (parts.length > 1 ? parts[1] : "Unknown error"));
+                break;
+            case Protocol.MATCH_FOUND:
+                System.out.println("ClientHandler Match found Lobby ID: " + (parts.length > 1 ? parts[1] : "Unknown"));
+                break;
+            case Protocol.LOBBY_UPDATE:
+                System.out.println("ClientHandler Lobby updated: " + (parts.length > 1 ? parts[1] : ""));
+                break;
+            case Protocol.DISCONNECT:
+                System.out.println("ClientHandler Disconnected from server.");
+                disconnect();
+                break;
+            default:
+                System.out.println("ClientHandler Unknown command: " + command);
+                break;
+        }
     }
 
-    String[] parts = response.split(Protocol.DELIMITER);
-    String command = parts[0];
-
-    switch (command) {
-        case Protocol.SUCCESS:
-            System.out.println("ClientHandler Action successful.");
-            break;
-        case Protocol.ERROR:
-            System.out.println("ClientHandler Error: " + (parts.length > 1 ? parts[1] : "Unknown error"));
-            break;
-        case Protocol.MATCH_FOUND:
-            System.out.println("ClientHandler Match found Lobby ID: " + (parts.length > 1 ? parts[1] : "Unknown"));
-            break;
-        case Protocol.LOBBY_UPDATE:
-            System.out.println("ClientHandler Lobby updated: " + (parts.length > 1 ? parts[1] : ""));
-            break;
-        case Protocol.DISCONNECT:
-            System.out.println("ClientHandler Disconnected from server.");
-            disconnect();
-            break;
-        default:
-            System.out.println("ClientHandler Unknown command: " + command);
-            break;
-    }
-}
 
     public Player getPlayer() {
         return player;
@@ -242,6 +249,7 @@ public class ClientHandler implements Runnable {
             disconnect();
         }
     }
+
 
     /**
      * Parses an incoming message and routes it to the correct handler.
@@ -283,7 +291,7 @@ public class ClientHandler implements Runnable {
         String password = parts[2];
 
         if (database.authenticateUser(username, password)) {
-            Player player = database.getUserData(username);
+            this.player = database.getUserData(username);
             if (player != null) {
                 sendMessage("LOGIN_SUCCESS:" + username + ":"
                         + player.getWins() + ":"

@@ -222,4 +222,55 @@ public class CheckersController extends BaseController {
                 .orElse(null);
     }
 
+    // Updates the turn label — integration team calls this using TurnManager.getCurrentPlayer()
+    // e.g. setTurnLabel(turnManager.getCurrentPlayer())
+    public void setTurnLabel(String username) {
+        turnLabel.setText(username + "'s Turn");
+    }
+
+    // Updates the captured piece count for a player
+    // Integration team calls this when a piece is captured
+    // player is 1 or 2
+    public void updateCaptured(int player) {
+        if (player == 1) {
+            player1Captured++;
+            player1CapturedLabel.setText(String.valueOf(player1Captured));
+        } else if (player == 2) {
+            player2Captured++;
+            player2CapturedLabel.setText(String.valueOf(player2Captured));
+        }
+    }
+
+    // Shows the invalid move indicator in the bottom left for 2 seconds
+    public void showInvalidMove(String reason) {
+        invalidMoveLabel.setText("⚠ " + reason);
+        invalidMoveLabel.setVisible(true);
+
+        new Thread(() -> {
+            try {
+                Thread.sleep(2000);
+            } catch (InterruptedException e) {
+                e.printStackTrace();
+            }
+            javafx.application.Platform.runLater(() -> invalidMoveLabel.setVisible(false));
+        }).start();
+    }
+
+    // Called when the game ends — integration team passes in GameState.getWinner()
+    // e.g. onGameOver(gameState.getWinner())
+    public void onGameOver(String winnerUsername) {
+        // TODO integration team: update local player stats using Player.updateStats()
+        // Player currentPlayer = screenManager.getCurrentPlayer();
+        // boolean won = winnerUsername.equals(currentPlayer.getUsername());
+        // currentPlayer.updateStats(won);
+
+        screenManager.showInfoAlert("Game Over", winnerUsername + " wins!");
+    }
+
+    // Exit button — goes back to the homepage
+    @FXML
+    private void onExitClicked(ActionEvent event) {
+        screenManager.switchTo("Homepage");
+    }
+
 }

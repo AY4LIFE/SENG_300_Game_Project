@@ -72,7 +72,7 @@
                       vgap="0"
                       style="-fx-border-color: #606060; -fx-border-width: 3;">
 
-                <!-- Row 0 — player 1 red pieces -->
+                <!-- Row 0 — player 1 red pieces on dark squares -->
                 <StackPane fx:id="s00" GridPane.columnIndex="0" GridPane.rowIndex="0" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="white"/></StackPane>
                 <StackPane fx:id="s01" GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p01" radius="24" fill="red" visible="true"/></StackPane>
                 <StackPane fx:id="s02" GridPane.columnIndex="2" GridPane.rowIndex="0" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="white"/></StackPane>
@@ -122,34 +122,34 @@
                 <StackPane fx:id="s46" GridPane.columnIndex="6" GridPane.rowIndex="4" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="white"/></StackPane>
                 <StackPane fx:id="s47" GridPane.columnIndex="7" GridPane.rowIndex="4" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/></StackPane>
 
-                <!-- Row 5 — player 2 white pieces -->
-                <StackPane fx:id="s50" GridPane.columnIndex="0" GridPane.rowIndex="5" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p50" radius="24" fill="white" visible="true"/></StackPane>
+                <!-- Row 5 — player 2 blue pieces on dark squares -->
+                <StackPane fx:id="s50" GridPane.columnIndex="0" GridPane.rowIndex="5" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p50" radius="24" fill="blue" visible="true"/></StackPane>
                 <StackPane fx:id="s51" GridPane.columnIndex="1" GridPane.rowIndex="5" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="white"/></StackPane>
-                <StackPane fx:id="s52" GridPane.columnIndex="2" GridPane.rowIndex="5" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p52" radius="24" fill="white" visible="true"/></StackPane>
+                <StackPane fx:id="s52" GridPane.columnIndex="2" GridPane.rowIndex="5" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p52" radius="24" fill="blue" visible="true"/></StackPane>
                 <StackPane fx:id="s53" GridPane.columnIndex="3" GridPane.rowIndex="5" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="white"/></StackPane>
-                <StackPane fx:id="s54" GridPane.columnIndex="4" GridPane.rowIndex="5" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p54" radius="24" fill="white" visible="true"/></StackPane>
+                <StackPane fx:id="s54" GridPane.columnIndex="4" GridPane.rowIndex="5" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p54" radius="24" fill="blue" visible="true"/></StackPane>
                 <StackPane fx:id="s55" GridPane.columnIndex="5" GridPane.rowIndex="5" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="white"/></StackPane>
-                <StackPane fx:id="s56" GridPane.columnIndex="6" GridPane.rowIndex="5" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p56" radius="24" fill="white" visible="true"/></StackPane>
+                <StackPane fx:id="s56" GridPane.columnIndex="6" GridPane.rowIndex="5" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p56" radius="24" fill="blue" visible="true"/></StackPane>
                 <StackPane fx:id="s57" GridPane.columnIndex="7" GridPane.rowIndex="5" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="white"/></StackPane>
 
                 <!-- Row 6 -->
                 <StackPane fx:id="s60" GridPane.columnIndex="0" GridPane.rowIndex="6" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="white"/></StackPane>
-                <StackPane fx:id="s61" GridPane.columnIndex="1" GridPane.rowIndex="6" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p61" radius="24" fill="white" visible="true"/></StackPane>
+                <StackPane fx:id="s61" GridPane.columnIndex="1" GridPane.rowIndex="6" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p61" radius="24" fill="blue" visible="true"/></StackPane>
                 <StackPane fx:id="s62" GridPane.columnIndex="2" GridPane.rowIndex="6" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="white"/></StackPane>
-                <StackPane fx:id="s63" GridPane.columnIndex="3" GridPane.rowIndex="6" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p63" radius="24" fill="white" visible="true"/></StackPane>
+                <StackPane fx:id="s63" GridPane.columnIndex="3" GridPane.rowIndex="6" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p63" radius="24" fill="blue" visible="true"/></StackPane>
                 <StackPane fx:id="s64" GridPane.columnIndex="4" GridPane.rowIndex="6" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="white"/></StackPane>
-                <StackPane fx:id="s65" GridPane.columnIndex="5" GridPane.rowIndex="6" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p65" radius="24" fill="white" visible="true"/></StackPane>
+                <StackPane fx:id="s65" GridPane.columnIndex="5" GridPane.rowIndex="6" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p65" radius="24" fill="blue" visible="true"/></StackPane>
                 <StackPane fx:id="s66" GridPane.columnIndex="6" GridPane.rowIndex="6" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="white"/></StackPane>
-                <StackPane fx:id="s67" GridPane.columnIndex="7" GridPane.rowIndex="6" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p67" radius="24" fill="white" visible="true"/></StackPane>
+                <StackPane fx:id="s67" GridPane.columnIndex="7" GridPane.rowIndex="6" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p67" radius="24" fill="blue" visible="true"/></StackPane>
 
                 <!-- Row 7 -->
-                <StackPane fx:id="s70" GridPane.columnIndex="0" GridPane.rowIndex="7" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p70" radius="24" fill="white" visible="true"/></StackPane>
+                <StackPane fx:id="s70" GridPane.columnIndex="0" GridPane.rowIndex="7" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p70" radius="24" fill="blue" visible="true"/></StackPane>
                 <StackPane fx:id="s71" GridPane.columnIndex="1" GridPane.rowIndex="7" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="white"/></StackPane>
-                <StackPane fx:id="s72" GridPane.columnIndex="2" GridPane.rowIndex="7" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p72" radius="24" fill="white" visible="true"/></StackPane>
+                <StackPane fx:id="s72" GridPane.columnIndex="2" GridPane.rowIndex="7" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p72" radius="24" fill="blue" visible="true"/></StackPane>
                 <StackPane fx:id="s73" GridPane.columnIndex="3" GridPane.rowIndex="7" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="white"/></StackPane>
-                <StackPane fx:id="s74" GridPane.columnIndex="4" GridPane.rowIndex="7" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p74" radius="24" fill="white" visible="true"/></StackPane>
+                <StackPane fx:id="s74" GridPane.columnIndex="4" GridPane.rowIndex="7" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p74" radius="24" fill="blue" visible="true"/></StackPane>
                 <StackPane fx:id="s75" GridPane.columnIndex="5" GridPane.rowIndex="7" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="white"/></StackPane>
-                <StackPane fx:id="s76" GridPane.columnIndex="6" GridPane.rowIndex="7" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p76" radius="24" fill="white" visible="true"/></StackPane>
+                <StackPane fx:id="s76" GridPane.columnIndex="6" GridPane.rowIndex="7" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="#1a1a1a"/><Circle fx:id="p76" radius="24" fill="blue" visible="true"/></StackPane>
                 <StackPane fx:id="s77" GridPane.columnIndex="7" GridPane.rowIndex="7" prefWidth="64" prefHeight="64" onMouseClicked="#onSquareClicked"><Rectangle width="64" height="64" fill="white"/></StackPane>
 
             </GridPane>
@@ -164,7 +164,7 @@
 
     <!-- Invalid move indicator — bottom left corner -->
     <Label fx:id="invalidMoveLabel"
-           text="Invalid move"
+           text="⚠ Invalid move"
            visible="false"
            style="-fx-font-size: 14px; -fx-text-fill: white; -fx-background-color: #cc0000; -fx-padding: 8 14 8 14; -fx-background-radius: 6;"
            StackPane.alignment="BOTTOM_LEFT">

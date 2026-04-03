@@ -161,6 +161,7 @@ public class CheckersController extends BaseController {
     }
 
     // Moves a piece from one square to another visually
+    // Hides the piece if it lands on a white square
     // Integration team replaces this with real board state from the server
     private void movePiece(int fromRow, int fromCol, int toRow, int toCol) {
         StackPane from = squares[fromRow][fromCol];
@@ -180,7 +181,19 @@ public class CheckersController extends BaseController {
         Color pieceColor = (Color) piece.getFill();
         from.getChildren().removeIf(node -> node instanceof Circle);
         Circle newPiece = new Circle(24, pieceColor);
+
+        // Hide the piece if it lands on a white square
+        if (isWhiteSquare(toRow, toCol)) {
+            newPiece.setVisible(false);
+        }
+
         to.getChildren().add(newPiece);
+    }
+
+    // Returns true if the square at this position is a white square
+    // White squares are where row + col is even on this board layout
+    private boolean isWhiteSquare(int row, int col) {
+        return (row + col) % 2 == 0;
     }
 
     // Highlights a selected square with a pink border
@@ -209,15 +222,16 @@ public class CheckersController extends BaseController {
         return new int[]{-1, -1};
     }
 
-    // Returns true if a square has a piece on it
+    // Returns true if a square has a visible piece on it
     private boolean hasPiece(StackPane square) {
-        return square.getChildren().stream().anyMatch(node -> node instanceof Circle);
+        return square.getChildren().stream()
+                .anyMatch(node -> node instanceof Circle && node.isVisible());
     }
 
-    // Returns the Circle piece on a square, or null if empty
+    // Returns the visible Circle piece on a square, or null if empty
     private Circle getPiece(StackPane square) {
         return (Circle) square.getChildren().stream()
-                .filter(node -> node instanceof Circle)
+                .filter(node -> node instanceof Circle && node.isVisible())
                 .findFirst()
                 .orElse(null);
     }

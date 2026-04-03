@@ -137,7 +137,32 @@ public class CheckersController extends BaseController {
             return;
         }
 
-        // TODO integration team: validate the move with the Rules/Validation team's Checkers logic
+        // Basic move validation — only allow diagonal moves
+        // Integration team replaces this with the full Rules/Validation team's applyMove() check
+        int rowDiff = Math.abs(row - selectedRow);
+        int colDiff = Math.abs(col - selectedCol);
+
+        if (rowDiff == 0 || colDiff == 0) {
+            // Sideways or straight up/down — not a valid checkers move
+            showInvalidMove("Pieces can only move diagonally.");
+            clearHighlights();
+            selectedSquare = null;
+            selectedRow = -1;
+            selectedCol = -1;
+            return;
+        }
+
+        if (rowDiff != colDiff) {
+            // Not a clean diagonal
+            showInvalidMove("That is not a valid move.");
+            clearHighlights();
+            selectedSquare = null;
+            selectedRow = -1;
+            selectedCol = -1;
+            return;
+        }
+
+        // TODO integration team: replace the above basic check with the full Rules/Validation applyMove()
         // boolean valid = checkersGame.applyMove(new int[]{selectedRow, selectedCol, row, col});
         // if (!valid) {
         //     showInvalidMove("That is not a valid move.");

@@ -32,7 +32,7 @@ public class HomepageController extends BaseController {
     private Button ViewStatsButton;
 
     @FXML
-    void CheckersButtonPressed(ActionEvent event) { //Run Checkers after the button is pressed
+    void CheckersButtonPressed(ActionEvent event) { screenManager.switchTo("Checkers");
 
     }
     @FXML

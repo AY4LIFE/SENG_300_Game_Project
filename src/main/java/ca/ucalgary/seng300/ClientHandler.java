@@ -121,7 +121,7 @@ public class ClientHandler implements Runnable {
         if (isConnected) {
             sendMessage(Protocol.REGISTER + Protocol.DELIMITER + username + Protocol.DELIMITER + password);
             String response = receiveMessage();
-            return response != null && response.equals("SUCCESS");
+            return response != null && response.equals("LOGIN_SUCCESS");
         }
         return false;
     }

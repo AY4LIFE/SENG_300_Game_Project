@@ -102,15 +102,17 @@ To run the server:
    ```
 
    Mac:
+   ```
    cd ~/seng300-202601-pg-2
    chmod +x mvnw
    ./mvnw -DskipTests compile exec:java -Dexec.mainClass=ca.ucalgary.seng300.ServerMain
+   ```
 
 You should get the following message: 
 
    Server started on port 12345
 
-## 6. Run the Project (Choose One Method)
+## 7. Run the Project (Choose One Method)
 
 ### Option A - Run in IntelliJ (recommended)
 
@@ -148,7 +150,7 @@ The first run may take one to two minutes while dependencies download. This is n
 
 ---
 
-## 7. Expected Result
+## 8. Expected Result
 
 If everything is correct:
 - A JavaFX window opens
@@ -159,7 +161,7 @@ You are ready to start the project.
 
 ---
 
-## 8. Common Problems (Quick Check)
+## 9. Common Problems (Quick Check)
 
 If something goes wrong, check these first:
 

@@ -1,0 +1,12 @@
+d7fd35b ire.aizenobies@gmail.com Add TurnManagerTest file
+2106aeb mark.matti@ucalgary.ca Added the TurnManager and GamePhase files
+66876fa mark.matti@ucalgary.ca added TurnManager file
+44ac79d mark.matti@ucalgary.ca added GameState file
+bab6cf3 salma.aboulnaga@ucalgary.ca added branch and line number sections in author info on all templates. Additionally, created and wrote release_checklist to aid when merging into main.
+141fec6 salma.aboulnaga@ucalgary.ca created feature request markdown template for when team members want to add a feature to the project
+7f4cab1 salma.aboulnaga@ucalgary.ca added bug.md template for submitting bug encounters
+2cd431a salma.aboulnaga@ucalgary.ca creating issue templates to streamline operations and gain key facts
+29832c1 mohammadsakib.hossai@ucalgary.ca Merge branch 'chore/admin/update_readme' into 'main'
+e5e363a kaedan.buckler@ucalgary.ca chore(admin): update readme and template from old repo
+2898eb6 seithenin@gmail.com Setup and initial documentation added.
+02d8ea4 seithenin@gmail.com Initial maven installation

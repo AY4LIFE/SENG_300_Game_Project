@@ -79,7 +79,9 @@ You must run the program within 2-3 minutes of setting up the server, otherwise 
 
 To run the server: 
 1. Open your terminal (in your IDE or elsewhere is fine)
-2. Paste the following into terminal: 
+2. Go to Docs in the repo and look for this file: ssh-key-2026-04-03.key
+3. Download that ssh key file. 
+4. Paste the following into terminal: 
 
    Whatever directory you've saved the private key in from docs, titled "ssh-key-2026-04-03.key",
    Followed by ubuntu@155.248.221.156:
@@ -94,7 +96,7 @@ To run the server:
    ssh -i "/Users/yourusername/Downloads/ssh-key-2026-04-03.key" ubuntu@155.248.221.156
    ```
 
-3. Paste this:
+5. Paste this:
 
    Windows:
    ```

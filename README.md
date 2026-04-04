@@ -1,4 +1,4 @@
-# First-Day Setup Checklist — JavaFX Maven Project
+# First-Day Setup Checklist: JavaFX Maven Project
 
 Use this checklist **before you start working** on the project.  
 If all items pass, your environment is correctly set up.
@@ -71,6 +71,44 @@ JavaFX runtime components are missing
 This project must be run using Maven, which correctly configures JavaFX.
 
 ---
+
+## 6. Run the Server 
+
+The server must be run before you run anything in your IDE. 
+You must run the program within 2-3 minutes of setting up the server, otherwise it times out. 
+
+To run the server: 
+1. Open your terminal (in your IDE or elsewhere is fine)
+2. Paste the following into terminal: 
+   Whatever directory you've saved the private key in from docs, titled "ssh-key-2026-04-03.key",
+   Followed by ubuntu@155.248.221.156:
+   
+   Windows:
+   ```
+   ssh -i "C:\Users(youruser)\Downloads\ssh-key-2026-04-03.key" ubuntu@155.248.221.156
+   ```
+
+   Mac:
+   ```
+   ssh -i "/Users/yourusername/Downloads/ssh-key-2026-04-03.key" ubuntu@155.248.221.156
+   ```
+
+3. Paste this:
+
+   Windows:
+   ```
+   cd seng300-202601-pg-2
+   ./mvnw -DskipTests compile exec:java -Dexec.mainClass=ca.ucalgary.seng300.ServerMain
+   ```
+
+   Mac:
+   cd ~/seng300-202601-pg-2
+   chmod +x mvnw
+   ./mvnw -DskipTests compile exec:java -Dexec.mainClass=ca.ucalgary.seng300.ServerMain
+
+You should get the following message: 
+
+   Server started on port 12345
 
 ## 6. Run the Project (Choose One Method)
 

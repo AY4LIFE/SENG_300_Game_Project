@@ -35,4 +35,6 @@ public class loginController extends BaseController {
     @FXML
     private Label InvalidMessage;
 
+    public void hostButtonPressed(ActionEvent actionEvent) {
+    }
 }

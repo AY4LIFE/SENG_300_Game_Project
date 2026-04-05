@@ -36,5 +36,6 @@ public class loginController extends BaseController {
     private Label InvalidMessage;
 
     public void hostButtonPressed(ActionEvent actionEvent) {
+        screenManager.switchTo("hostView");
     }
 }

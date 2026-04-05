@@ -37,7 +37,7 @@ public class LobbyController extends BaseController{
 
     @FXML
     void HostButtonPressed(ActionEvent event) {
-
+        screenManager.switchTo("hostView");
     }
 
     @FXML

@@ -17,7 +17,7 @@
       </ScrollPane>
       <HBox prefHeight="117.0" prefWidth="800.0" style="-fx-background-color: #606060;">
          <children>
-            <TextField fx:id="messageField" onKeyPressed="#enterKeyPressed" prefHeight="38.0" prefWidth="637.0" promptText="Type to chat . . .">
+            <TextField fx:id="messageField" onAction="#sendMessage" prefHeight="38.0" prefWidth="637.0" promptText="Type to chat . . .">
                <HBox.margin>
                   <Insets left="40.0" top="35.0" />
                </HBox.margin>

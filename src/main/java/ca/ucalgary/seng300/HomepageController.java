@@ -6,18 +6,14 @@ import javafx.scene.control.Button;
 
 public class HomepageController extends BaseController {
 
-
-    @FXML
-    private Button CheckersButton;
-
-    @FXML
-    private Button Connect4Button;
-
     @FXML
     private Button HowtoPlayButton;
 
     @FXML
     private Button LeaderboardButton;
+
+    @FXML
+    private Button PlayButton;
 
     @FXML
     private Button LogoutButton;
@@ -31,18 +27,15 @@ public class HomepageController extends BaseController {
     @FXML
     private Button ViewStatsButton;
 
-    @FXML
-    void CheckersButtonPressed(ActionEvent event) { screenManager.switchTo("Checkers");
-
-    }
-    @FXML
-    void Connect4ButtonPressed(ActionEvent event) { //Run the Connect 4 game after the button is pressed
-        screenManager.switchTo("Connect4");
-    }
 
     @FXML
     void HowtoPlayButtonPressed(ActionEvent event) { //display a popup for the rules of each game when pressed
 
+    }
+
+    @FXML
+    void PlayButtonPressed(ActionEvent event) {
+        screenManager.switchTo("Lobby");
     }
 
     @FXML

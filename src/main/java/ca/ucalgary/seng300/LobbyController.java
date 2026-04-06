@@ -42,7 +42,7 @@ public class LobbyController extends BaseController{
 
     @FXML
     void JoinButtonPressed(ActionEvent event) {
-
+        screenManager.switchTo("MatchmakingRoom");
     }
 
     @FXML

@@ -12,11 +12,12 @@ public class Lobby {
     private boolean isStarted;
     private LobbyStatus status;
     private boolean isPrivate;
+    private String gameType;
 
     /**
      * Constructs a new Lobby with the given configuration and sets its initial status to WAITING.
      */
-    public Lobby(int LobbyID, String LobbyName, String hostUsername, int maxPlayerCount, boolean isPrivate) {
+    public Lobby(int LobbyID, String LobbyName, String hostUsername, int maxPlayerCount, boolean isPrivate, String gameType) {
         this.LobbyID = LobbyID;
         this.LobbyName = LobbyName;
         this.hostUsername = hostUsername;
@@ -26,6 +27,7 @@ public class Lobby {
         this.isStarted = false;
         this.maxPlayers = maxPlayerCount;
         this.status = LobbyStatus.WAITING;
+        this.gameType = gameType;
     }
 
     /**
@@ -75,6 +77,13 @@ public class Lobby {
      */
     public LobbyStatus getStatus() {
         return status;
+    }
+
+    /**
+     * Returns the current type of game played.
+     */
+    public String getGameType() {
+        return gameType;
     }
 
     /**

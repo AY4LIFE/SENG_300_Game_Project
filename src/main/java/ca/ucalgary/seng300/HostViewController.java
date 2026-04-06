@@ -23,14 +23,14 @@ public class HostViewController extends BaseController {
 
     //TODO: Connect username and rank to each gridPane(checkers or connect 4), parameter should be (GridPane grid, (however username/rank are stored))
     //UPDATE LOBBY TAKES SHOULD TAKE TWO ARGUMENTS (type of gridPane either checkersGridPane or connect4GridPane as first parameter and whatever is used to store username/rank (list probably) as parameter)
-    public void updateLobby(GridPane grid, List<Users> users) {
+    public void updateLobby(GridPane grid, List<Player> players) {
         grid.getChildren().clear();
 
         int row = 0;
         // from the list of users ex [User("Sim",1),User("Sarah",2)]
-        for (User u: users) {
-            Label username = new Label(u.getUsername());    //attach username to label
-            Label rank = new Label("Rank " + u.getRank());  //attach rank to label
+        for (Player p: players) {
+            Label username = new Label(p.getUsername());    //attach username to label
+            Label rank = new Label("Rank " + p.getRank());  //attach rank to label
 
             username.setStyle("-fx-text-fill: black; -fx-font-size: 14px;");    //font/color of text
             rank.setStyle("-fx-text-fill: black; -fx-font-size: 14px;");        //font/color of text

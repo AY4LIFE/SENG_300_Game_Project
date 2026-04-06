@@ -30,7 +30,7 @@ public class HostViewController extends BaseController {
         // from the list of users ex [User("Sim",1),User("Sarah",2)]
         for (Player p: players) {
             Label username = new Label(p.getUsername());    //attach username to label
-            Label rank = new Label("Rank " + p.getRank());  //attach rank to label
+            Label rank = new Label("Rank " + p.getWins());  //attach rank to label
 
             username.setStyle("-fx-text-fill: black; -fx-font-size: 14px;");    //font/color of text
             rank.setStyle("-fx-text-fill: black; -fx-font-size: 14px;");        //font/color of text
@@ -46,6 +46,7 @@ public class HostViewController extends BaseController {
     //TODO: Close the app when "End Hosting button is clicked"
     @FXML
     void endHosting() {
+        screenManager.switchTo("mainLogin");
     }
 }
 

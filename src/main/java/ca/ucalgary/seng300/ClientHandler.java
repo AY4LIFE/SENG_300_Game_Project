@@ -52,11 +52,7 @@ public class ClientHandler implements Runnable {
             inputStream = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             outputStream = new PrintWriter(socket.getOutputStream(), true);
             isConnected = true;
-            System.out.println("Trying to connect to " + serverIP + ":" + port);
-            socket = new Socket(serverIP, port);
 
-            System.out.println("Socket connected");
-            return true;
         } catch (IOException e) {
             System.out.println("Connect failed to " + serverIP + ":" + port);
             e.printStackTrace();

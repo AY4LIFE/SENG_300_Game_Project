@@ -54,7 +54,7 @@ public class CentralServer {
         while (true) {
             try {
                 Socket clientSocket = serverSocket.accept(); //waits for a client
-                ClientHandler handler = new ClientHandler(clientSocket, database);
+                ClientHandler handler = new ClientHandler(clientSocket, database, this);
                 connectedClients.add(handler);
                 new Thread(handler).start();
                 System.out.println("New client connected: " + clientSocket.getInetAddress());
@@ -111,6 +111,10 @@ public class CentralServer {
      */
     public void processMatchmakingQueue() {
         // TODO: implement full matchmaking logic in iteration 3
+    }
+
+    public LobbyManager getLobbyManager() {
+        return lobbyManager;
     }
 
 }

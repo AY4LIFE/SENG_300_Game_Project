@@ -17,7 +17,7 @@
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1000.0" style="-fx-background-color: #606060;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.MatchmakingRoomController">
    <top>
-      <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: #1a1a1a; -fx-padding: 10 30 10 30;" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: #1a1a1a; -fx-padding: 10 30 10 30;" BorderPane.alignment="CENTER">
          <children>
             <ImageView fitHeight="147.0" fitWidth="123.0" pickOnBounds="true" preserveRatio="true">
                <image>

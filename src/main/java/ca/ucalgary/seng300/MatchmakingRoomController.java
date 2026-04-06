@@ -60,6 +60,7 @@ public class MatchmakingRoomController extends BaseController{
 
 
     private void refreshLists() {
+        /*
         CheckersList.getChildren().clear();
         Connect4List.getChildren().clear();
 
@@ -82,6 +83,8 @@ public class MatchmakingRoomController extends BaseController{
 
             row++;
         }
+
+         */
     }
 
 

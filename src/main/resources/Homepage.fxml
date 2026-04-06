@@ -76,35 +76,44 @@
                   <Font name="Comic Sans MS" size="25.0" />
                </font>
             </Label>
-            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="51.0" prefWidth="197.0" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 18; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Pick a Game to Play">
+            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="69.0" prefWidth="359.0" style="-fx-text-fill: white; -fx-font-weight: bold; -fx-font-size: 18; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Press Play to Create or Join a Server">
                <font>
                   <Font name="Comic Sans MS" size="24.0" />
                </font>
             </Label>
             <HBox alignment="CENTER" prefHeight="394.0" prefWidth="1000.0" spacing="200.0">
                <children>
-                  <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="150.0" prefWidth="150.0" spacing="20.0">
+                  <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="167.0" prefWidth="193.0" spacing="20.0">
                      <children>
-                        <ImageView fitHeight="150.0" fitWidth="150.0" pickOnBounds="true" preserveRatio="true">
+                        <Label alignment="CENTER" prefHeight="121.0" prefWidth="515.0" style="-fx-text-fill: #ff7aa8; -fx-font-size: 24; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Checkers">
+                           <font>
+                              <Font name="Comic Sans MS" size="25.0" />
+                           </font>
+                        </Label>
+                        <ImageView fitHeight="198.0" fitWidth="285.0" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@Images/Checkers.png" />
                            </image>
                         </ImageView>
-                        <Button fx:id="CheckersButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#CheckersButtonPressed" style="-fx-text-fill: white; -fx-background-color: #ff7aa8; -fx-background-radius: 8; -fx-font-size: 14; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Play Checkers" textAlignment="CENTER" />
                      </children>
                   </VBox>
                   <VBox alignment="CENTER" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="150.0" prefWidth="150.0" spacing="20.0">
                      <children>
-                        <ImageView fitHeight="151.0" fitWidth="180.0" pickOnBounds="true" preserveRatio="true">
+                        <Label alignment="CENTER" prefHeight="121.0" prefWidth="515.0" style="-fx-text-fill: #ff7aa8; -fx-font-size: 24; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Connect 4">
+                           <font>
+                              <Font name="Comic Sans MS" size="25.0" />
+                           </font>
+                        </Label>
+                        <ImageView fitHeight="214.0" fitWidth="297.0" pickOnBounds="true" preserveRatio="true">
                            <image>
                               <Image url="@Images/Connect4.png" />
                            </image>
                         </ImageView>
-                        <Button fx:id="Connect4Button" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#Connect4ButtonPressed" style="-fx-text-fill: white; -fx-background-color: #ff7aa8; -fx-background-radius: 8; -fx-font-size: 14; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Play Connect Four" textAlignment="CENTER" />
                      </children>
                   </VBox>
                </children>
             </HBox>
+            <Button fx:id="PlayButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#PlayButtonPressed" prefHeight="50.0" prefWidth="110.0" style="-fx-text-fill: white; -fx-background-color: #ff7aa8; -fx-background-radius: 8; -fx-font-size: 14; -fx-font-family: &quot;Comic Sans MS&quot;;" text="PLAY" textAlignment="CENTER" />
             <HBox alignment="CENTER" prefHeight="130.0" prefWidth="1000.0" spacing="40.0">
                <children>
                   <Button fx:id="HowtoPlayButton" alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#HowtoPlayButtonPressed" prefHeight="50.0" prefWidth="110.0" style="-fx-text-fill: white; -fx-background-color: #ff7aa8; -fx-background-radius: 8; -fx-font-size: 14; -fx-font-family: &quot;Comic Sans MS&quot;;" text="How to Play" textAlignment="CENTER" />

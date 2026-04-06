@@ -19,6 +19,9 @@ public class HomepageController extends BaseController {
     private Button LeaderboardButton;
 
     @FXML
+    private Button PlayButton;
+
+    @FXML
     private Button LogoutButton;
 
     @FXML

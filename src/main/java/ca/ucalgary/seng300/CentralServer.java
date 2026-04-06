@@ -23,6 +23,7 @@ public class CentralServer {
     public void startServer(){
         try{
             database = new Database();
+            lobbyManager = new LobbyManager();
             serverSocket = new ServerSocket(PORT);
             System.out.println("Server started on port " + PORT);
             acceptConnections();

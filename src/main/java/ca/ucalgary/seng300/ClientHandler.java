@@ -1,0 +1,352 @@
+package ca.ucalgary.seng300;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.net.Socket;
+import java.io.BufferedReader;
+import java.io.PrintWriter;
+import java.util.Queue;
+import java.util.LinkedList;
+
+public class ClientHandler implements Runnable {
+
+    private Socket socket;
+    private String serverIP;
+    private int serverPort;
+    private BufferedReader inputStream;
+    private PrintWriter outputStream;
+    private boolean isConnected;
+    private Queue<String> inQueue;
+    private Database database;
+    private Player player;
+
+    /**
+     * Server-side constructor: called by CentralServer when a client connects.
+     */
+    public ClientHandler(Socket socket, Database database) {
+        this.database = database;
+        try {
+            this.socket = socket;
+            this.inputStream = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            this.outputStream = new PrintWriter(socket.getOutputStream(), true);
+            this.isConnected = true;
+            this.inQueue = new LinkedList<>();
+        } catch (IOException e) {
+            e.printStackTrace();
+            this.isConnected = false;
+        }
+    }
+
+    /**
+     * Client-side constructor: call connectServer() after creating.
+     */
+    public ClientHandler() {
+        this.inQueue = new LinkedList<>();
+    }
+
+    /**
+     * Connects to the server
+     */
+    public boolean connectServer(String serverIP, int port) {
+        try {
+            socket = new Socket(serverIP, port);
+            inputStream = new BufferedReader(new InputStreamReader(socket.getInputStream()));
+            outputStream = new PrintWriter(socket.getOutputStream(), true);
+            isConnected = true;
+            System.out.println("Trying to connect to " + serverIP + ":" + port);
+            socket = new Socket(serverIP, port);
+
+            System.out.println("Socket connected");
+            return true;
+        } catch (IOException e) {
+            System.out.println("Connect failed to " + serverIP + ":" + port);
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    /**
+     * Disconnects from the server
+     */
+    public void disconnect() {
+        try {
+            if (socket != null && !socket.isClosed()) {
+                socket.close();
+                isConnected = false;
+                System.out.println("Disconnected from server.");
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+    /**
+     * Sends a message to the server
+     */
+    public void sendMessage(String message) {
+        if (outputStream != null && isConnected) {
+            outputStream.println(message);
+        }
+    }
+
+    /**
+     * Receives a message from the server
+     */
+    public String receiveMessage() {
+        try {
+            if (inputStream != null && isConnected) {
+                return inputStream.readLine();
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return "";
+    }
+
+    /**
+     * Sends a login request to the server
+     */
+    public boolean sendLoginRequest(String username, String password) {
+        if (isConnected) {
+            sendMessage(Protocol.LOGIN + Protocol.DELIMITER + username + Protocol.DELIMITER + password);
+            String response = receiveMessage();
+            return response != null && response.equals("SUCCESS");
+        }
+        return false;
+    }
+
+    /**
+     * Sends a register request to the server
+     */
+    public boolean sendRegisterRequest(String username, String password) {
+        if (isConnected) {
+            sendMessage(Protocol.REGISTER + Protocol.DELIMITER + username + Protocol.DELIMITER + password);
+            String response = receiveMessage();
+            return response != null && response.equals("LOGIN_SUCCESS");
+        }
+        return false;
+    }
+
+    /**
+     * Requests to join a lobby
+     */
+    public void requestLobbyJoin(int lobbyID) {
+        if (isConnected) {
+            sendMessage(Protocol.JOIN_LOBBY + Protocol.DELIMITER + lobbyID);
+        }
+    }
+
+    /**
+     * Joins the matchmaking queue
+     */
+    public boolean joinMatchmakingQueue() {
+        if (isConnected) {
+            sendMessage(Protocol.JOIN_QUEUE);
+            String response = receiveMessage();
+            return response != null && response.equals("SUCCESS");
+        }
+        return false;
+    }
+
+    /**
+     * Leaves the matchmaking queue
+     */
+    public boolean leaveMatchmakingQueue() {
+        if (isConnected) {
+            sendMessage(Protocol.LEAVE_QUEUE);
+            String response = receiveMessage();
+            return response != null && response.equals("SUCCESS");
+        }
+        return false;
+    }
+
+    /**
+     * Kicks a player from a lobby
+     */
+    public boolean kickPlayer(String username, String lobbyID) {
+
+        if (isConnected) {
+            sendMessage(Protocol.KICK_PLAYER + Protocol.DELIMITER + username + Protocol.DELIMITER + lobbyID);
+            String response = receiveMessage();
+            return response != null && response.equals("SUCCESS");
+        }
+        return false;
+    }
+
+    /**
+     * Checks if the client is connected
+     */
+    public boolean isConnected() {
+        return isConnected;
+    }
+
+    /**
+     * Requests the leaderboard from the server.
+     * Returns a list of String arrays: [username, wins, losses, matchesPlayed, winRate]
+     */
+    public java.util.List<String[]> requestLeaderboard() {
+        if (!isConnected) return null;
+        sendMessage(Protocol.GET_LEADERBOARD);
+        String response = receiveMessage();
+        if (response == null || !response.startsWith("LEADERBOARD_SUCCESS:")) return null;
+        String data = response.substring("LEADERBOARD_SUCCESS:".length());
+        java.util.List<String[]> entries = new java.util.ArrayList<>();
+        if (data.isEmpty()) return entries;
+        for (String entry : data.split("\\|")) {
+            entries.add(entry.split(",", 5));
+        }
+        return entries;
+    }
+
+    /**
+     * Parses the server response
+     * TODO: implement response routing once Protocol handling is defined
+     */
+    public void parseServerResponse(String response) {
+        // TODO: parse and dispatch incoming server messages
+
+
+        String[] parts = response.split(Protocol.DELIMITER);
+        String command = parts[0];
+
+        switch (command) {
+            case Protocol.SUCCESS:
+                System.out.println("ClientHandler Action successful.");
+                break;
+            case Protocol.ERROR:
+                System.out.println("ClientHandler Error: " + (parts.length > 1 ? parts[1] : "Unknown error"));
+                break;
+            case Protocol.MATCH_FOUND:
+                System.out.println("ClientHandler Match found Lobby ID: " + (parts.length > 1 ? parts[1] : "Unknown"));
+                break;
+            case Protocol.LOBBY_UPDATE:
+                System.out.println("ClientHandler Lobby updated: " + (parts.length > 1 ? parts[1] : ""));
+                break;
+            case Protocol.DISCONNECT:
+                System.out.println("ClientHandler Disconnected from server.");
+                disconnect();
+                break;
+            default:
+                System.out.println("ClientHandler Unknown command: " + command);
+                break;
+        }
+    }
+
+
+    public Player getPlayer() {
+        return player;
+    }
+
+    /**
+     * Runs the client handler thread.
+     * Loops reading messages from the client and dispatches each to handleMessage().
+     * Cleans up the connection when the client disconnects or an error occurs.
+     */
+    @Override
+    public void run() {
+        try {
+            String message;
+            while (isConnected && (message = inputStream.readLine()) != null) {
+                handleMessage(message);
+            }
+        } catch (IOException e) {
+            System.out.println("[ClientHandler] Connection lost: " + e.getMessage());
+        } finally {
+            disconnect();
+        }
+    }
+
+
+    /**
+     * Parses an incoming message and routes it to the correct handler.
+     * Expected format: COMMAND:arg1:arg2
+     */
+    private void handleMessage(String message) {
+        String[] parts = message.split(":", 3);
+        String command = parts[0];
+
+        switch (command) {
+            case Protocol.LOGIN:
+                handleLogin(parts);
+                break;
+            case Protocol.REGISTER:
+                handleRegister(parts);
+                break;
+            case Protocol.DISCONNECT:
+                disconnect();
+                break;
+            case Protocol.GET_LEADERBOARD:
+                handleGetLeaderboard();
+                break;
+            default:
+                sendMessage(Protocol.ERROR + ":Unknown command: " + command);
+        }
+    }
+
+    /**
+     * Handles a LOGIN request.
+     * Authenticates against the database and responds with player stats on success.
+     * Response format: LOGIN_SUCCESS:username:wins:losses:matchesPlayed:winRate
+     */
+    private void handleLogin(String[] parts) {
+        if (parts.length < 3) {
+            sendMessage("LOGIN_FAIL:Invalid request format");
+            return;
+        }
+        String username = parts[1];
+        String password = parts[2];
+
+        if (database.authenticateUser(username, password)) {
+            this.player = database.getUserData(username);
+            if (player != null) {
+                sendMessage("LOGIN_SUCCESS:" + username + ":"
+                        + player.getWins() + ":"
+                        + player.getLosses() + ":"
+                        + player.getMatchesPlayed() + ":"
+                        + player.getWinRate());
+            } else {
+                sendMessage("LOGIN_FAIL:User data not found");
+            }
+        } else {
+            sendMessage("LOGIN_FAIL:Invalid credentials");
+        }
+    }
+
+    /**
+     * Handles a REGISTER request.
+     * Creates a new user in the database.
+     * Response format: REGISTER_SUCCESS or REGISTER_FAIL:reason
+     */
+    private void handleRegister(String[] parts) {
+        if (parts.length < 3) {
+            sendMessage("REGISTER_FAIL:Invalid request format");
+            return;
+        }
+        String username = parts[1];
+        String password = parts[2];
+
+        if (database.registerUser(username, password)) {
+            sendMessage("REGISTER_SUCCESS");
+        } else {
+            sendMessage("REGISTER_FAIL:Username already taken");
+        }
+    }
+
+    /**
+     * Handles a GET_LEADERBOARD request.
+     * Response format: LEADERBOARD_SUCCESS:user1,wins,losses,matches,winRate|user2,...
+     */
+    private void handleGetLeaderboard() {
+        java.util.List<Player> leaderboard = database.getLeaderboard(20);
+        StringBuilder sb = new StringBuilder("LEADERBOARD_SUCCESS:");
+        for (int i = 0; i < leaderboard.size(); i++) {
+            if (i > 0) sb.append("|");
+            Player p = leaderboard.get(i);
+            sb.append(p.getUsername()).append(",")
+              .append(p.getWins()).append(",")
+              .append(p.getLosses()).append(",")
+              .append(p.getMatchesPlayed()).append(",")
+              .append(p.getWinRate());
+        }
+        sendMessage(sb.toString());
+    }
+}

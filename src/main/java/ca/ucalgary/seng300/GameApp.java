@@ -9,6 +9,11 @@ public class GameApp extends Application {
 
     @Override
     public void start(Stage primaryStage) {
+//        // Start the server on a background thread so it doesn't block the UI
+//        Thread serverThread = new Thread(() -> new CentralServer().startServer());
+//        serverThread.setDaemon(true); // shut down automatically when the app closes
+//        serverThread.start();
+
         // Create ScreenManager and give it the main window to work with
         ScreenManager screenManager = new ScreenManager(primaryStage);
 

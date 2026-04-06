@@ -15,6 +15,12 @@ public class ProfileController extends BaseController{
     private Label LastnameText;
 
     @FXML
+    private Label MatchesPlayedText;
+
+    @FXML
+    private Label WinRateText;
+
+    @FXML
     private Button LeaderboardButton;
 
     @FXML
@@ -26,18 +32,35 @@ public class ProfileController extends BaseController{
     @FXML
     private Label UsernameText;
 
+    @Override
+    public void onNavigatedTo(Object data) {
+        if (player != null) {
+            UsernameText.setText(player.getUsername());
+            FirstnameText.setText(String.valueOf(player.getWins()));
+            LastnameText.setText(String.valueOf(player.getLosses()));
+            MatchesPlayedText.setText(String.valueOf(player.getMatchesPlayed()));
+            WinRateText.setText(player.getWinRateFormatted());
+        }
+    }
+
     @FXML
     void HomeButtonPressed(ActionEvent event) { //switch to the homepage
         screenManager.switchTo("Homepage");
     }
 
     @FXML
-    void LeaderboardButtonPressed(ActionEvent event) { //switch to the leaderboard
+    void LeaderboardButtonPressed(ActionEvent event) {
         screenManager.switchTo("Leaderboard");
     }
 
     @FXML
-    void LogoutButtonPressed(ActionEvent event) { //switch to the login page
+    void LogoutButtonPressed(ActionEvent event) {
+        ClientHandler clientHandler = screenManager.getClientHandler();
+        if (clientHandler != null) {
+            clientHandler.disconnect();
+        }
+        screenManager.setClientHandler(null);
+        screenManager.setCurrentPlayer(null);
         screenManager.switchTo("mainLogin");
     }
 

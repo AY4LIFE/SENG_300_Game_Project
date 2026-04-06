@@ -1,4 +1,4 @@
-# First-Day Setup Checklist — JavaFX Maven Project
+# First-Day Setup Checklist: JavaFX Maven Project
 
 Use this checklist **before you start working** on the project.  
 If all items pass, your environment is correctly set up.
@@ -72,7 +72,50 @@ This project must be run using Maven, which correctly configures JavaFX.
 
 ---
 
-## 6. Run the Project (Choose One Method)
+## 6. Run the Server 
+
+The server must be run before you run anything in your IDE. 
+You must run the program within 2-3 minutes of setting up the server, otherwise it times out. 
+
+To run the server: 
+1. Open your terminal (in your IDE or elsewhere is fine)
+2. Go to Docs in the repo and look for this file: ssh-key-2026-04-03.key
+3. Download that ssh key file. 
+4. Paste the following into terminal: 
+
+   Whatever directory you've saved the private key in from docs, titled "ssh-key-2026-04-03.key",
+   Followed by ubuntu@155.248.221.156:
+   
+   Windows:
+   ```
+   ssh -i "C:\Users(youruser)\Downloads\ssh-key-2026-04-03.key" ubuntu@155.248.221.156
+   ```
+
+   Mac:
+   ```
+   ssh -i "/Users/yourusername/Downloads/ssh-key-2026-04-03.key" ubuntu@155.248.221.156
+   ```
+
+5. Paste this:
+
+   Windows:
+   ```
+   cd seng300-202601-pg-2
+   ./mvnw -DskipTests compile exec:java -Dexec.mainClass=ca.ucalgary.seng300.ServerMain
+   ```
+
+   Mac:
+   ```
+   cd ~/seng300-202601-pg-2
+   chmod +x mvnw
+   ./mvnw -DskipTests compile exec:java -Dexec.mainClass=ca.ucalgary.seng300.ServerMain
+   ```
+
+You should get the following message: 
+
+   Server started on port 12345
+
+## 7. Run the Project (Choose One Method)
 
 ### Option A - Run in IntelliJ (recommended)
 
@@ -110,7 +153,7 @@ The first run may take one to two minutes while dependencies download. This is n
 
 ---
 
-## 7. Expected Result
+## 8. Expected Result
 
 If everything is correct:
 - A JavaFX window opens
@@ -121,7 +164,7 @@ You are ready to start the project.
 
 ---
 
-## 8. Common Problems (Quick Check)
+## 9. Common Problems (Quick Check)
 
 If something goes wrong, check these first:
 
@@ -167,34 +210,56 @@ Our team is organized into specialized groups, each responsible for different as
 
 ## 🚀 Getting Started
 
+### Prerequisites
+
+- **JDK 25**
+- **Maven** (or use the included Maven Wrapper — no install needed)
+- **MongoDB** running locally on `localhost:27017`, or a remote Atlas URI
+
 ### Installation
 
-2. **Install dependencies** --> **TODO**
+1. **Clone the repository**
 ```bash
-   # Add your specific installation commands
-   npm install
-   # or
-   pip install -r requirements.txt
-   # or
-   mvn install
+git clone <repo-url>
+cd <repo-directory>
 ```
 
-3. **Set up environment** --> **TODO**
+2. **Install dependencies** (Maven downloads everything automatically on first run)
 ```bash
-   # Copy example config
-   cp .env.example .env
-   # Edit .env with your settings
+./mvnw install       # macOS / Linux
+.\mvnw.cmd install   # Windows
 ```
 
-4. **Run the project** --> **TBD**
-```bash
-   # Add your run commands
-   npm start
-   # or
-   python main.py
-   # or
-   ./gradlew run
+### Environment Setup
+
+The app reads the database connection string from the `MONGODB_URI` environment variable.
+If the variable is not set, it defaults to `mongodb://localhost:27017`.
+
+To use a custom URI (e.g. MongoDB Atlas), create a `.env` file in the project root:
 ```
+MONGODB_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/
+```
+
+Then set it in your shell before running, or configure it in your IDE's run configuration:
+```bash
+export MONGODB_URI=mongodb+srv://...   # macOS / Linux
+$env:MONGODB_URI="mongodb+srv://..."   # Windows PowerShell
+```
+
+### Run the Project
+
+**Option A — IntelliJ (recommended)**
+1. Open the Maven tool window
+2. Expand: Project → Plugins → javafx
+3. Double-click **javafx:run**
+
+**Option B — Terminal (Maven Wrapper)**
+```bash
+./mvnw javafx:run       # macOS / Linux
+.\mvnw.cmd javafx:run   # Windows
+```
+
+> Do **not** run `GameApp` directly via the green play button — JavaFX must be launched through Maven to load correctly.
 
 ## 🔄 Development Workflow
 

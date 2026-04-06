@@ -4,6 +4,7 @@ import ca.ucalgary.seng300.Games.Checkerboard;
 import ca.ucalgary.seng300.Games.Checkers;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
@@ -12,6 +13,8 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
 
 public class CheckersController extends BaseController {
 
@@ -199,6 +202,14 @@ public class CheckersController extends BaseController {
         alert.setContentText(message);
         alert.showAndWait();
         screenManager.switchTo("Homepage");
+    }
+
+    private void Winpopup() {
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("Winpopup.fxml"));
+        Stage popupstage = new Stage();
+        popupstage.setTitle("");
+        popupstage.initModality(Modality.APPLICATION_MODAL);
+        popupstage.showAndWait();
     }
 
     @FXML

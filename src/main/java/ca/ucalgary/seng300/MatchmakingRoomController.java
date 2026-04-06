@@ -113,6 +113,8 @@ public class MatchmakingRoomController extends BaseController{
          */
     }
 
-
-
+    @Override
+    public void initialize(){
+        refreshLists();
+    }
 }

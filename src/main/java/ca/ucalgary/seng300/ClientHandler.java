@@ -256,17 +256,19 @@ public class ClientHandler implements Runnable {
     }
 
     public java.util.List<String[]> requestLobbyList() {
+        System.out.println("[DEBUG] requestLobbyList called, isConnected: " + isConnected);
         if (!isConnected) return null;
         sendMessage(Protocol.GET_LOBBY_LIST);
         String response = receiveMessage();
+        System.out.println("[DEBUG] response received: " + response);  // ← key line
         if (response == null || !response.startsWith(Protocol.LOBBY_LIST_DATA)) return null;
 
         java.util.List<String[]> entries = new java.util.ArrayList<>();
         String[] parts = response.split(Protocol.DELIMITER);
-        // parts[0] = "LOBBY_LIST_DATA", parts[1...] = "lobbyID,username,wins,gameType"
-        for (int i = 1; i < parts.length; i++){
+        for (int i = 1; i < parts.length; i++) {
             entries.add(parts[i].split(",", 4));
         }
+        System.out.println("[DEBUG] entries parsed: " + entries.size());
         return entries;
     }
 
@@ -293,6 +295,7 @@ public class ClientHandler implements Runnable {
                 break;
             case Protocol.GET_LOBBY_LIST:
                 handleGetLobbyList();
+                break;
             default:
                 sendMessage(Protocol.ERROR + ":Unknown command: " + command);
         }

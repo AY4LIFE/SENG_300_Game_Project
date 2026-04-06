@@ -22,6 +22,13 @@ public class loginController extends BaseController {
 
     @FXML
     private Button loginButton;
+    @FXML
+    private Button hostButton;
+
+    @FXML
+    void hostButtonPressed(ActionEvent event) {
+        screenManager.switchTo("hostView");
+    }
 
     public void loginButtonOnAction(ActionEvent event){
         String username = loginUserTextField.getText().trim();

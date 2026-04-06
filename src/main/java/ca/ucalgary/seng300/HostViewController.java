@@ -43,14 +43,15 @@ public class HostViewController extends BaseController {
 
         }
     }
-    //TODO: Close the app when "End Hosting button is clicked"
+    //TODO: Close the app when "End Hosting button is clicked" -- DONE
     @FXML
     void endHosting() {
         screenManager.switchTo("mainLogin");
     }
 
     @Override
-    public void initialize() {
+    public void onNavigatedTo(Object data) {
+        if(screenManager == null) return;
         ClientHandler clientHandler = screenManager.getClientHandler();
         if (clientHandler == null) return;
 

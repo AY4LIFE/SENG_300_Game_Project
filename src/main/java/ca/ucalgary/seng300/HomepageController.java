@@ -80,4 +80,7 @@ public class HomepageController extends BaseController {
     void ViewStatsButtonPressed(ActionEvent event) {
         screenManager.switchTo("Profile");
     }
+
+    @FXML
+    void PlayButtonPressed(ActionEvent event) {screenManager.switchTo("Lobby");}
 }

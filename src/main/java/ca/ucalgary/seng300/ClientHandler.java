@@ -4,11 +4,13 @@ import java.io.InputStreamReader;
 import java.net.Socket;
 import java.io.BufferedReader;
 import java.io.PrintWriter;
+import java.util.List;
 import java.util.Queue;
 import java.util.LinkedList;
 
 public class ClientHandler implements Runnable {
 
+    private CentralServer server;
     private Socket socket;
     private String serverIP;
     private int serverPort;
@@ -22,8 +24,10 @@ public class ClientHandler implements Runnable {
     /**
      * Server-side constructor: called by CentralServer when a client connects.
      */
-    public ClientHandler(Socket socket, Database database) {
+    public ClientHandler(Socket socket, Database database, CentralServer server) {
+        this.server = server;
         this.database = database;
+
         try {
             this.socket = socket;
             this.inputStream = new BufferedReader(new InputStreamReader(socket.getInputStream()));
@@ -52,10 +56,6 @@ public class ClientHandler implements Runnable {
             inputStream = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             outputStream = new PrintWriter(socket.getOutputStream(), true);
             isConnected = true;
-            System.out.println("Trying to connect to " + serverIP + ":" + port);
-            socket = new Socket(serverIP, port);
-
-            System.out.println("Socket connected");
             return true;
         } catch (IOException e) {
             System.out.println("Connect failed to " + serverIP + ":" + port);
@@ -277,6 +277,8 @@ public class ClientHandler implements Runnable {
             case Protocol.GET_LEADERBOARD:
                 handleGetLeaderboard();
                 break;
+            case Protocol.GET_LOBBY_LIST:
+                handleGetLobbyList();
             default:
                 sendMessage(Protocol.ERROR + ":Unknown command: " + command);
         }
@@ -348,5 +350,13 @@ public class ClientHandler implements Runnable {
               .append(p.getWinRate());
         }
         sendMessage(sb.toString());
+    }
+
+    /*
+    * Handles a GET_LOBBY_LIST request.
+    * Response format: LOBBY_LIST_DATA|lobbyID,username,wins,gameType|...
+    */
+    private void handleGetLobbyList() {
+        List<Lobby> lobbies = server.getLobbyManager().getAllLobbies();
     }
 }

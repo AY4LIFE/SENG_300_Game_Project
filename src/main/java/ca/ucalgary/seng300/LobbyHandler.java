@@ -139,5 +139,9 @@ public class LobbyHandler {
     public void onMatchFound(int lobbyID){
         System.out.println("Match found: " + lobbyID + " ... Starting Game");
     }
+
+    public void requestLobbyList() {
+        clientHandler.sendMessage(Protocol.GET_LOBBY_LIST);
+    }
 }
 

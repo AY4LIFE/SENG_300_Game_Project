@@ -16,15 +16,16 @@ public class LosepopupController extends BaseController {
     private Label StatusText;
 
     @FXML
-    void BackToHomeButtonPressed(ActionEvent event) {
+    void BackToHomeButtonPressed(ActionEvent event) { //disconnect player from the current lobby and switch ot the homepage
         screenManager.switchTo("Homepage");
     }
 
     @FXML
-    void BackToLobbyButtonPressed(ActionEvent event) {
+    void BackToLobbyButtonPressed(ActionEvent event) { //bring user back to host/ join a lobby screen, disconnect them from the current lobby
         screenManager.switchTo("MatchmakingRoom");
     }
 
+    //TODO: get the name of the opponent from the game
     private void changeText(String username) {
         StatusText.setText(username + " Beat You...");
     }

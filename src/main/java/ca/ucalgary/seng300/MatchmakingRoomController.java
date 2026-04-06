@@ -64,7 +64,33 @@ public class MatchmakingRoomController extends BaseController{
         CheckersList.getChildren().clear();
         Connect4List.getChildren().clear();
 
-        int row = 0;
+        ClientHandler clientHandler = screenManager.getClientHandler();
+        if (clientHandler == null) return;
+
+        java.util.List<String[]> entries = clientHandler.requestLobbyList();
+        if (entries == null) return;
+
+        int checkersRow = 0;
+        int connect4Row = 0;
+
+
+        for (String[] entry : entries){
+            if (entry.length < 4) continue;
+
+            String username = entry[1];
+            String wins = "Wins: " + entry[2];
+            String gameType = entry[3];
+
+            if (gameType.equalsIgnoreCase("Checkers")){
+                CheckersList.add(labelStyle(username),   0, checkersRow);
+                CheckersList.add(labelStyle(wins),       1, checkersRow);
+                checkersRow++;
+            } else if(gameType.equalsIgnoreCase("Connect4")){
+                Connect4List.add(labelStyle(username), 0, connect4Row);
+                Connect4List.add(labelStyle(wins),     1, connect4Row);
+                connect4Row++;
+            }
+        }
         //from the list of users: Username, Rank/Elo
 
         for (User x: users) {

@@ -372,5 +372,17 @@ public class ClientHandler implements Runnable {
     */
     private void handleGetLobbyList() {
         List<Lobby> lobbies = server.getLobbyManager().getAllLobbies();
+        StringBuilder sb = new StringBuilder(Protocol.LOBBY_LIST_DATA);
+
+        for (Lobby lobby : lobbies) {
+            for (String username : lobby.getPlayers()) {
+                Player p = database.getUserData(username);
+                int wins = (p != null) ? p.getWins() : 0;
+                sb.append(Protocol.DELIMITER).append(lobby.getLobbyID()).append(",").append(username).append(",").append(wins).append(",").append(lobby.getGameType());
+            }
+        }
+        sendMessage(sb.toString());
+
+
     }
 }

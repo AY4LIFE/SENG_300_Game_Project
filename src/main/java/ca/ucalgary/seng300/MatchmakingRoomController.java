@@ -60,7 +60,6 @@ public class MatchmakingRoomController extends BaseController{
 
 
     private void refreshLists() {
-        /*
         CheckersList.getChildren().clear();
         Connect4List.getChildren().clear();
 
@@ -92,29 +91,11 @@ public class MatchmakingRoomController extends BaseController{
             }
         }
         //from the list of users: Username, Rank/Elo
-
-        for (User x: users) {
-            String usernameText = x.getUsername(); //get the username of a user from the database and store it as a string
-            String rankText = x.getRank(); //get the username of a user from the database and store it as a string
-            Label username = labelStyle(usernameText); //create styled labels for the username
-            Label rank = labelStyle(rankText); //create styled labels for the rank
-
-            //add the username and rank to the checkers list
-            CheckersList.add(username,0,row);
-            CheckersList.add(rank,1,row);
-
-            //add the username and rank to the connect4 list
-            Connect4List.add(username,0,row);
-            Connect4List.add(rank,1,row);
-
-            row++;
-        }
-
-         */
     }
 
     @Override
-    public void initialize(){
+    public void onNavigatedTo(Object data){
+        if (screenManager == null) return;
         refreshLists();
     }
 }

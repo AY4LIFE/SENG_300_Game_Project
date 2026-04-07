@@ -50,7 +50,7 @@ public class LobbyHandler {
      * Sends a request to the server to leave the current lobby.
      */
     public void leaveLobby(){
-        if (currentLobby != null){
+        if (currentLobby == null){
             return;
         }
         String message = Protocol.LEAVE_LOBBY + currentLobby.getLobbyID();
@@ -91,7 +91,7 @@ public class LobbyHandler {
      * Sends a request to leave the matchmaking queue, returning false if not currently queued.
      */
     public boolean leaveMatchmaking(){
-        if (inQueue){
+        if (!inQueue){
             return false;
         }
         clientHandler.sendMessage(Protocol.LEAVE_QUEUE);

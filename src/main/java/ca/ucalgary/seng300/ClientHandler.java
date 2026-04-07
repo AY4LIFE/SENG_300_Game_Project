@@ -403,7 +403,7 @@ public class ClientHandler implements Runnable {
             }
         }
         sendMessage(sb.toString());
-        }
+    }
 
     private void handleJoinQueue() {
         if (player == null) {

@@ -5,7 +5,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class GameStateTest {
 
-//    private GameState gameState;
+    private GameState gameState;
 
     /**
      * Sets up the gameState before each test
@@ -13,18 +13,18 @@ public class GameStateTest {
      */
     @BeforeEach
     void setUp(){
-//        gameState = new GameState(123);
+        gameState = new GameState(123);
     }
 
     /**
      * Tests the initial values
      */
     @Test
-    void setDefaultValues(){
-//        assertEquals(GamePhase.WAITING, gameState.getPhase()); //Game should start in this phase
-//        assertNull(gameState.getBoardData()); //No board data initially
-//        assertNull(gameState.getWinner()); //No winner at the start
-//        assertFalse(gameState.isGameOver()); //Game should not be over initially
+    void defaultValuesAreSetCorrectly(){
+        assertEquals(GamePhase.WAITING, gameState.getPhase()); //Game should start in this phase
+        assertNull(gameState.getBoardData()); //No board data initially
+        assertNull(gameState.getWinner()); //No winner at the start
+        assertFalse(gameState.isGameOver()); //Game should not be over initially
     }
 
 
@@ -33,7 +33,7 @@ public class GameStateTest {
      */
     @Test
     void getPhaseReturnsCurrentPhase(){
-//        assertEquals(GamePhase.WAITING, gameState.getPhase());
+        assertEquals(GamePhase.WAITING, gameState.getPhase());
     }
 
     /**
@@ -41,8 +41,8 @@ public class GameStateTest {
      */
     @Test
     void setPhaseChangesPhase(){
-//        gameState.setPhase(GamePhase.COMPLETED);
-//        assertEquals(GamePhase.COMPLETED, gameState.getPhase());
+        gameState.setPhase(GamePhase.COMPLETED);
+        assertEquals(GamePhase.COMPLETED, gameState.getPhase());
     }
 
     /**
@@ -50,8 +50,8 @@ public class GameStateTest {
      */
     @Test
     void setPhaseNull(){
-//        gameState.setPhase(null);
-//        assertNull(gameState.getPhase());
+        gameState.setPhase(null);
+        assertNull(gameState.getPhase());
     }
 
 
@@ -60,17 +60,17 @@ public class GameStateTest {
      */
     @Test
     void setBoardDataStoresData(){
-//        gameState.setBoardData("board state");
-//        assertEquals("board state", gameState.getBoardData());
+        gameState.setBoardData("board state");
+        assertEquals("board state", gameState.getBoardData());
     }
 
     /**
-     * Tests that setBoardData Allows Null values
+     * Tests that setBoardData allows Null values
      */
     @Test
     void setBoardDataAllowsNull(){
-//        gameState.setBoardData(null);
-//        assertNull(gameState.getBoardData());
+        gameState.setBoardData(null);
+        assertNull(gameState.getBoardData());
     }
 
 
@@ -79,10 +79,10 @@ public class GameStateTest {
      */
     @Test
     void setWinnerAndEndGame(){
-//        gameState.setWinner("Alice");
-//        assertEquals("Alice", gameState.getWinner());
-//        assertTrue(gameState.isGameOver());
-//        assertEquals(GamePhase.COMPLETED, gameState.getPhase());
+        gameState.setWinner("Alice");
+        assertEquals("Alice", gameState.getWinner());
+        assertTrue(gameState.isGameOver());
+        assertEquals(GamePhase.COMPLETED, gameState.getPhase());
     }
 
     /**
@@ -90,11 +90,11 @@ public class GameStateTest {
      * Because the game should only end when a winner is declared
      */
     @Test
-    void setWinnerNull(){
-//        gameState.setWinner(null);
-//        assertNull(gameState.getWinner());
-//        assertFalse(gameState.isGameOver());
-//        assertNotEquals(GamePhase.COMPLETED, gameState.getPhase());
+    void setWinnerNullDoesNotEndGame(){
+        gameState.setWinner(null);
+        assertNull(gameState.getWinner());
+        assertFalse(gameState.isGameOver());
+        assertNotEquals(GamePhase.COMPLETED, gameState.getPhase());
     }
 
     /**
@@ -102,10 +102,10 @@ public class GameStateTest {
      */
     @Test
     void setWinnerOverridesPreviousWinner(){
-//        gameState.setWinner("Alice");
-//        gameState.setWinner("Bob");
-//
-//        assertEquals("Bob", gameState.getWinner());
+        gameState.setWinner("Alice");
+        gameState.setWinner("Bob");
+
+        assertEquals("Bob", gameState.getWinner());
     }
 
 
@@ -115,8 +115,8 @@ public class GameStateTest {
      */
     @Test
     void getWinnerAfterSetWinner(){
-//        gameState.setWinner("Bob");
-//        assertEquals("Bob", gameState.getWinner());
+        gameState.setWinner("Bob");
+        assertEquals("Bob", gameState.getWinner());
     }
 
 
@@ -126,9 +126,9 @@ public class GameStateTest {
      */
     @Test
     void setGameOverFalse(){
-//        gameState.setGameOver(false);
-//        assertFalse(gameState.isGameOver());
-//        assertEquals(GamePhase.WAITING, gameState.getPhase());
+        gameState.setGameOver(false);
+        assertFalse(gameState.isGameOver());
+        assertEquals(GamePhase.WAITING, gameState.getPhase());
     }
 
     /**
@@ -136,9 +136,9 @@ public class GameStateTest {
      */
     @Test
     void setGameOverCorrectlyMarksGameOver(){
-//        gameState.setGameOver(true);
-//        assertTrue(gameState.isGameOver());
-//        assertEquals(GamePhase.COMPLETED, gameState.getPhase());
+        gameState.setGameOver(true);
+        assertTrue(gameState.isGameOver());
+        assertEquals(GamePhase.COMPLETED, gameState.getPhase());
     }
 
     /**
@@ -146,8 +146,8 @@ public class GameStateTest {
      */
     @Test
     void serializeInitialState(){
-//        String result = gameState.serialize();
-//        assertEquals("123|WAITING|null|false|null|", result);
+        String result = gameState.serialize();
+        assertEquals("123|WAITING|null|false|null|", result);
     }
 
 
@@ -156,9 +156,9 @@ public class GameStateTest {
      */
     @Test
     void serializeWithWinner(){
-//        gameState.setWinner("Alice");
-//        String result = gameState.serialize();
-//        assertEquals("123|COMPLETED|Alice|true|null|", result);
+        gameState.setWinner("Alice");
+        String result = gameState.serialize();
+        assertEquals("123|COMPLETED|Alice|true|null|", result);
     }
 
     /**
@@ -166,9 +166,9 @@ public class GameStateTest {
      */
     @Test
     void serializeWithBoardData(){
-//        gameState.setBoardData("Board state");
-//        String result = gameState.serialize();
-//        assertEquals("123|WAITING|null|false|Board state|", result);
+        gameState.setBoardData("Board state");
+        String result = gameState.serialize();
+        assertEquals("123|WAITING|null|false|Board state|", result);
     }
 
     /**
@@ -176,12 +176,12 @@ public class GameStateTest {
      */
     @Test
     void deserializeRebuildsGameState(){
-//        String data = "123|COMPLETED|Alice|true|null|";
-//        GameState gameState = GameState.deserialize(data);
-//
-//        assertEquals(GamePhase.COMPLETED, gameState.getPhase());
-//        assertEquals("Alice", gameState.getWinner());
-//        assertTrue(gameState.isGameOver());
+        String data = "123|COMPLETED|Alice|true|null|";
+        GameState gameState = GameState.deserialize(data);
+
+        assertEquals(GamePhase.COMPLETED, gameState.getPhase());
+        assertEquals("Alice", gameState.getWinner());
+        assertTrue(gameState.isGameOver());
     }
 
 
@@ -190,12 +190,12 @@ public class GameStateTest {
      */
     @Test
     void deserializeDefaultState(){
-//        String data = "123|WAITING|null|false|null|";
-//        GameState gameState = GameState.deserialize(data);
-//
-//        assertEquals(GamePhase.WAITING, gameState.getPhase());
-//        assertNull(gameState.getWinner());
-//        assertFalse(gameState.isGameOver());
+        String data = "123|WAITING|null|false|null|";
+        GameState gameState = GameState.deserialize(data);
+
+        assertEquals(GamePhase.WAITING, gameState.getPhase());
+        assertNull(gameState.getWinner());
+        assertFalse(gameState.isGameOver());
     }
 
 
@@ -204,24 +204,20 @@ public class GameStateTest {
      */
     @Test
     void deserializeRestoresBoardData(){
-//        String data = "123|WAITING|null|false|board state|";
-//        GameState gameState = GameState.deserialize(data);
-//
-//        assertEquals("board state", gameState.getBoardData());
-    }
+        String data = "123|WAITING|null|false|board state|";
+        GameState gameState = GameState.deserialize(data);
 
+        assertEquals("board state", gameState.getBoardData());
+    }
 
     /**
-     * Testing that deserialize makes sure that a completed game must have a winner
+     * Tests that setDraw marks the game as over and sets the winner to draw
      */
     @Test
-    void deserializeCompletedGameMustHaveWinner(){
-//        String data = "123|COMPLETED|null|true|null|";
-//        GameState gameState = GameState.deserialize(data);
-//
-//        assertTrue(gameState.isGameOver());
-//        assertNotNull(gameState.getWinner());
+    void setDrawSetsGameToDraw(){
+        gameState.setDraw();
+        assertEquals("DRAW", gameState.getWinner());
+        assertTrue(gameState.isGameOver());
+        assertEquals(GamePhase.COMPLETED, gameState.getPhase());
     }
-
-
 }

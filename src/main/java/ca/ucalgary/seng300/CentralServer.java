@@ -24,6 +24,8 @@ public class CentralServer {
         try{
             database = new Database();
             lobbyManager = new LobbyManager();
+            // TEMPORARY TEST DATA - remove later
+            Lobby testLobby = lobbyManager.createPrivateLobby("TestLobby", "admin", 4, "Checkers");
             serverSocket = new ServerSocket(PORT);
             matchmakingQueue = new MatchmakingQueue(this);
             System.out.println("Server started on port " + PORT);

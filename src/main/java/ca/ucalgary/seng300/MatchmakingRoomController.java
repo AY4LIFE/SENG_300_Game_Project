@@ -60,33 +60,42 @@ public class MatchmakingRoomController extends BaseController{
 
 
     private void refreshLists() {
-        /*
         CheckersList.getChildren().clear();
         Connect4List.getChildren().clear();
 
-        int row = 0;
-        //from the list of users: Username, Rank/Elo
+        ClientHandler clientHandler = screenManager.getClientHandler();
+        if (clientHandler == null) return;
 
-        for (User x: users) {
-            String usernameText = x.getUsername(); //get the username of a user from the database and store it as a string
-            String rankText = x.getRank(); //get the username of a user from the database and store it as a string
-            Label username = labelStyle(usernameText); //create styled labels for the username
-            Label rank = labelStyle(rankText); //create styled labels for the rank
+        java.util.List<String[]> entries = clientHandler.requestLobbyList();
+        if (entries == null) return;
 
-            //add the username and rank to the checkers list
-            CheckersList.add(username,0,row);
-            CheckersList.add(rank,1,row);
+        int checkersRow = 0;
+        int connect4Row = 0;
 
-            //add the username and rank to the connect4 list
-            Connect4List.add(username,0,row);
-            Connect4List.add(rank,1,row);
 
-            row++;
+        for (String[] entry : entries){
+            if (entry.length < 4) continue;
+
+            String username = entry[1];
+            String wins = "Wins: " + entry[2];
+            String gameType = entry[3];
+
+            if (gameType.equalsIgnoreCase("Checkers")){
+                CheckersList.add(labelStyle(username),   0, checkersRow);
+                CheckersList.add(labelStyle(wins),       1, checkersRow);
+                checkersRow++;
+            } else if(gameType.equalsIgnoreCase("Connect4")){
+                Connect4List.add(labelStyle(username), 0, connect4Row);
+                Connect4List.add(labelStyle(wins),     1, connect4Row);
+                connect4Row++;
+            }
         }
-
-         */
+        //from the list of users: Username, Rank/Elo
     }
 
-
-
+    @Override
+    public void onNavigatedTo(Object data){
+        if (screenManager == null) return;
+        refreshLists();
+    }
 }

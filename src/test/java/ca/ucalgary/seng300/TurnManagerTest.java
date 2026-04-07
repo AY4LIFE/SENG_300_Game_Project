@@ -7,17 +7,17 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.util.*;
 
 public class TurnManagerTest {
-//    private TurnManager tm;
-//    private ArrayList<String> players;
+    private TurnManager tm;
+    private ArrayList<String> players;
 
     @BeforeEach
     void setup(){
-//        players = new ArrayList<>();
-//        players.add("Alice");
-//        players.add("Eve");
-//        players.add("Lee");
-//
-//        tm = new TurnManager(1,players,null);
+        players = new ArrayList<>();
+        players.add("Alice");
+        players.add("Eve");
+        players.add("Lee");
+
+        tm = new TurnManager(1,players,null);
     }
 
     /**
@@ -27,7 +27,7 @@ public class TurnManagerTest {
      */
     @Test
     void firstPlayerStartsGame(){
-//        assertEquals("Alice", tm.getCurrentPlayer());
+        assertEquals("Alice", tm.getCurrentPlayer());
 
     }
 
@@ -37,8 +37,8 @@ public class TurnManagerTest {
      */
     @Test
     void getCurrentPlayerAfterOneAdvance(){
-//        tm.advanceTurn();
-//        assertEquals("Eve", tm.getCurrentPlayer());
+        tm.advanceTurn();
+        assertEquals("Eve", tm.getCurrentPlayer());
     }
 
     /**
@@ -47,9 +47,9 @@ public class TurnManagerTest {
      */
     @Test
     void getCurrentPlayerAfterTwoAdvances(){
-//        tm.advanceTurn();
-//        tm.advanceTurn();
-//        assertEquals("Lee", tm.getCurrentPlayer());
+        tm.advanceTurn();
+        tm.advanceTurn();
+        assertEquals("Lee", tm.getCurrentPlayer());
     }
 
     /**
@@ -58,9 +58,9 @@ public class TurnManagerTest {
      */
     @Test
     void getCurrentPlayerWhenListIsEmpty(){
-//        ArrayList<String> emptyPlayers = new ArrayList<>();
-//        TurnManager emptyTM = new TurnManager(1, emptyPlayers, null);
-//        assertNull(emptyTM.getCurrentPlayer());
+        ArrayList<String> emptyPlayers = new ArrayList<>();
+        TurnManager emptyTM = new TurnManager(1, emptyPlayers, null);
+        assertNull(emptyTM.getCurrentPlayer());
     }
 
     /**
@@ -73,10 +73,10 @@ public class TurnManagerTest {
      */
     @Test
     void getCurrentPlayerBehaviourAfterLastPlayer(){
-//        tm.advanceTurn();
-//        tm.advanceTurn();
-//        tm.advanceTurn();
-//        assertEquals("Alice", tm.getCurrentPlayer());
+        tm.advanceTurn();
+        tm.advanceTurn();
+        tm.advanceTurn();
+        assertEquals("Alice", tm.getCurrentPlayer());
     }
 
     /**
@@ -84,13 +84,13 @@ public class TurnManagerTest {
      */
     @Test
     void advanceTurnIncrementsTurnNumber(){
-//        assertEquals(0, tm.getTurnNumber());
-//
-//        tm.advanceTurn();
-//        assertEquals(1, tm.getTurnNumber());
-//
-//        tm.advanceTurn();
-//        assertEquals(2, tm.getTurnNumber());
+        assertEquals(0, tm.getTurnNumber());
+
+        tm.advanceTurn();
+        assertEquals(1, tm.getTurnNumber());
+
+        tm.advanceTurn();
+        assertEquals(2, tm.getTurnNumber());
     }
 
     /**
@@ -99,18 +99,18 @@ public class TurnManagerTest {
      */
     @Test
     void advanceTurnEmptyPlayerList(){
-//        ArrayList<String> emptyPlayers = new ArrayList<>();
-//        TurnManager emptyTM = new TurnManager(1, emptyPlayers, null);
-//
-//        assertNull(emptyTM.getCurrentPlayer());
-//        assertEquals(0, emptyTM.getTurnNumber());
+        ArrayList<String> emptyPlayers = new ArrayList<>();
+        TurnManager emptyTM = new TurnManager(1, emptyPlayers, null);
+
+        assertNull(emptyTM.getCurrentPlayer());
+        assertEquals(0, emptyTM.getTurnNumber());
 
 //        Seeing if we try to advance, we should still get the same result
 //        since the list is empty
 
-//        emptyTM.advanceTurn();
-//        assertNull(emptyTM.getCurrentPlayer());
-//        assertEquals(0, emptyTM.getTurnNumber());
+        emptyTM.advanceTurn();
+        assertNull(emptyTM.getCurrentPlayer());
+        assertEquals(0, emptyTM.getTurnNumber());
     }
 
 
@@ -120,7 +120,7 @@ public class TurnManagerTest {
      */
     @Test
     void isPlayerTurnReturnsTrueForCurrentPlayer(){
-//        assertTrue(tm.isPlayerTurn("Alice"));
+        assertTrue(tm.isPlayerTurn("Alice"));
     }
 
     /**
@@ -128,19 +128,19 @@ public class TurnManagerTest {
      */
     @Test
     void isPlayerTurnAfterAdvance(){
-//        tm.advanceTurn();
-//        assertTrue(tm.isPlayerTurn("Eve"));
-//        assertFalse(tm.isPlayerTurn("Alice"));
+        tm.advanceTurn();
+        assertTrue(tm.isPlayerTurn("Eve"));
+        assertFalse(tm.isPlayerTurn("Alice"));
     }
 
     /**
-     * Tests that isPLayerTurn() returns false when the player list is empty
+     * Tests that isPlayerTurn() returns false when the player list is empty
      */
     @Test
     void isPlayerTurnWithEmptyList(){
-//        ArrayList<String> emptyPlayers = new ArrayList<>();
-//        TurnManager emptyTM = new TurnManager(1, emptyPlayers, null);
-//        assertFalse(emptyTM.isPlayerTurn("Alice"));
+        ArrayList<String> emptyPlayers = new ArrayList<>();
+        TurnManager emptyTM = new TurnManager(1, emptyPlayers, null);
+        assertFalse(emptyTM.isPlayerTurn("Alice"));
     }
 
     /**
@@ -148,22 +148,22 @@ public class TurnManagerTest {
      */
     @Test
     void isPlayerTurnWithNullUsername(){
-//        assertFalse(tm.isPlayerTurn(null));
+        assertFalse(tm.isPlayerTurn(null));
     }
 
     /**
-     * Tests that resetTurns() correctly rests the game state
+     * Tests that resetTurns() correctly resets the game state
      */
     @Test
     void resetTurnsResetsGameState(){
-//        tm.advanceTurn();
-//        tm.advanceTurn();
-//
-//        assertEquals(2, tm.getTurnNumber());
-//        tm.resetTurns();
-//
-//        assertEquals("Alice", tm.getCurrentPlayer());
-//        assertEquals(0, tm.getTurnNumber());
+        tm.advanceTurn();
+        tm.advanceTurn();
+
+        assertEquals(2, tm.getTurnNumber());
+        tm.resetTurns();
+
+        assertEquals("Alice", tm.getCurrentPlayer());
+        assertEquals(0, tm.getTurnNumber());
     }
 
     /**
@@ -172,11 +172,11 @@ public class TurnManagerTest {
      */
     @Test
     void getTurnNumberInitialAndAfterAdvance(){
-//        assertEquals(0, tm.getTurnNumber());
-//
-//        tm.advanceTurn();
-//
-//        assertEquals(1, tm.getTurnNumber());
+        assertEquals(0, tm.getTurnNumber());
+
+        tm.advanceTurn();
+
+        assertEquals(1, tm.getTurnNumber());
 
     }
 
@@ -185,13 +185,13 @@ public class TurnManagerTest {
      */
     @Test
     void getTurnNumberAfterReset(){
-//        tm.advanceTurn();
-//        tm.advanceTurn();
-//
-//        assertEquals(2, tm.getTurnNumber());
-//        tm.resetTurns();
-//
-//        assertEquals(0, tm.getTurnNumber());
+        tm.advanceTurn();
+        tm.advanceTurn();
+
+        assertEquals(2, tm.getTurnNumber());
+        tm.resetTurns();
+
+        assertEquals(0, tm.getTurnNumber());
     }
 
     /**
@@ -200,19 +200,19 @@ public class TurnManagerTest {
      */
     @Test
     void setPlayerOrderReplacesAndResets(){
-//        tm.advanceTurn();
-//        tm.advanceTurn();
-//
-//        ArrayList<String> newPlayers = new ArrayList<>();
-//        newPlayers.add("Bob");
-//        newPlayers.add("Lucy");
-//
-//        tm.setPlayerOrder(newPlayers);
-//
-//        assertEquals(newPlayers, tm.getPlayerOrder());
-//        assertEquals("Bob", tm.getCurrentPlayer());
-//        assertEquals(0, tm.getTurnNumber());
-//        assertEquals(0, tm.getCurrentTurnIndex());
+        tm.advanceTurn();
+        tm.advanceTurn();
+
+        ArrayList<String> newPlayers = new ArrayList<>();
+        newPlayers.add("Bob");
+        newPlayers.add("Lucy");
+
+        tm.setPlayerOrder(newPlayers);
+
+        assertEquals(newPlayers, tm.getPlayerOrder());
+        assertEquals("Bob", tm.getCurrentPlayer());
+        assertEquals(0, tm.getTurnNumber());
+        assertEquals(0, tm.getCurrentTurnIndex());
 
     }
 
@@ -222,14 +222,13 @@ public class TurnManagerTest {
      * list is null ~ Seems like the written code doesn't explicitly handle it
      */
     @Test
-    void setPlayerOrderNullException(){
-//        boolean exceptionThrown = false;
-//        try {
-//            tm.setPlayerOrder(null);
-//        }catch(NullPointerException e){
-//            exceptionThrown = true;
-//        }
-//        assertTrue(exceptionThrown);
+    void setPlayerOrderThrowsExceptionWhenNull(){
+        try {
+            tm.setPlayerOrder(null);
+            fail("Expected NullPointerException");
+        }catch(NullPointerException e){
+            //Test passes
+        }
     }
 
     /**
@@ -237,14 +236,13 @@ public class TurnManagerTest {
      * list is null
      */
     @Test
-    void TMConstructorNullPlayers(){
-//        boolean exceptionThrown = false;
-//        try {
-//            new TurnManager(1, null, null);
-//        }catch(NullPointerException e){
-//            exceptionThrown = true;
-//        }
-//        assertTrue(exceptionThrown);
+    void constructorThrowsExceptionWhenPlayerListIsNull(){
+        try {
+            new TurnManager(1, null, null);
+            fail("Expected NullPointerException");
+        }catch(NullPointerException e){
+            //test passes
+        }
     }
 
 
@@ -254,12 +252,12 @@ public class TurnManagerTest {
      */
     @Test
     void removePlayerBeforeTheCurrentPlayer(){
-//        tm.advanceTurn();
-//        tm.advanceTurn();
-//
-//        assertEquals("Lee", tm.getCurrentPlayer());
-//        tm.removePlayer("Alice");
-//        assertEquals("Lee", tm.getCurrentPlayer()); //Removing Alice, should not change Lee's turn
+        tm.advanceTurn();
+        tm.advanceTurn();
+
+        assertEquals("Lee", tm.getCurrentPlayer());
+        tm.removePlayer("Alice");
+        assertEquals("Lee", tm.getCurrentPlayer()); //Removing Alice, should not change Lee's turn
     }
 
 
@@ -269,11 +267,11 @@ public class TurnManagerTest {
      */
     @Test
     void removeCurrentPlayerAndMoveToNextPlayer(){
-//        tm.advanceTurn();
-//
-//        assertEquals("Eve", tm.getCurrentPlayer());
-//        tm.removePlayer("Eve");
-//        assertEquals("Lee", tm.getCurrentPlayer());
+        tm.advanceTurn();
+
+        assertEquals("Eve", tm.getCurrentPlayer());
+        tm.removePlayer("Eve");
+        assertEquals("Lee", tm.getCurrentPlayer());
     }
 
     /**
@@ -282,12 +280,12 @@ public class TurnManagerTest {
      */
     @Test
     void removeCurrentLastPlayerAndMoveToFirstPlayer(){
-//        tm.advanceTurn();
-//        tm.advanceTurn();
-//
-//        assertEquals("Lee", tm.getCurrentPlayer());
-//        tm.removePlayer("Lee");
-//        assertEquals("Alice", tm.getCurrentPlayer());
+        tm.advanceTurn();
+        tm.advanceTurn();
+
+        assertEquals("Lee", tm.getCurrentPlayer());
+        tm.removePlayer("Lee");
+        assertEquals("Alice", tm.getCurrentPlayer());
     }
 
 
@@ -296,13 +294,13 @@ public class TurnManagerTest {
      */
     @Test
     void removeNonExistingPlayer(){
-//        int OGcount = tm.getPlayerCount();
-//        String OGplayer = tm.getCurrentPlayer();
-//
-//        boolean result = tm.removePlayer("Dan");
-//        assertFalse(result);
-//        assertEquals(OGcount, tm.getPlayerCount());
-//        assertEquals(OGplayer, tm.getCurrentPlayer());
+        int OGcount = tm.getPlayerCount();
+        String OGplayer = tm.getCurrentPlayer();
+
+        boolean result = tm.removePlayer("Dan");
+        assertFalse(result);
+        assertEquals(OGcount, tm.getPlayerCount());
+        assertEquals(OGplayer, tm.getCurrentPlayer());
     }
 
 
@@ -311,7 +309,7 @@ public class TurnManagerTest {
      */
     @Test
     void getPlayerOrderReturnsCorrectList(){
-//        assertEquals(players, tm.getPlayerOrder());
+        assertEquals(players, tm.getPlayerOrder());
     }
 
     /**
@@ -319,7 +317,7 @@ public class TurnManagerTest {
      */
     @Test
     void getPlayerCountReturnsCorrectNumber(){
-//        assertEquals(3, tm.getPlayerCount());
+        assertEquals(3, tm.getPlayerCount());
     }
 
     /**
@@ -327,16 +325,16 @@ public class TurnManagerTest {
      */
     @Test
     void getCurrentTurnIndex(){
-//        assertEquals(0, tm.getCurrentTurnIndex());
-//
-//        tm.advanceTurn();
-//        assertEquals(1, tm.getCurrentTurnIndex());
-//
-//        tm.advanceTurn();
-//        assertEquals(2, tm.getCurrentTurnIndex());
-//
-//        tm.advanceTurn();
-//        assertEquals(0, tm.getCurrentTurnIndex()); //to see if at the end of the list it goes back to the start
+        assertEquals(0, tm.getCurrentTurnIndex());
+
+        tm.advanceTurn();
+        assertEquals(1, tm.getCurrentTurnIndex());
+
+        tm.advanceTurn();
+        assertEquals(2, tm.getCurrentTurnIndex());
+
+        tm.advanceTurn();
+        assertEquals(0, tm.getCurrentTurnIndex()); //to see if at the end of the list it goes back to the start
     }
 
 }

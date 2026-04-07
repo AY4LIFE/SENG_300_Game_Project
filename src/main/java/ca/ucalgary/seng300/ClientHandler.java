@@ -255,6 +255,22 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    public java.util.List<String[]> requestLobbyList() {
+        System.out.println("[DEBUG] requestLobbyList called, isConnected: " + isConnected);
+        if (!isConnected) return null;
+        sendMessage(Protocol.GET_LOBBY_LIST);
+        String response = receiveMessage();
+        System.out.println("[DEBUG] response received: " + response);  // ← key line
+        if (response == null || !response.startsWith(Protocol.LOBBY_LIST_DATA)) return null;
+
+        java.util.List<String[]> entries = new java.util.ArrayList<>();
+        String[] parts = response.split(Protocol.DELIMITER);
+        for (int i = 1; i < parts.length; i++) {
+            entries.add(parts[i].split(",", 4));
+        }
+        System.out.println("[DEBUG] entries parsed: " + entries.size());
+        return entries;
+    }
 
     /**
      * Parses an incoming message and routes it to the correct handler.
@@ -279,6 +295,7 @@ public class ClientHandler implements Runnable {
                 break;
             case Protocol.GET_LOBBY_LIST:
                 handleGetLobbyList();
+                break;
             default:
                 sendMessage(Protocol.ERROR + ":Unknown command: " + command);
         }
@@ -358,5 +375,17 @@ public class ClientHandler implements Runnable {
     */
     private void handleGetLobbyList() {
         List<Lobby> lobbies = server.getLobbyManager().getAllLobbies();
+        StringBuilder sb = new StringBuilder(Protocol.LOBBY_LIST_DATA);
+
+        for (Lobby lobby : lobbies) {
+            for (String username : lobby.getPlayers()) {
+                Player p = database.getUserData(username);
+                int wins = (p != null) ? p.getWins() : 0;
+                sb.append(Protocol.DELIMITER).append(lobby.getLobbyID()).append(",").append(username).append(",").append(wins).append(",").append(lobby.getGameType());
+            }
+        }
+        sendMessage(sb.toString());
+
+
     }
 }

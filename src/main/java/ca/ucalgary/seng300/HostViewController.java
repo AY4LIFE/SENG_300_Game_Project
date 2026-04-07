@@ -43,10 +43,40 @@ public class HostViewController extends BaseController {
 
         }
     }
-    //TODO: Close the app when "End Hosting button is clicked"
+    //TODO: Close the app when "End Hosting button is clicked" -- DONE
     @FXML
     void endHosting() {
         screenManager.switchTo("mainLogin");
     }
+
+    @Override
+    public void onNavigatedTo(Object data) {
+        if(screenManager == null) return;
+        ClientHandler clientHandler = screenManager.getClientHandler();
+        if (clientHandler == null) return;
+
+        java.util.List<String[]> entries = clientHandler.requestLobbyList();
+        if (entries == null) return;
+
+        java.util.List<Player> checkerPlayers = new java.util.ArrayList<>();
+        java.util.List<Player> connect4Players = new java.util.ArrayList<>();
+
+        for (String[] entry : entries){
+            if(entry.length < 4) continue;
+            Player p = new Player();
+            p.setUsername(entry[1]);
+            p.setWins(Integer.parseInt(entry[2]));
+            if (entry[3].equalsIgnoreCase("Checkers")){
+                checkerPlayers.add(p);
+            } else if (entry[3].equalsIgnoreCase("Connect4")){
+                connect4Players.add(p);
+            }
+        }
+
+        updateLobby(checkersGridPane, checkerPlayers);
+        updateLobby(connect4GridPane, connect4Players);
+    }
+
+
 }
 

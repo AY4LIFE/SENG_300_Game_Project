@@ -27,7 +27,7 @@ public class CentralServerTest {
             field.setAccessible(true);
             field.set(server, value);
         }catch(Exception e){
-            throw new RuntimeException("Error setting field " + fieldName);
+            throw new RuntimeException("Error setting field " + fieldName, e);
         }
     }
 
@@ -50,10 +50,69 @@ public class CentralServerTest {
 
     /**
      * Tests that getServerIP correctly rejects empty string as a valid server IP
+     * This test should pass if there is validation for severIP
      */
     @Test
     void getServerIPRejectsEmptyString(){
         setField("serverIP", "");
         assertNotEquals("", server.getServerIP());
+    }
+
+    /**
+     * Tests getConnectedClients starts as an empty list
+     */
+    @Test
+    void getConnectedClientsEmptyInitially(){
+        assertNotNull(server.getConnectedClients());
+        assertEquals(0, server.getConnectedClients().size());
+    }
+
+    /**
+     * Tests getConnectedClients returns the
+     * correct number of clients that were added, null is used because
+     * creating real clientHandler objects require extra stuff. So this test
+     * just focuses on size
+     */
+    @Test
+    void getConnectedClientsReturnsAddedClients(){
+        List<ClientHandler> clients = new ArrayList<>();
+        clients.add(null);
+        clients.add(null);
+        clients.add(null);
+        setField("connectedClients", clients);
+        assertEquals(3, server.getConnectedClients().size());
+    }
+
+    /**
+     * Tests closeServer closes an open server socket
+     */
+    @Test
+    void closeServerClosesOpenSocket() throws Exception{
+        ServerSocket socket = new ServerSocket(0);
+        setField("serverSocket", socket);
+        server.closeServer();
+        assertTrue(socket.isClosed());
+    }
+
+
+    /**
+     * Tests getLobbyManager returns the correct lobbyManager
+     * when one is created
+     */
+    @Test
+    void getLobbyManagerReturnsCorrectValue(){
+        LobbyManager lobbyManager = new LobbyManager();
+        setField("lobbyManager", lobbyManager);
+        assertSame(lobbyManager, server.getLobbyManager());
+    }
+
+
+    /**
+     * Tests how lobbyUpdate handles empty Client list
+     */
+    @Test
+    void lobbyUpdateEmptyClientList(){
+        setField("lobbyManager", new LobbyManager());
+        server.lobbyUpdate(); //If lobbyUpdate throws an error then test fails
     }
 }

@@ -6,39 +6,26 @@ import static org.junit.jupiter.api.Assertions.*;
 import java.io.*;
 import java.util.*;
 import java.lang.reflect.*;
-//Need reflection to access private fields, like board, currentPlayer, gameOver, winnerUsername, and scanner
+//Need reflection to access private fields, like currentPlayer, gameOver, winner, and scanner
 //Had help from chatGpt on how to access these fields, so everything with "Helper for reflection"
 
 public class ConnectFourTest {
 
         private Connect4 game;
+        private Player playerOne;
+        private Player playerTwo;
         private static final String RED = "🔴";
         private static final String YELLOW = "🟡";
         private static final String EMPTY = "⚫";
 
     @BeforeEach
     void setUp() {
-        game = new Connect4(123);
+        playerOne = new Player();
+        playerOne.setUsername("Alice");
+        playerTwo = new Player();
+        playerTwo.setUsername("Bob");
+        game = new Connect4(123, playerOne, playerTwo);
         game.startGame();
-    }
-
-    /**
-     * Helper for reflection
-     * Accesses the private field "board" from connect 4
-     * Need reflection here because there is no public getBoard() method and board is private
-     */
-    private String[][] getBoard(){
-        try{
-            Field boardField = Connect4.class.getDeclaredField("board");
-            //finds private field named "board"
-            boardField.setAccessible(true);
-            //Allows access to this private field
-            Object value = boardField.get(game);
-            //gets the value of the board field from the game object
-            return(String[][]) value; //converts the object to string[][]
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
     }
 
 
@@ -47,16 +34,16 @@ public class ConnectFourTest {
      * Changes the private field "currentPlayer" from connect 4
      * Need reflection here when we want to change whose turn it is
      */
-    private void setCurrentPlayer(String token){
+    private void setCurrentPlayer(Player player){
         try{
             Field currentPlayerField = Connect4.class.getDeclaredField("currentPlayer");
             //finds private field named "currentPlayer"
             currentPlayerField.setAccessible(true);
             //Allows access to this private field
-            currentPlayerField.set(game, token);
+            currentPlayerField.set(game, player);
             //Changes the value of currentPlayer
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Error setting currentPlayer", e);
         }
     }
 
@@ -75,26 +62,26 @@ public class ConnectFourTest {
             gameOverField.set(game, value);
             //Changes the value of gameOver
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Error setting gameOver", e);
         }
     }
 
 
     /**
      * Helper for reflection
-     * Changes the private field "winnerUsername" from connect 4
+     * Changes the private field "winner" from connect 4
      * Need reflection here when we want to set a winner
      */
-    private void setWinnerUsername(String winner){
+    private void setWinner(Player winner){
         try{
-            Field winnerUsernameField = Connect4.class.getDeclaredField("winnerUsername");
-            //finds private field named "winnerUsername"
-            winnerUsernameField.setAccessible(true);
+            Field winnerField = Connect4.class.getDeclaredField("winner");
+            //finds private field named "winner"
+            winnerField.setAccessible(true);
             //Allows access to this private field
-            winnerUsernameField.set(game, winner);
-            //Changes the value of winnerUsername
+            winnerField.set(game, winner);
+            //Changes the value of winner
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Error setting winner",e);
         }
     }
 
@@ -116,7 +103,7 @@ public class ConnectFourTest {
 
             scannerField.set(game, fakeScanner);
         } catch (Exception e) {
-            throw new RuntimeException(e);
+            throw new RuntimeException("Error setting scanner", e);
         }
     }
     /**
@@ -124,7 +111,7 @@ public class ConnectFourTest {
      */
     @Test
     void startGameFillsBoardWithEmptySpaces(){
-        String[][] board = getBoard();
+        String[][] board = game.getBoard();
 
        for(int i = 0; i < board.length; i++){
            for(int j = 0; j < board[i].length; j++){
@@ -134,7 +121,7 @@ public class ConnectFourTest {
     }
 
     /**
-     * Tests that a new game starts with no winner and as not over
+     * Tests that a new game starts with no winner and is not over
      */
     @Test
     void gameStartsWithNoWinnerAndGameIsNotOver(){
@@ -149,7 +136,7 @@ public class ConnectFourTest {
     @Test
     void applyMoveDropsTokenInBottomRow(){
         boolean result = game.applyMove(1);
-        String[][] board = getBoard();
+        String[][] board = game.getBoard();
         int bottomRow = board.length - 1;
         int chosenCol = 1;
         int colIndex = chosenCol - 1;
@@ -176,7 +163,7 @@ public class ConnectFourTest {
         game.changePlayer();
         game.applyMove(move);
 
-        String[][] board = getBoard();
+        String[][] board = game.getBoard();
         int bottomRow = board.length - 1;
         int colIndex = move - 1;
 
@@ -187,11 +174,11 @@ public class ConnectFourTest {
 
 
     /**
-     * Tests that applyMove() returns false for invalid moves, non-int and out of range col inputs
+     * Tests that applyMove() returns false for invalid moves, such as non-int and out-of-range column inputs
      */
     @Test
     void applyMoveReturnsFalseForInvalidMove(){
-        String[][] board = getBoard();
+        String[][] board = game.getBoard();
         int  invalidCol = board[0].length + 1;
 
         assertFalse(game.applyMove("string, supposed to be int"));
@@ -213,7 +200,7 @@ public class ConnectFourTest {
      */
     @Test
     void isValidMoveRejectsInvalidInputs(){
-        String[][] board = getBoard();
+        String[][] board = game.getBoard();
         int  invalidCol = board[0].length + 1;
         String username = "testUser";
 
@@ -228,7 +215,7 @@ public class ConnectFourTest {
      */
     @Test
     void isValidMoveReturnsFalseWhenColumnIsFull(){
-        String[][] board = getBoard();
+        String[][] board = game.getBoard();
         int  rows = board.length;
         int move = 1;
         String username = "testUser";
@@ -274,14 +261,15 @@ public class ConnectFourTest {
     void resetGameClearsBoardAndResetsStateValues() {
         game.applyMove(1);
         game.changePlayer();
-        setWinnerUsername(RED); //Faking a winner
+        setWinner(playerOne); //Faking a winner
         setGameOver(true); //Faking & Making the game over
 
         game.resetGame();
-        String[][] board = getBoard();
+        String[][] board = game.getBoard();
 
         assertFalse(game.isGameOver()); //Game should no longer be over after reset
         assertNull(game.getWinner()); //Also should be no winner
+        assertSame(playerOne, game.getCurrentPlayer());
         for(int i = 0; i < board.length; i++){
             for(int j = 0; j < board[i].length; j++){
                 assertEquals(EMPTY, board[i][j]); //Board should be empty again
@@ -301,25 +289,13 @@ public class ConnectFourTest {
      */
     @Test
     void changePlayerSwitchesTurns(){
-        int move = 1;
+        assertSame(playerOne, game.getCurrentPlayer());
 
         game.changePlayer();
-        game.applyMove(move);
-        String[][] board = getBoard();
+        assertSame(playerTwo, game.getCurrentPlayer());
 
-        int bottomRow = board.length - 1;
-        int colIndex = move - 1;
-
-        assertEquals(YELLOW, board[bottomRow][colIndex]);
-        game.resetGame();
         game.changePlayer();
-        game.changePlayer();
-        game.applyMove(move);
-
-        board = getBoard();
-        bottomRow = board.length - 1;
-        colIndex = move - 1;
-        assertEquals(RED, board[bottomRow][colIndex]);
+        assertSame(playerOne, game.getCurrentPlayer());
     }
 
     /**
@@ -327,7 +303,7 @@ public class ConnectFourTest {
      */
     @Test
     void checkForTiesReturnsTrueOnFullBoard(){
-        String[][] board = getBoard();
+        String[][] board = game.getBoard();
         for(int i = 0; i < board.length; i++){
             for (int j = 0; j < board[i].length; j++){
                 board[i][j] = RED;
@@ -347,7 +323,7 @@ public class ConnectFourTest {
     }
 
     /**
-     * Tests that columnHasSpace  returns true for an empty column
+     * Tests that columnHasSpace returns true for an empty column
      */
     @Test
     void columnHasSpaceReturnsTrueForAnEmptyColumn(){
@@ -359,7 +335,7 @@ public class ConnectFourTest {
      */
     @Test
     void columnHasSpaceReturnsFalseForFullColumn(){
-        String[][] board = getBoard();
+        String[][] board = game.getBoard();
         for(int i = 0; i < board.length; i++){
             board[i][0] = RED;
         }
@@ -371,14 +347,14 @@ public class ConnectFourTest {
      */
     @Test
     void countMatchingTokensCountsHorizontalMatches(){
-        String[][] board = getBoard();
+        String[][] board = game.getBoard();
         int bottomRow = board.length - 1;
         board[bottomRow][0] = RED;
         board[bottomRow][1] = RED;
         board[bottomRow][2] = RED;
         board[bottomRow][3] = RED;
 
-        setCurrentPlayer(RED);
+        setCurrentPlayer(playerOne);
         assertEquals(3, game.countMatchingTokens(bottomRow, 0, 0, 1));
     }
 
@@ -387,14 +363,14 @@ public class ConnectFourTest {
      */
     @Test
     void checkWinnerSeesHorizontalWin(){
-        String[][] board = getBoard();
+        String[][] board = game.getBoard();
         int bottomRow = board.length - 1;
         board[bottomRow][0] = RED;
         board[bottomRow][1] = RED;
         board[bottomRow][2] = RED;
         board[bottomRow][3] = RED;
 
-        setCurrentPlayer(RED);
+        setCurrentPlayer(playerOne);
         assertTrue(game.checkWinner(bottomRow, 3));
     }
 
@@ -404,14 +380,14 @@ public class ConnectFourTest {
      */
     @Test
     void checkWinnerSeesVerticalWin(){
-        String[][] board = getBoard();
+        String[][] board = game.getBoard();
         int bottomRow = board.length - 1;
         board[bottomRow][0] = RED;
         board[bottomRow - 1][0] = RED;
         board[bottomRow - 2][0] = RED;
         board[bottomRow - 3][0] = RED;
 
-        setCurrentPlayer(RED);
+        setCurrentPlayer(playerOne);
         assertTrue(game.checkWinner(bottomRow - 3, 0));
     }
 
@@ -420,14 +396,14 @@ public class ConnectFourTest {
      */
     @Test
     void checkWinnerSeesDiagonalWin(){
-        String[][] board = getBoard();
+        String[][] board = game.getBoard();
         int bottomRow = board.length - 1;
         board[bottomRow][0] = RED;
         board[bottomRow - 1][1] = RED;
         board[bottomRow - 2][2] = RED;
         board[bottomRow - 3][3] = RED;
 
-        setCurrentPlayer(RED);
+        setCurrentPlayer(playerOne);
         assertTrue(game.checkWinner(bottomRow - 3, 3));
     }
 
@@ -440,7 +416,7 @@ public class ConnectFourTest {
         setScannerInput(move + "\n");
         game.dropToken();
 
-        String[][] board = getBoard();
+        String[][] board = game.getBoard();
         int bottomRow = board.length - 1;
         int colIndex = move - 1;
         assertEquals(RED, board[bottomRow][colIndex]);
@@ -469,10 +445,10 @@ public class ConnectFourTest {
      * Tests that playGame works correctly, this test simulates a red win
      */
     @Test
-    void playGameEndsWithARedWinner(){
+    void playGameEndsWithAPlayerOneWinner(){
         setScannerInput("1\n2\n1\n2\n1\n2\n1\n");
         game.playGame();
         assertTrue(game.isGameOver());
-        assertEquals(RED, game.getWinner());
+        assertEquals("Alice", game.getWinner());
     }
 }

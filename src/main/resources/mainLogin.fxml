@@ -20,7 +20,7 @@
          <children>
             <ImageView fitHeight="120.0" fitWidth="474.0" pickOnBounds="true" preserveRatio="true" HBox.hgrow="ALWAYS">
                <HBox.margin>
-                  <Insets left="350.0" top="10.0" />
+                  <Insets left="350.0" />
                </HBox.margin>
                <image>
                   <Image url="@Images/loginWelcome.png" />
@@ -84,7 +84,7 @@
                         <Insets left="100.0" right="125.0" />
                      </GridPane.margin>
                   </Button>
-                  <Button fx:id="hostButton" alignment="CENTER" mnemonicParsing="false" onAction="#hostButtonPressed" prefHeight="25.0" prefWidth="233.0" style="-fx-background-color: #FF7aa8;" text="HOST" textFill="WHITE" GridPane.halignment="CENTER" GridPane.rowIndex="12" GridPane.valignment="CENTER">
+                  <Button fx:id="hostButton" alignment="CENTER" mnemonicParsing="false" onAction="#hostButtonPressed" prefHeight="25.0" prefWidth="233.0" style="-fx-background-color: #FF7aa8;" text="HOST" textFill="WHITE" GridPane.halignment="CENTER" GridPane.rowIndex="11" GridPane.valignment="CENTER">
                      <GridPane.margin>
                         <Insets left="100.0" right="125.0" />
                      </GridPane.margin>
@@ -94,7 +94,7 @@
                         <Insets right="20.0" />
                      </GridPane.margin>
                   </Label>
-                  <Label alignment="CENTER" layoutX="210.0" layoutY="295.0" text="OR" textFill="WHITE" GridPane.halignment="CENTER" GridPane.rowIndex="11" GridPane.valignment="CENTER">
+                  <Label alignment="CENTER" layoutX="210.0" layoutY="295.0" text="OR" textFill="WHITE" GridPane.halignment="CENTER" GridPane.rowIndex="10" GridPane.valignment="CENTER">
                      <GridPane.margin>
                         <Insets right="20.0" />
                      </GridPane.margin>

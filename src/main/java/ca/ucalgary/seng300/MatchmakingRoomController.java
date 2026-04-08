@@ -1,5 +1,6 @@
 package ca.ucalgary.seng300;
 
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -9,6 +10,9 @@ import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 
 public class MatchmakingRoomController extends BaseController{
+    @FXML
+    private Label serverIPLabel;
+
     @FXML
     private GridPane CheckersList;
 
@@ -60,42 +64,50 @@ public class MatchmakingRoomController extends BaseController{
 
 
     private void refreshLists() {
-        CheckersList.getChildren().clear();
-        Connect4List.getChildren().clear();
-
         ClientHandler clientHandler = screenManager.getClientHandler();
         if (clientHandler == null) return;
 
-        java.util.List<String[]> entries = clientHandler.requestLobbyList();
-        if (entries == null) return;
+        new Thread(() -> {
+            java.util.List<String[]> entries = clientHandler.requestLobbyList();
 
-        int checkersRow = 0;
-        int connect4Row = 0;
+            Platform.runLater(() -> {
+                CheckersList.getChildren().clear();
+                Connect4List.getChildren().clear();
 
+                if (entries == null) return;
 
-        for (String[] entry : entries){
-            if (entry.length < 4) continue;
+                int checkersRow = 0;
+                int connect4Row = 0;
 
-            String username = entry[1];
-            String wins = "Wins: " + entry[2];
-            String gameType = entry[3];
+                for (String[] entry : entries) {
+                    if (entry.length < 4) continue;
 
-            if (gameType.equalsIgnoreCase("Checkers")){
-                CheckersList.add(labelStyle(username),   0, checkersRow);
-                CheckersList.add(labelStyle(wins),       1, checkersRow);
-                checkersRow++;
-            } else if(gameType.equalsIgnoreCase("Connect4")){
-                Connect4List.add(labelStyle(username), 0, connect4Row);
-                Connect4List.add(labelStyle(wins),     1, connect4Row);
-                connect4Row++;
-            }
-        }
-        //from the list of users: Username, Rank/Elo
+                    String username = entry[1];
+                    String wins = "Wins: " + entry[2];
+                    String gameType = entry[3];
+
+                    if (gameType.equalsIgnoreCase("Checkers")) {
+                        CheckersList.add(labelStyle(username), 0, checkersRow);
+                        CheckersList.add(labelStyle(wins),     1, checkersRow);
+                        checkersRow++;
+                    } else if (gameType.equalsIgnoreCase("Connect4")) {
+                        Connect4List.add(labelStyle(username), 0, connect4Row);
+                        Connect4List.add(labelStyle(wins),     1, connect4Row);
+                        connect4Row++;
+                    }
+                }
+            });
+        }).start();
     }
 
     @Override
     public void onNavigatedTo(Object data){
         if (screenManager == null) return;
+        ClientHandler clientHandler = screenManager.getClientHandler();
+        if (clientHandler != null) {
+            String ip = clientHandler.getServerIP();
+            serverIPLabel.setText("Server IP Address: " + (ip.isEmpty() ? "unavailable" : ip));
+        }
         refreshLists();
     }
 }

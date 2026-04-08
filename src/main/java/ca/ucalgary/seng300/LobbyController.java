@@ -1,5 +1,6 @@
 package ca.ucalgary.seng300;
 
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -40,9 +41,44 @@ public class LobbyController extends BaseController{
         screenManager.switchTo("hostView");
     }
 
+    private static final int SERVER_PORT = 12345;
+
     @FXML
     void JoinButtonPressed(ActionEvent event) {
-        screenManager.switchTo("MatchmakingRoom");
+        String ip = IPAddress.getText().trim();
+        if (ip.isEmpty()) return;
+
+        Player currentPlayer = screenManager.getCurrentPlayer();
+        if (currentPlayer == null) return;
+
+        JoinButton.setDisable(true);
+
+        new Thread(() -> {
+            ClientHandler newHandler = new ClientHandler();
+            boolean connected = newHandler.connectServer(ip, SERVER_PORT);
+
+            if (!connected) {
+                Platform.runLater(() -> {
+                    JoinButton.setDisable(false);
+                    screenManager.showErrorAlert("Connection Failed", "Could not connect to server at " + ip);
+                });
+                return;
+            }
+
+            UserAuthenticate auth = new UserAuthenticate(newHandler);
+            Player loggedInPlayer = auth.loginAccount(currentPlayer.getUsername(), currentPlayer.getPassword());
+
+            Platform.runLater(() -> {
+                JoinButton.setDisable(false);
+                if (loggedInPlayer == null) {
+                    screenManager.showErrorAlert("Login Failed", "Could not authenticate on server at " + ip);
+                    return;
+                }
+                screenManager.setClientHandler(newHandler);
+                screenManager.setCurrentPlayer(loggedInPlayer);
+                screenManager.switchTo("MatchmakingRoom");
+            });
+        }).start();
     }
 
     @FXML

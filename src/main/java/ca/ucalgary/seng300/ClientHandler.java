@@ -79,6 +79,13 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    public String getServerIP() {
+        if (socket != null && !socket.isClosed()) {
+            return socket.getInetAddress().getHostAddress();
+        }
+        return "";
+    }
+
     /**
      * Sends a message to the server
      */

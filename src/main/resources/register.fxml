@@ -14,16 +14,16 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.RegisterController">
+<VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" style="-fx-background-color: #606060;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.RegisterController">
    <children>
-      <HBox prefHeight="80.0" prefWidth="600.0" style="-fx-background-color: #ff7aa8;">
+      <HBox prefHeight="80.0" prefWidth="600.0" style="-fx-background-color: #1a1a1a;">
          <children>
             <ImageView fx:id="logoImageView" fitHeight="98.0" fitWidth="106.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@Images/mspaintlogo.png" />
                </image>
             </ImageView>
-            <Label prefHeight="59.0" prefWidth="207.0" text="User Registration" textFill="WHITE">
+            <Label prefHeight="59.0" prefWidth="207.0" text="User Registration" textFill="#ff77a8">
                <font>
                   <Font name="Comic Sans MS" size="24.0" />
                </font>
@@ -53,7 +53,7 @@
             <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
          </rowConstraints>
          <children>
-            <Label text="First Name">
+            <Label text="First Name" textFill="WHITE">
                <GridPane.margin>
                   <Insets left="225.0" top="150.0" />
                </GridPane.margin>
@@ -63,7 +63,7 @@
                   <Insets left="225.0" right="225.0" top="125.0" />
                </GridPane.margin>
             </TextField>
-            <Label text="Last Name" GridPane.rowIndex="2">
+            <Label text="Last Name" textFill="WHITE" GridPane.rowIndex="2">
                <GridPane.margin>
                   <Insets left="225.0" top="100.0" />
                </GridPane.margin>
@@ -73,7 +73,7 @@
                   <Insets left="225.0" right="225.0" top="75.0" />
                </GridPane.margin>
             </TextField>
-            <Label text="Username" GridPane.rowIndex="4">
+            <Label text="Username" textFill="WHITE" GridPane.rowIndex="4">
                <GridPane.margin>
                   <Insets left="225.0" top="50.0" />
                </GridPane.margin>
@@ -83,7 +83,7 @@
                   <Insets left="225.0" right="225.0" top="20.0" />
                </GridPane.margin>
             </TextField>
-            <Label text="Password" GridPane.rowIndex="6">
+            <Label text="Password" textFill="WHITE" GridPane.rowIndex="6">
                <GridPane.margin>
                   <Insets left="225.0" />
                </GridPane.margin>
@@ -93,7 +93,7 @@
                   <Insets left="225.0" right="225.0" top="-25.0" />
                </GridPane.margin>
             </PasswordField>
-            <Label text="Confirm Password" GridPane.rowIndex="8">
+            <Label text="Confirm Password" textFill="WHITE" GridPane.rowIndex="8">
                <GridPane.margin>
                   <Insets left="225.0" top="-50.0" />
                </GridPane.margin>
@@ -103,20 +103,20 @@
                   <Insets left="225.0" right="225.0" top="-75.0" />
                </GridPane.margin>
             </PasswordField>
-            <Button fx:id="registerButton" mnemonicParsing="false" onAction="#registerButtonOnAction" prefHeight="25.0" prefWidth="336.0" style="-fx-background-color: #ff7aa8;" text="Register Account" textFill="WHITE" GridPane.rowIndex="10">
+            <Button fx:id="registerButton" alignment="CENTER" mnemonicParsing="false" onAction="#registerButtonOnAction" prefHeight="25.0" prefWidth="336.0" style="-fx-background-color: #ff7aa8;" text="Register Account" textFill="WHITE" GridPane.halignment="CENTER" GridPane.rowIndex="10" GridPane.valignment="CENTER">
                <font>
                   <Font size="13.0" />
                </font>
                <GridPane.margin>
-                  <Insets left="224.0" />
+                  <Insets />
                </GridPane.margin>
             </Button>
-            <Button fx:id="closeButton" mnemonicParsing="false" onAction="#closeButtonOnAction" prefHeight="25.0" prefWidth="336.0" style="-fx-background-color: #ff7aa8;" text="Close" textFill="WHITE" GridPane.rowIndex="11">
+            <Button fx:id="closeButton" alignment="CENTER" mnemonicParsing="false" onAction="#closeButtonOnAction" prefHeight="25.0" prefWidth="336.0" style="-fx-background-color: #ff7aa8;" text="Close" textFill="WHITE" GridPane.halignment="CENTER" GridPane.rowIndex="11" GridPane.valignment="CENTER">
                <font>
                   <Font size="13.0" />
                </font>
                <GridPane.margin>
-                  <Insets left="225.0" />
+                  <Insets />
                </GridPane.margin>
             </Button>
          </children>

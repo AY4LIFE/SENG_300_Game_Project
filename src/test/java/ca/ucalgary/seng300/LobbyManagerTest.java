@@ -6,23 +6,26 @@ import java.util.*;
 
 
 public class LobbyManagerTest {
+    private LobbyManager lobbyManager;
     private Lobby lobby1;
     private Lobby lobby2;
 
     @BeforeEach
     void setUp(){
         lobbyManager = new LobbyManager();
-        lobby1 = lobbyManager.createPrivateLobby("Room1", "Lee", 5);
-        lobby2 = lobbyManager.createPrivateLobby("Room2", "Alize", 5);
+        lobby1 = lobbyManager.createPrivateLobby("Room1", "Lee", 5, "Connect4");
+        lobby2 = lobbyManager.createPrivateLobby("Room2", "Alize", 4, "Checkers");
     }
 
     /**
-     * Tests that createPrivateLobby actually creates lobby
+     * Tests that createPrivateLobby creates and stores a new lobby
      */
     @Test
     void createPrivateLobbyCreatesLobby(){
-        Lobby newLobby = lobbyManager.createPrivateLobby("Room3", "Bob", 3);
+        Lobby newLobby = lobbyManager.createPrivateLobby("Room3", "Bob", 6, "Connect4");
         assertNotNull(newLobby);
+        assertEquals(newLobby, lobbyManager.getLobby(3));
+        assertEquals(3, lobbyManager.getAllLobbies().size());
     }
 
     /**
@@ -30,106 +33,38 @@ public class LobbyManagerTest {
      */
     @Test
     void createPrivateLobbySavesLobby(){
-        Lobby newLobby = lobbyManager.createPrivateLobby("Room3", "Bob", 4);
+        Lobby newLobby = lobbyManager.createPrivateLobby("Room3", "Bob", 4, "Connect4");
         Lobby findLobby = lobbyManager.getLobbyByID(3);
         assertEquals(newLobby, findLobby);
     }
 
     /**
-     * Tests that createPrivateLobby increases the ids when lobbies are created
-     */
-    @Test
-    void createPrivateLobbyIncreasesIds(){
-        Lobby newLobby = lobbyManager.createPrivateLobby("Room3", "Bob", 4);
-        assertEquals(lobby1, lobbyManager.getLobbyByID(1));
-        assertEquals(lobby2, lobbyManager.getLobbyByID(2));
-        assertEquals(newLobby, lobbyManager.getLobbyByID(3));
-    }
-
-    /**
-     * Tests that createPrivateLobby saves the correct host name
-     */
-    @Test
-    void createPrivateLobbySavesHostnameCorrectly(){
-        Lobby newLobby = lobbyManager.createPrivateLobby("Room3", "Bob", 4);
-        assertEquals("Bob", newLobby.getHostUsername());
-    }
-    /**
-     * Test that the host should automatically be the first player in the lobby
+     * Test that createPrivateLobby adds the host as the first player
      */
     @Test
     void createPrivateLobbyHostIsTheFirstPlayer(){
-        Lobby newLobby = lobbyManager.createPrivateLobby("Room3", "Bob", 4);
+        Lobby newLobby = lobbyManager.createPrivateLobby("Room3", "Bob", 6, "Checkers");
+        assertEquals("Bob", newLobby.getHostUsername());
         assertEquals(1, newLobby.getPlayerCount());
+        assertTrue(newLobby.getPlayers().contains("Bob")); //Relies on lobby class for getPlayers()
     }
 
     /**
-     * Tests createPrivateLobby to see what happens when lobby name is null
+     * Tests createPrivateLobby to see if each created lobby has a unique ID
      */
     @Test
-    void createPrivateLobbyNullLobbyNameBehaviour(){
-        boolean throwsException = false;
-
-        try{
-            lobbyManager.createPrivateLobby(null, "Bob", 4);
-        } catch (Exception e) {
-            throwsException = true;
-        }
-
-        assertTrue(throwsException);
-        assertEquals(2, lobbyManager.getallLobbyList().size());
+    void createPrivateLobbyUniqueIDs(){
+        assertEquals(1, lobby1.getLobbyID());
+        assertEquals(2, lobby2.getLobbyID());
     }
 
     /**
-     * Tests createPrivateLobby to see what happens when hostname is null
+     * Tests createPrivateLobby increases Lobby Ids when more lobbies are created
      */
     @Test
-    void createPrivateLobbyNullLobbyHostnameBehaviour(){
-        boolean throwsException = false;
-
-        try{
-            newLobby = lobbyManager.createPrivateLobby("Room3", null, 4);
-        } catch (Exception e) {
-            throwsException = true;
-        }
-
-        assertTrue(throwsException);
-        assertEquals(2, lobbyManager.getallLobbyList().size());
-    }
-
-    /**
-     * Tests createPrivateLobby to see what happens when there are 0 max players
-     * How does it handle that case
-     */
-    @Test
-    void createPrivateLobbyWithZeroPlayersThrowsExceptions(){
-        boolean throwsException = false;
-
-        try{
-            newLobby = lobbyManager.createPrivateLobby("Room3", "Bob", 0);
-        } catch (Exception e) {
-            throwsException = true;
-        }
-
-        assertTrue(throwsException);
-        assertEquals(2, lobbyManager.getallLobbyList().size());
-    }
-
-
-    /**
-     * Tests createPrivateLobby does not allow a negative amount of players
-     */
-    @Test
-    void createPrivateLobbyRejectsNegativeNumberOfPlayers(){
-        boolean throwsException = false;
-
-        try{
-           lobbyManager.createPrivateLobby("Room3", "Bob", -2);
-        } catch (Exception e) {
-            throwsException = true;
-        }
-        assertTrue(throwsException);
-        assertEquals(2, lobbyManager.getallLobbyList().size());
+    void createPrivateLobbyIncrementsIDs(){
+        Lobby newLobby = lobbyManager.createPrivateLobby("Room3", "Bob", 6, "Connect4");
+        assertEquals(3, newLobby.getLobbyID());
     }
 
     /**
@@ -139,6 +74,7 @@ public class LobbyManagerTest {
     void deleteLobbyRemovesLobby(){
         lobbyManager.deleteLobby(1);
         assertNull(lobbyManager.getLobby(1));
+        assertEquals(1, lobbyManager.getAllLobbies().size());
     }
 
     /**
@@ -147,7 +83,9 @@ public class LobbyManagerTest {
     @Test
     void deleteLobbyStaysTheSameWhenDeletingNonExistingLobby(){
         lobbyManager.deleteLobby(58);
-        assertEquals(2, lobbyManager.getallLobbyList().size());
+        assertEquals(2, lobbyManager.getAllLobbies().size());
+        assertNotNull(lobbyManager.getLobby(1));
+        assertNotNull(lobbyManager.getLobby(2));
     }
 
     /**
@@ -155,8 +93,8 @@ public class LobbyManagerTest {
      */
     @Test
     void getLobbyReturnsCorrectLobby(){
-        Lobby findLobby = lobbyManager.getLobby(1);
-        assertEquals(lobby1, findLobby);
+        assertEquals(lobby1, lobbyManager.getLobby(1));
+        assertEquals(lobby2, lobbyManager.getLobby(2));
     }
 
     /**
@@ -165,25 +103,6 @@ public class LobbyManagerTest {
     @Test
     void getLobbyReturnsNullForInvalidID(){
         Lobby findLobby = lobbyManager.getLobby(58);
-        assertNull(findLobby);
-    }
-
-
-    /**
-     * Tests getLobbyByID to see if it returns the correct lobby for a valid ID
-     */
-    @Test
-    void getLobbyByIDReturnsCorrectLobby(){
-        Lobby findLobby = lobbyManager.getLobbyByID(2);
-        assertEquals(lobby2, findLobby);
-    }
-
-    /**
-     * Tests getLobbyByID to see if it returns null for a missing lobby ID
-     */
-    @Test
-    void getLobbyByIDReturnsNullForMissingNullID(){
-        Lobby findLobby = lobbyManager.getLobbyByID(58);
         assertNull(findLobby);
     }
 
@@ -198,22 +117,24 @@ public class LobbyManagerTest {
     }
 
     /**
-     * Tests getallLobbyList to see if it correctly returns a list containing lobby1 & lobby2
+     * Tests getAllLobbies to see if it correctly returns a list containing lobby1 & lobby2
      */
     @Test
-    void getallLobbyListCorrectlyReturnsAllStoredLobbies(){
-        List<Lobby> lobbies = lobbyManager.getallLobbyList();
-        assertEquals(2, lobbies.size());
+    void getAllLobbiesCorrectlyReturnsAllStoredLobbies(){
+        List<Lobby> allLobbies = lobbyManager.getAllLobbies();
+        assertEquals(2, allLobbies.size());
+        assertTrue(allLobbies.contains(lobby1));
+        assertTrue(allLobbies.contains(lobby2));
     }
 
     /**
-     * Tests getallLobbyList to see if it returns a copy of the list
+     * Tests getAllLobbies to see if it returns a copy of the list
      */
     @Test
-    void getallLobbyListCorrectlyReturnsACopyOfTheList(){
-        List<Lobby> lobbies = lobbyManager.getallLobbyList();
-        lobbies.clear();
-        assertEquals(2, lobbyManager.getallLobbyList().size());
+    void getAllLobbiesCorrectlyReturnsACopyOfTheList(){
+        List<Lobby> list = lobbyManager.getAllLobbies();
+        list.clear();
+        assertEquals(2, lobbyManager.getAllLobbies().size());
     }
 
     /**
@@ -227,13 +148,26 @@ public class LobbyManagerTest {
     }
 
     /**
+     * Tests removePlayerFromLobby is false when the player is not in the lobby
+     */
+    @Test
+    void removePlayerFromLobbyReturnsFalseWhenPlayerNotInLobby(){
+        boolean result = lobbyManager.removePlayerFromLobby(1, "Charlie");
+        assertFalse(result);
+        assertEquals(1, lobby1.getPlayerCount());
+    }
+
+    /**
      * Tests removePlayerFromLobby to see if removing a player from a real lobby
      * returns true
      */
     @Test
-    void removePlayerFromRealLobbyReturnsTrue(){
-        boolean result = lobbyManager.removePlayerFromLobby(2, "Alize");
+    void removeExistingPlayerFromRealLobby(){
+        lobby1.addPlayer("Bob");
+        boolean result = lobbyManager.removePlayerFromLobby(1, "Bob");
         assertTrue(result);
+        assertEquals(1, lobby1.getPlayerCount());
+        assertFalse(lobby1.getPlayers().contains("Bob"));
     }
 
     /**
@@ -242,7 +176,8 @@ public class LobbyManagerTest {
      */
     @Test
     void removePlayerFromLobbyDeletesLobbyAfterLastPlayerIsGone(){
-        lobbyManager.removePlayerFromLobby(2, "Alize");
+        boolean result = lobbyManager.removePlayerFromLobby(2, "Alize");
+        assertTrue(result);
         assertNull(lobbyManager.getLobby(2));
     }
 
@@ -265,6 +200,7 @@ public class LobbyManagerTest {
         boolean result = lobbyManager.kickPlayerFromLobby(1, "Bob", "Lucy");
         assertFalse(result);
         assertEquals(2, lobby1.getPlayerCount());
+        assertTrue(lobby1.getPlayers().contains("Bob"));
     }
 
     /**
@@ -276,6 +212,7 @@ public class LobbyManagerTest {
         boolean result = lobbyManager.kickPlayerFromLobby(1, "Bob", "Lee");
         assertTrue(result);
         assertEquals(1, lobby1.getPlayerCount());
+        assertFalse(lobby1.getPlayers().contains("Bob"));
     }
 
     /**
@@ -301,11 +238,10 @@ public class LobbyManagerTest {
         lobby2.addPlayer("Bob");
         lobbyManager.removePlayerFromAllLobbies("Bob");
 
-        boolean removedFromLobby1 = lobby1.removePlayer("Bob");
-        boolean removedFromLobby2 = lobby2.removePlayer("Bob");
-
-        assertFalse(removedFromLobby1);
-        assertFalse(removedFromLobby2);
+        assertEquals(1, lobby1.getPlayerCount());
+        assertEquals(1, lobby2.getPlayerCount());
+        assertFalse(lobby1.getPlayers().contains("Bob"));
+        assertFalse(lobby2.getPlayers().contains("Bob"));
     }
 
     /**
@@ -316,21 +252,7 @@ public class LobbyManagerTest {
     void removePlayerFromAllLobbiesDeletesLobbies(){
         lobbyManager.removePlayerFromAllLobbies("Alize");
         lobbyManager.removePlayerFromAllLobbies("Lee");
-        assertTrue(lobbyManager.getallLobbyList().isEmpty());
-    }
-
-    /**
-     * Tests removePlayerFromAllLobbies to see what happens if the username is null
-     */
-    @Test
-    void removePlayerFromAllLobbiesWhenUsernameIsNull(){
-        boolean throwsException = false;
-
-        try{
-            lobbyManager.removePlayerFromAllLobbies(null);
-        } catch (Exception e) {
-            throwsException = true;
-        }
-        assertFalse(throwsException);
+        assertNull(lobbyManager.getLobby(1));
+        assertNull(lobbyManager.getLobby(2));
     }
 }

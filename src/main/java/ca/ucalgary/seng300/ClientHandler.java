@@ -4,11 +4,13 @@ import java.io.InputStreamReader;
 import java.net.Socket;
 import java.io.BufferedReader;
 import java.io.PrintWriter;
+import java.util.List;
 import java.util.Queue;
 import java.util.LinkedList;
 
 public class ClientHandler implements Runnable {
 
+    private CentralServer server;
     private Socket socket;
     private String serverIP;
     private int serverPort;
@@ -17,12 +19,15 @@ public class ClientHandler implements Runnable {
     private boolean isConnected;
     private Queue<String> inQueue;
     private Database database;
+    private Player player;
 
     /**
      * Server-side constructor: called by CentralServer when a client connects.
      */
-    public ClientHandler(Socket socket, Database database) {
+    public ClientHandler(Socket socket, Database database, CentralServer server) {
+        this.server = server;
         this.database = database;
+
         try {
             this.socket = socket;
             this.inputStream = new BufferedReader(new InputStreamReader(socket.getInputStream()));
@@ -53,10 +58,12 @@ public class ClientHandler implements Runnable {
             isConnected = true;
             return true;
         } catch (IOException e) {
+            System.out.println("Connect failed to " + serverIP + ":" + port);
             e.printStackTrace();
             return false;
         }
     }
+
     /**
      * Disconnects from the server
      */
@@ -92,7 +99,8 @@ public class ClientHandler implements Runnable {
         } catch (IOException e) {
             e.printStackTrace();
         }
-        return ""; }
+        return "";
+    }
 
     /**
      * Sends a login request to the server
@@ -113,9 +121,10 @@ public class ClientHandler implements Runnable {
         if (isConnected) {
             sendMessage(Protocol.REGISTER + Protocol.DELIMITER + username + Protocol.DELIMITER + password);
             String response = receiveMessage();
-            return response != null && response.equals("SUCCESS");
+            return response != null && response.equals("LOGIN_SUCCESS");
         }
-        return false; }
+        return false;
+    }
 
     /**
      * Requests to join a lobby
@@ -136,7 +145,7 @@ public class ClientHandler implements Runnable {
             return response != null && response.equals("SUCCESS");
         }
         return false;
-        }
+    }
 
     /**
      * Leaves the matchmaking queue
@@ -147,7 +156,8 @@ public class ClientHandler implements Runnable {
             String response = receiveMessage();
             return response != null && response.equals("SUCCESS");
         }
-        return false; }
+        return false;
+    }
 
     /**
      * Kicks a player from a lobby
@@ -166,7 +176,8 @@ public class ClientHandler implements Runnable {
      * Checks if the client is connected
      */
     public boolean isConnected() {
-        return isConnected; }
+        return isConnected;
+    }
 
     /**
      * Requests the leaderboard from the server.
@@ -192,33 +203,34 @@ public class ClientHandler implements Runnable {
      */
     public void parseServerResponse(String response) {
         // TODO: parse and dispatch incoming server messages
+
+
+        String[] parts = response.split(Protocol.DELIMITER);
+        String command = parts[0];
+
+        switch (command) {
+            case Protocol.SUCCESS:
+                System.out.println("ClientHandler Action successful.");
+                break;
+            case Protocol.ERROR:
+                System.out.println("ClientHandler Error: " + (parts.length > 1 ? parts[1] : "Unknown error"));
+                break;
+            case Protocol.MATCH_FOUND:
+                System.out.println("ClientHandler Match found Lobby ID: " + (parts.length > 1 ? parts[1] : "Unknown"));
+                break;
+            case Protocol.LOBBY_UPDATE:
+                System.out.println("ClientHandler Lobby updated: " + (parts.length > 1 ? parts[1] : ""));
+                break;
+            case Protocol.DISCONNECT:
+                System.out.println("ClientHandler Disconnected from server.");
+                disconnect();
+                break;
+            default:
+                System.out.println("ClientHandler Unknown command: " + command);
+                break;
+        }
     }
 
-    String[] parts = response.split(Protocol.DELIMITER);
-    String command = parts[0];
-
-    switch (command) {
-        case Protocol.SUCCESS:
-            System.out.println("ClientHandler Action successful.");
-            break;
-        case Protocol.ERROR:
-            System.out.println("ClientHandler Error: " + (parts.length > 1 ? parts[1] : "Unknown error"));
-            break;
-        case Protocol.MATCH_FOUND:
-            System.out.println("ClientHandler Match found Lobby ID: " + (parts.length > 1 ? parts[1] : "Unknown"));
-            break;
-        case Protocol.LOBBY_UPDATE:
-            System.out.println("ClientHandler Lobby updated: " + (parts.length > 1 ? parts[1] : ""));
-            break;
-        case Protocol.DISCONNECT:
-            System.out.println("ClientHandler Disconnected from server.");
-            disconnect();
-            break;
-        default:
-            System.out.println("ClientHandler Unknown command: " + command);
-            break;
-    }
-}
 
     public Player getPlayer() {
         return player;
@@ -243,6 +255,23 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    public java.util.List<String[]> requestLobbyList() {
+        System.out.println("[DEBUG] requestLobbyList called, isConnected: " + isConnected);
+        if (!isConnected) return null;
+        sendMessage(Protocol.GET_LOBBY_LIST);
+        String response = receiveMessage();
+        System.out.println("[DEBUG] response received: " + response);  // ← key line
+        if (response == null || !response.startsWith(Protocol.LOBBY_LIST_DATA)) return null;
+
+        java.util.List<String[]> entries = new java.util.ArrayList<>();
+        String[] parts = response.split(Protocol.DELIMITER);
+        for (int i = 1; i < parts.length; i++) {
+            entries.add(parts[i].split(",", 4));
+        }
+        System.out.println("[DEBUG] entries parsed: " + entries.size());
+        return entries;
+    }
+
     /**
      * Parses an incoming message and routes it to the correct handler.
      * Expected format: COMMAND:arg1:arg2
@@ -264,6 +293,9 @@ public class ClientHandler implements Runnable {
             case Protocol.GET_LEADERBOARD:
                 handleGetLeaderboard();
                 break;
+            case Protocol.GET_LOBBY_LIST:
+                handleGetLobbyList();
+                break;
             default:
                 sendMessage(Protocol.ERROR + ":Unknown command: " + command);
         }
@@ -283,7 +315,7 @@ public class ClientHandler implements Runnable {
         String password = parts[2];
 
         if (database.authenticateUser(username, password)) {
-            Player player = database.getUserData(username);
+            this.player = database.getUserData(username);
             if (player != null) {
                 sendMessage("LOGIN_SUCCESS:" + username + ":"
                         + player.getWins() + ":"
@@ -335,5 +367,25 @@ public class ClientHandler implements Runnable {
               .append(p.getWinRate());
         }
         sendMessage(sb.toString());
+    }
+
+    /*
+    * Handles a GET_LOBBY_LIST request.
+    * Response format: LOBBY_LIST_DATA|lobbyID,username,wins,gameType|...
+    */
+    private void handleGetLobbyList() {
+        List<Lobby> lobbies = server.getLobbyManager().getAllLobbies();
+        StringBuilder sb = new StringBuilder(Protocol.LOBBY_LIST_DATA);
+
+        for (Lobby lobby : lobbies) {
+            for (String username : lobby.getPlayers()) {
+                Player p = database.getUserData(username);
+                int wins = (p != null) ? p.getWins() : 0;
+                sb.append(Protocol.DELIMITER).append(lobby.getLobbyID()).append(",").append(username).append(",").append(wins).append(",").append(lobby.getGameType());
+            }
+        }
+        sendMessage(sb.toString());
+
+
     }
 }

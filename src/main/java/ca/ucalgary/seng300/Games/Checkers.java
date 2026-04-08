@@ -130,7 +130,11 @@ public class Checkers implements IGame {
                     currentPlayerColor = Checkerboard.BLACK;
                 }
             } else {
-                System.out.println("Invalid move");
+                MoveResult result = checkerboard.validateMove(startRow, startCol, endRow, endCol, currentPlayerColor);
+                if (result != MoveResult.SUCCESS){
+                    System.out.println("Invalid Move: " + result);
+                    return;
+                }
             }
         }
     }
@@ -175,7 +179,8 @@ public class Checkers implements IGame {
         if (coords.length != 4) {
             return false;
         }
-        return checkerboard.isValidMove(coords[0], coords[1], coords[2], coords[3], currentPlayerColor);
+        MoveResult result = checkerboard.validateMove(coords[0], coords[1], coords[2], coords[3], currentPlayerColor);
+        return result == MoveResult.SUCCESS;
     }
 
     /**

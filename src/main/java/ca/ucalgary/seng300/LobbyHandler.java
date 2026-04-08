@@ -19,8 +19,10 @@ public class LobbyHandler {
         this.player = player;
     }
 
+    /**
+     * Sends a request to the server to create a new private lobby, returning false if already in one.
+     */
     public boolean createPrivateLobby(String lobbyName, int maxPlayer){
-
         if (currentLobby != null){
             return false;
         }
@@ -31,6 +33,9 @@ public class LobbyHandler {
         return true;
     }
 
+    /**
+     * Sends a request to join an existing lobby by ID, returning false if already in a lobby.
+     */
     public boolean joinLobby(int lobbyID){
         if (currentLobby != null){
             return false;
@@ -41,6 +46,9 @@ public class LobbyHandler {
         return true;
     }
 
+    /**
+     * Sends a request to the server to leave the current lobby.
+     */
     public void leaveLobby(){
         if (currentLobby != null){
             return;
@@ -49,10 +57,16 @@ public class LobbyHandler {
         clientHandler.sendMessage(message);
     }
 
+    /**
+     * Returns the lobby the player is currently in, or null if not in one.
+     */
     public Lobby getCurrentLobby(){
         return currentLobby;
     }
 
+    /**
+     * Prints the current lobby information to the console, or a message if not in a lobby.
+     */
     public void displayLobbyInfo(){
         if (currentLobby == null){
             System.out.println("No current lobby");
@@ -61,6 +75,9 @@ public class LobbyHandler {
         System.out.println("Current Lobby: " + currentLobby);
     }
 
+    /**
+     * Sends a request to join the matchmaking queue, returning false if already queued.
+     */
     public boolean joinMatchmaking(){
         if (inQueue){
             return false;
@@ -70,6 +87,9 @@ public class LobbyHandler {
         return true;
     }
 
+    /**
+     * Sends a request to leave the matchmaking queue, returning false if not currently queued.
+     */
     public boolean leaveMatchmaking(){
         if (inQueue){
             return false;
@@ -79,6 +99,9 @@ public class LobbyHandler {
         return true;
     }
 
+    /**
+     * Sends a request to kick the specified player from the current lobby.
+     */
     public boolean kickPlayer(String username){
         if (currentLobby == null){
             return false;
@@ -90,10 +113,16 @@ public class LobbyHandler {
         return true;
     }
 
+    /**
+     * Returns true if the player is currently in the matchmaking queue.
+     */
     public boolean isInQueue(){
         return inQueue;
     }
 
+    /**
+     * Sends a request to the server to retrieve and display the current lobby status.
+     */
     public void notifyLobbyUpdate(){
         if (currentLobby == null){
             System.out.println("No current lobby");
@@ -104,9 +133,15 @@ public class LobbyHandler {
         clientHandler.sendMessage(message);
     }
 
+    /**
+     * Called when the server confirms a match has been found and prints the lobby ID.
+     */
     public void onMatchFound(int lobbyID){
         System.out.println("Match found: " + lobbyID + " ... Starting Game");
+    }
 
+    public void requestLobbyList() {
+        clientHandler.sendMessage(Protocol.GET_LOBBY_LIST);
     }
 }
 

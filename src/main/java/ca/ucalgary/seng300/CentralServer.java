@@ -23,6 +23,9 @@ public class CentralServer {
     public void startServer(){
         try{
             database = new Database();
+            lobbyManager = new LobbyManager();
+            // TEMPORARY TEST DATA - remove later
+            Lobby testLobby = lobbyManager.createPrivateLobby("TestLobby", "admin", 4, "Checkers");
             serverSocket = new ServerSocket(PORT);
             System.out.println("Server started on port " + PORT);
             acceptConnections();
@@ -53,7 +56,7 @@ public class CentralServer {
         while (true) {
             try {
                 Socket clientSocket = serverSocket.accept(); //waits for a client
-                ClientHandler handler = new ClientHandler(clientSocket, database);
+                ClientHandler handler = new ClientHandler(clientSocket, database, this);
                 connectedClients.add(handler);
                 new Thread(handler).start();
                 System.out.println("New client connected: " + clientSocket.getInetAddress());
@@ -102,7 +105,7 @@ public class CentralServer {
         System.out.println("Server IP: " + serverIP);
         System.out.println("Port: " + PORT);
         System.out.println("Connected clients: " + connectedClients.size());
-        System.out.println("Active lobbies: " + lobbyManager.getallLobbyList().size());
+        System.out.println("Active lobbies: " + lobbyManager.getAllLobbies().size());
         System.out.println("Queue size: " + matchmakingQueue.getQueueSize());}
 
     /**
@@ -110,6 +113,10 @@ public class CentralServer {
      */
     public void processMatchmakingQueue() {
         // TODO: implement full matchmaking logic in iteration 3
+    }
+
+    public LobbyManager getLobbyManager() {
+        return lobbyManager;
     }
 
 }

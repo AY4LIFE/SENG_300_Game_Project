@@ -11,7 +11,7 @@ import javafx.scene.layout.AnchorPane;
 
 public class RegisterController extends BaseController {
 
-    private static final String SERVER_IP = "localhost";
+    private static final String SERVER_IP = "155.248.221.156";
     private static final int SERVER_PORT = 12345;
 
     @FXML

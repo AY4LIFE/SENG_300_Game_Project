@@ -10,12 +10,13 @@ import javafx.event.*;
 
 public class loginController extends BaseController {
 
-    private static final String SERVER_IP = "localhost";
+    private static final String SERVER_IP = "155.248.221.156";
     private static final int SERVER_PORT = 12345;
 
     @FXML
     private Button createAccountButton;
 
+    @FXML
     public void createAccountButtonOnAction(ActionEvent event){
         screenManager.switchTo("register");
     }
@@ -23,6 +24,7 @@ public class loginController extends BaseController {
     @FXML
     private Button loginButton;
 
+    @FXML
     public void loginButtonOnAction(ActionEvent event){
         String username = loginUserTextField.getText().trim();
         String password = loginPasswordField.getText().trim();
@@ -65,6 +67,11 @@ public class loginController extends BaseController {
                 }
             });
         }).start();
+    }
+
+    @FXML
+    public void hostButtonPressed(ActionEvent event) {
+        screenManager.switchTo("HostView");
     }
 
     @FXML

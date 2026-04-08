@@ -1,4 +1,4 @@
-# First-Day Setup Checklist — JavaFX Maven Project
+# First-Day Setup Checklist: JavaFX Maven Project
 
 Use this checklist **before you start working** on the project.  
 If all items pass, your environment is correctly set up.
@@ -72,7 +72,50 @@ This project must be run using Maven, which correctly configures JavaFX.
 
 ---
 
-## 6. Run the Project (Choose One Method)
+## 6. Run the Server 
+
+The server must be run before you run anything in your IDE. 
+You must run the program within 2-3 minutes of setting up the server, otherwise it times out. 
+
+To run the server: 
+1. Open your terminal (in your IDE or elsewhere is fine)
+2. Go to Docs in the repo and look for this file: ssh-key-2026-04-03.key
+3. Download that ssh key file. 
+4. Paste the following into terminal: 
+
+   Whatever directory you've saved the private key in from docs, titled "ssh-key-2026-04-03.key",
+   Followed by ubuntu@155.248.221.156:
+   
+   Windows:
+   ```
+   ssh -i "C:\Users(youruser)\Downloads\ssh-key-2026-04-03.key" ubuntu@155.248.221.156
+   ```
+
+   Mac:
+   ```
+   ssh -i "/Users/yourusername/Downloads/ssh-key-2026-04-03.key" ubuntu@155.248.221.156
+   ```
+
+5. Paste this:
+
+   Windows:
+   ```
+   cd seng300-202601-pg-2
+   ./mvnw -DskipTests compile exec:java -Dexec.mainClass=ca.ucalgary.seng300.ServerMain
+   ```
+
+   Mac:
+   ```
+   cd ~/seng300-202601-pg-2
+   chmod +x mvnw
+   ./mvnw -DskipTests compile exec:java -Dexec.mainClass=ca.ucalgary.seng300.ServerMain
+   ```
+
+You should get the following message: 
+
+   Server started on port 12345
+
+## 7. Run the Project (Choose One Method)
 
 ### Option A - Run in IntelliJ (recommended)
 
@@ -110,7 +153,7 @@ The first run may take one to two minutes while dependencies download. This is n
 
 ---
 
-## 7. Expected Result
+## 8. Expected Result
 
 If everything is correct:
 - A JavaFX window opens
@@ -121,7 +164,7 @@ You are ready to start the project.
 
 ---
 
-## 8. Common Problems (Quick Check)
+## 9. Common Problems (Quick Check)
 
 If something goes wrong, check these first:
 

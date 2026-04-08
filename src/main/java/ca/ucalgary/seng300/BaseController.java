@@ -20,7 +20,10 @@ public abstract class BaseController {
     // JavaFX calls this automatically once the .fxml file finishes loading
     // Override this to set up any default UI state when the screen first builds
     public void initialize() {
-        // override in each controller if needed
+        if (screenManager == null) return;
+
+        ClientHandler clientHandler = screenManager.getClientHandler();
+        if (clientHandler ==null) return;
     }
 
     // ScreenManager calls this every time the screen becomes active

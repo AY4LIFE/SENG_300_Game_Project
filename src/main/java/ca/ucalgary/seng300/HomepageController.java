@@ -19,6 +19,9 @@ public class HomepageController extends BaseController {
     private Button LeaderboardButton;
 
     @FXML
+    private Button PlayButton;
+
+    @FXML
     private Button LogoutButton;
 
     @FXML
@@ -77,4 +80,7 @@ public class HomepageController extends BaseController {
     void ViewStatsButtonPressed(ActionEvent event) {
         screenManager.switchTo("Profile");
     }
+
+    @FXML
+    void PlayButtonPressed(ActionEvent event) {screenManager.switchTo("Lobby");}
 }

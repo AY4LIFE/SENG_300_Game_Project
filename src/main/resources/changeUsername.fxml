@@ -55,7 +55,7 @@
                   <TextField fx:id="confirmUsernameTextField" prefHeight="36.0" prefWidth="368.0" promptText="👥 Confirm Username" GridPane.rowIndex="6" GridPane.valignment="TOP" />
                   <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="New Username" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
                   <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Confirm Username" GridPane.rowIndex="5" GridPane.valignment="CENTER" />
-                  <Button fx:id="saveButton" mnemonicParsing="false" prefHeight="25.0" prefWidth="185.0" style="-fx-background-color: #ff7aa8;" text="Save" GridPane.halignment="CENTER" GridPane.rowIndex="9" />
+                  <Button fx:id="saveButton" mnemonicParsing="false" prefHeight="25.0" prefWidth="185.0" style="-fx-background-color: #ff7aa8;" text="Save" GridPane.halignment="CENTER" GridPane.rowIndex="9" GridPane.valignment="TOP" />
                   <Button fx:id="backButton" alignment="CENTER" mnemonicParsing="false" onAction="#backButtonPressed" prefHeight="25.0" prefWidth="185.0" style="-fx-background-color: #ff7aa8;" text="Back" GridPane.halignment="CENTER" GridPane.rowIndex="10" GridPane.valignment="TOP" />
                </children>
             </GridPane>

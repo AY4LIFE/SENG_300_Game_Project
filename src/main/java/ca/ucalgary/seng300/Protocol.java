@@ -14,13 +14,15 @@ public class Protocol
     public static final String WAITING_LINE = "WAITING_LINE";
     public static final String ERROR = "ERROR";
     public static final String DISCONNECT = "DISCONNECT";
-    public static final String DELIMITER = "DELIMITER";
+    public static final String DELIMITER = ":";
     public static final String CREATE_PRIVATE_LOBBY = "CREATE_PRIVATE_LOBBY";
     public static final String LEAVE_LOBBY = "LEAVE_LOBBY";
     public static final String GET_LEADERBOARD = "GET_LEADERBOARD";
     public static final String SUCCESS = "SUCCESS";
     public static final String LOBBY_UPDATE = "LOBBY_UPDATE";
     public static final String JOIN_LOBBY = "JOIN_LOBBY";
+    public static final String GET_LOBBY_LIST = "GET_LOBBY_LIST";
+    public static final String LOBBY_LIST_DATA = "LOBBY_LIST_DATA";
 
 
 }

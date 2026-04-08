@@ -23,7 +23,11 @@ public class CentralServer {
     public void startServer(){
         try{
             database = new Database();
+            lobbyManager = new LobbyManager();
+            // TEMPORARY TEST DATA - remove later
+            Lobby testLobby = lobbyManager.createPrivateLobby("TestLobby", "admin", 4, "Checkers");
             serverSocket = new ServerSocket(PORT);
+            matchmakingQueue = new MatchmakingQueue(this);
             System.out.println("Server started on port " + PORT);
             acceptConnections();
         }catch (IOException e){
@@ -53,7 +57,7 @@ public class CentralServer {
         while (true) {
             try {
                 Socket clientSocket = serverSocket.accept(); //waits for a client
-                ClientHandler handler = new ClientHandler(clientSocket, database);
+                ClientHandler handler = new ClientHandler(clientSocket, database, this);
                 connectedClients.add(handler);
                 new Thread(handler).start();
                 System.out.println("New client connected: " + clientSocket.getInetAddress());
@@ -109,7 +113,29 @@ public class CentralServer {
      * Matches players in queue based on their stats
      */
     public void processMatchmakingQueue() {
-        // TODO: implement full matchmaking logic in iteration 3
+        if (matchmakingQueue == null || matchmakingQueue.getQueueSize() < 2) {
+            return;
+        }
+
+        List<Player> matched = matchmakingQueue.findBestMatch();
+        if (matched != null) {
+            Lobby lobby = matchmakingQueue.createMatchedLobby(matched);
+            if (lobby != null) {
+                for (Player player : matched) {
+                    matchmakingQueue.removeFromQueue(player.getUsername());
+                }
+                System.out.println("[CentralServer] Match created. Lobby ID: " + lobby.getLobbyID());
+            }
+        }
     }
+
+    public LobbyManager getLobbyManager() {
+        return lobbyManager;
+    }
+    public MatchmakingQueue getMatchmakingQueue() {
+        return matchmakingQueue;
+    }
+
+
 
 }

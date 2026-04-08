@@ -23,14 +23,14 @@ public class HostViewController extends BaseController {
 
     //TODO: Connect username and rank to each gridPane(checkers or connect 4), parameter should be (GridPane grid, (however username/rank are stored))
     //UPDATE LOBBY TAKES SHOULD TAKE TWO ARGUMENTS (type of gridPane either checkersGridPane or connect4GridPane as first parameter and whatever is used to store username/rank (list probably) as parameter)
-    public void updateLobby(GridPane grid, List<Users> users) {
+    public void updateLobby(GridPane grid, List<Player> players) {
         grid.getChildren().clear();
 
         int row = 0;
         // from the list of users ex [User("Sim",1),User("Sarah",2)]
-        for (User u: users) {
-            Label username = new Label(u.getUsername());    //attach username to label
-            Label rank = new Label("Rank " + u.getRank());  //attach rank to label
+        for (Player p: players) {
+            Label username = new Label(p.getUsername());    //attach username to label
+            Label rank = new Label("Rank " + p.getWins());  //attach rank to label
 
             username.setStyle("-fx-text-fill: black; -fx-font-size: 14px;");    //font/color of text
             rank.setStyle("-fx-text-fill: black; -fx-font-size: 14px;");        //font/color of text
@@ -43,9 +43,40 @@ public class HostViewController extends BaseController {
 
         }
     }
-    //TODO: Close the app when "End Hosting button is clicked"
+    //TODO: Close the app when "End Hosting button is clicked" -- DONE
     @FXML
     void endHosting() {
+        screenManager.switchTo("mainLogin");
     }
+
+    @Override
+    public void onNavigatedTo(Object data) {
+        if(screenManager == null) return;
+        ClientHandler clientHandler = screenManager.getClientHandler();
+        if (clientHandler == null) return;
+
+        java.util.List<String[]> entries = clientHandler.requestLobbyList();
+        if (entries == null) return;
+
+        java.util.List<Player> checkerPlayers = new java.util.ArrayList<>();
+        java.util.List<Player> connect4Players = new java.util.ArrayList<>();
+
+        for (String[] entry : entries){
+            if(entry.length < 4) continue;
+            Player p = new Player();
+            p.setUsername(entry[1]);
+            p.setWins(Integer.parseInt(entry[2]));
+            if (entry[3].equalsIgnoreCase("Checkers")){
+                checkerPlayers.add(p);
+            } else if (entry[3].equalsIgnoreCase("Connect4")){
+                connect4Players.add(p);
+            }
+        }
+
+        updateLobby(checkersGridPane, checkerPlayers);
+        updateLobby(connect4GridPane, connect4Players);
+    }
+
+
 }
 

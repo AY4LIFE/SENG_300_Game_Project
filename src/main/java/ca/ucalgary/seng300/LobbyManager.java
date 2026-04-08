@@ -27,9 +27,9 @@ public class LobbyManager {
     /**
      * Creates a new private lobby, adds the host as the first player, and registers it.
      */
-    public Lobby createPrivateLobby(String lobbyName, String hostUsername, int maxPlayers) {
+    public Lobby createPrivateLobby(String lobbyName, String hostUsername, int maxPlayers, String gameType) {
         int id = nextLobbyID++;
-        Lobby lobby = new Lobby(id, lobbyName, hostUsername, maxPlayers, true);
+        Lobby lobby = new Lobby(id, lobbyName, hostUsername, maxPlayers,true, gameType);
         lobby.addPlayer(hostUsername);
         lobbies.put(id, lobby);
         return lobby;

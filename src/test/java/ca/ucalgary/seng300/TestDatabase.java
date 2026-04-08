@@ -15,25 +15,25 @@ public class TestDatabase {
 
     @Test
     void registerUserPassTest() {
-        assertTrue(database.registerUser("Jeff", "1234"));
+        assertTrue(database.registerUser("Jeff3", "1234"));
     }
 
     @Test
     void registerUserDupTest() {
-        database.registerUser("Jeff", "1234");
-        assertFalse(database.registerUser("Jeff", "1234"));
+        database.registerUser("Jeff3", "1234");
+        assertFalse(database.registerUser("Jeff3", "1234"));
     }
 
     @Test
     void authenticateUserPassTest() {
-        database.registerUser("Jeff", "1234");
-        assertTrue(database.authenticateUser("Jeff", "1234"));
+        database.registerUser("Jeff3", "1234");
+        assertTrue(database.authenticateUser("Jeff3", "1234"));
     }
 
     @Test
     void authenticateUserFailTest() {
-        database.registerUser("Jeff", "1234");
-        assertFalse(database.authenticateUser("Jeff", "1235"));
+        database.registerUser("Jeff3", "1234");
+        assertFalse(database.authenticateUser("Jeff3", "1235"));
     }
 
 }

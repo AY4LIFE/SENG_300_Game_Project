@@ -16,16 +16,21 @@ public class loginController extends BaseController {
     @FXML
     private Button createAccountButton;
 
-    @FXML
     public void createAccountButtonOnAction(ActionEvent event){
         screenManager.switchTo("register");
     }
 
     @FXML
     private Button loginButton;
+    @FXML
+    private Button hostButton;
 
     @FXML
-    public void loginButtonOnAction(ActionEvent event){
+    void hostButtonPressed(ActionEvent event) {
+        screenManager.switchTo("hostView");
+    }
+
+    public void loginButtonOnAction(ActionEvent event) {
         String username = loginUserTextField.getText().trim();
         String password = loginPasswordField.getText().trim();
 
@@ -70,11 +75,6 @@ public class loginController extends BaseController {
     }
 
     @FXML
-    public void hostButtonPressed(ActionEvent event) {
-        screenManager.switchTo("HostView");
-    }
-
-    @FXML
     private PasswordField loginPasswordField;
 
     @FXML
@@ -87,4 +87,5 @@ public class loginController extends BaseController {
     public void initialize() {
         InvalidMessage.setVisible(false);
     }
+
 }

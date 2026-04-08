@@ -7,7 +7,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
-import javafx.scene.layout.AnchorPane;
+
 
 public class RegisterController extends BaseController {
 
@@ -21,7 +21,7 @@ public class RegisterController extends BaseController {
     private PasswordField confirmPasswordTextField;
 
     @FXML
-    private AnchorPane firstnameTextField;
+    private TextField firstnameTextField;
 
     @FXML
     private TextField lastnameTextField;

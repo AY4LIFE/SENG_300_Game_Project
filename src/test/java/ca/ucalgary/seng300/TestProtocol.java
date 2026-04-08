@@ -55,7 +55,7 @@ public class TestProtocol {
 
     @Test
     void delimiterTest() {
-        assertEquals("DELIMITER", Protocol.DELIMITER);
+        assertEquals(":", Protocol.DELIMITER);
     }
     @Test
     void createPrivateLobbyTest() {

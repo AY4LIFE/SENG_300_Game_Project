@@ -1,6 +1,7 @@
 package ca.ucalgary.seng300;
 
 import ca.ucalgary.seng300.Games.Connect4;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -21,15 +22,47 @@ public class Connect4Controller extends BaseController {
     private Connect4 game;
     private Circle[][] circles;
 
+    private boolean isOnlineGame = false;
+    private int lobbyId = -1;
+    private boolean isMyTurn = true;
+
     @Override
     public void onNavigatedTo(Object data) {
-        Player playerTwo = new Player();
-        playerTwo.setUsername("Player 2");
-        game = new Connect4(0, player, playerTwo);
+        isOnlineGame = false;
+        isMyTurn = true;
+
+        if (data instanceof String[]) {
+            String[] gameData = (String[]) data;
+            // gameData: [lobbyID, gameType, opponentUsername, isFirst]
+            lobbyId = Integer.parseInt(gameData[0]);
+            String opponentUsername = gameData[2];
+            isMyTurn = Boolean.parseBoolean(gameData[3]);
+            isOnlineGame = true;
+
+            Player playerTwo = new Player();
+            playerTwo.setUsername(opponentUsername);
+            game = new Connect4(0, player, playerTwo);
+
+            screenManager.getClientHandler().startListening(message -> {
+                if (message.startsWith(Protocol.GAME_MOVE + ":")) {
+                    String[] parts = message.split(":", 3);
+                    if (parts.length >= 3) {
+                        int col = Integer.parseInt(parts[2].trim());
+                        Platform.runLater(() -> handleOpponentMove(col));
+                    }
+                }
+            });
+        } else {
+            Player playerTwo = new Player();
+            playerTwo.setUsername("Player 2");
+            game = new Connect4(0, player, playerTwo);
+        }
+
         game.startGame();
         buildBoard();
         buildColumnButtons();
         updateTurnLabel();
+        updateInputState();
     }
 
     private void buildBoard() {
@@ -61,6 +94,35 @@ public class Connect4Controller extends BaseController {
 
     private void handleColumnClick(int col) {
         if (game.isGameOver()) return;
+        if (isOnlineGame && !isMyTurn) return;
+        if (!game.applyMove(col)) return;
+
+        refreshBoard();
+
+        if (isOnlineGame) {
+            screenManager.getClientHandler().sendMessage(
+                Protocol.GAME_MOVE + Protocol.DELIMITER + lobbyId + Protocol.DELIMITER + col);
+            isMyTurn = false;
+            updateInputState();
+        }
+
+        int[] lastMove = game.getMostRecentMove();
+        if (game.checkWinner(lastMove[0], lastMove[1])) {
+            game.markCurrentPlayerAsWinner();
+            showResult(game.getWinner() + " wins!");
+            return;
+        }
+        if (game.checkForTies()) {
+            game.markTie();
+            showResult("It's a tie!");
+            return;
+        }
+        game.changePlayer();
+        updateTurnLabel();
+    }
+
+    private void handleOpponentMove(int col) {
+        if (game.isGameOver()) return;
         if (!game.applyMove(col)) return;
 
         refreshBoard();
@@ -77,7 +139,13 @@ public class Connect4Controller extends BaseController {
             return;
         }
         game.changePlayer();
+        isMyTurn = true;
+        updateInputState();
         updateTurnLabel();
+    }
+
+    private void updateInputState() {
+        columnButtonsBox.setDisable(isOnlineGame && !isMyTurn);
     }
 
     private void refreshBoard() {
@@ -104,6 +172,7 @@ public class Connect4Controller extends BaseController {
     }
 
     private void showResult(String message) {
+        if (isOnlineGame) screenManager.getClientHandler().stopListening();
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Game Over");
         alert.setHeaderText(null);
@@ -114,6 +183,7 @@ public class Connect4Controller extends BaseController {
 
     @FXML
     void backButtonPressed(ActionEvent event) {
+        if (isOnlineGame) screenManager.getClientHandler().stopListening();
         screenManager.switchTo("Homepage");
     }
 }

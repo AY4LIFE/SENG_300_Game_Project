@@ -68,6 +68,17 @@ public class LobbyManagerTest {
     }
 
     /**
+     * Tests that createPrivateLobby correctly stores the game type
+     */
+    @Test
+    void createPrivateLobbyStoresCorrectGameType(){
+        Lobby l1 = lobbyManager.createPrivateLobby("Room3", "Bob", 6, "Connect4");
+        Lobby l2 = lobbyManager.createPrivateLobby("Room4", "Mia", 3, "Checkers");
+        assertEquals("Connect4", l1.getGameType());
+        assertEquals("Checkers", l2.getGameType());
+    }
+
+    /**
      * Tests deleteLobby, actually removes an existing lobby
      */
     @Test
@@ -187,7 +198,7 @@ public class LobbyManagerTest {
      */
     @Test
     void kickPlayerFromNonExistingLobbyIsFalse(){
-        boolean result = lobbyManager.kickPlayerFromLobby(52, "bob", "Alize");
+        boolean result = lobbyManager.kickPlayerFromLobby(52, "Bob", "Alize");
         assertFalse(result);
     }
 

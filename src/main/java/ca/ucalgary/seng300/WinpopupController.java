@@ -28,7 +28,7 @@ public class WinpopupController extends BaseController {
 
     //TODO: get the name of the opponent from the game
     private void changeText(String username) {
-        StatusText.setText("Congratulations You Beat " + username + "!");
+        StatusText.setText("Congratulations You Beat " + username + "!"); //change this username label to the name of the winner
     }
 
 }

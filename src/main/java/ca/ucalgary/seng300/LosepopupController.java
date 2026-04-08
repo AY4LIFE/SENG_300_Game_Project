@@ -27,7 +27,7 @@ public class LosepopupController extends BaseController {
 
     //TODO: get the name of the opponent from the game
     private void changeText(String username) {
-        StatusText.setText(username + " Beat You...");
+        StatusText.setText(username + " Beat You..."); //get the username of the loser and switch the text
     }
 
 }

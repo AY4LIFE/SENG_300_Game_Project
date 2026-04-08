@@ -1,5 +1,6 @@
 package ca.ucalgary.seng300;
 
+import java.util.ArrayList;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.Queue;
@@ -16,6 +17,8 @@ public class MatchmakingQueue {
     public MatchmakingQueue(CentralServer centralServer) {
         this.centralServer = centralServer;
         this.waitingPlayers = new LinkedList<>();
+        this.lobbyManager = centralServer.getLobbyManager();
+
     }
 
 /**
@@ -65,7 +68,7 @@ public int getQueueSize() {
 
 
 
-// TODO
+
 /**
  * Calculates the match score between two players
  */
@@ -79,19 +82,67 @@ public double calculateMatchScore(Player player1, Player player2) {
 
 /**
  * Creates a matched lobby for a list of players
- * TODO: implement once CentralServer.getConnectedClients() and ClientHandler.getPlayer() exist
  */
 public Lobby createMatchedLobby(List<Player> players) {
-    // TODO: notify matched clients and create lobby via LobbyManager
-    return null;
+    if (lobbyManager == null || players == null || players.isEmpty()) {
+        return null;
+    }
+    String hostUsername = players.get(0).getUsername();
+    Lobby lobby = lobbyManager.createPrivateLobby("Matched Lobby", hostUsername, players.size(), "default");
+    for (Player player : players) {
+        lobby.addPlayer(player.getUsername());
+    }
+    notifyPlayersOfMatch(lobby.getLobbyID(), players);
+    return lobby;
 }
 
 /**
  * Notifies players of a match result
- * TODO: implement once CentralServer.getConnectedClients() and ClientHandler.getPlayer() exist
  */
 public void notifyPlayersOfMatch(int lobbyID, List<Player> players) {
-    // TODO: notify matched clients via their ClientHandler
+    for (Player player : players) {
+        for (ClientHandler client : centralServer.getConnectedClients()) {
+            if (client.getPlayer() != null &&
+                    client.getPlayer().getUsername().equals(player.getUsername())) {
+                client.sendMessage(Protocol.MATCH_FOUND + Protocol.DELIMITER + lobbyID);
+            }
+        }
+    }
 }
+
+public List<Player> findBestMatch() {
+    if (waitingPlayers.size() < 2) {
+        return null;
+    }
+
+    List<Player> queueList = new ArrayList<>(waitingPlayers);
+    Player bestPlayer1 = null;
+    Player bestPlayer2 = null;
+    double bestScore = -1;
+
+    for (int i = 0; i < queueList.size(); i++) {
+        for (int j = i + 1; j < queueList.size(); j++) {
+            double score = calculateMatchScore(queueList.get(i), queueList.get(j));
+            if (score > bestScore) {
+                bestScore = score;
+                bestPlayer1 = queueList.get(i);
+                bestPlayer2 = queueList.get(j);
+            }
+        }
+    }
+
+    if (bestPlayer1 != null && bestPlayer2 != null) {
+        List<Player> matched = new ArrayList<>();
+        matched.add(bestPlayer1);
+        matched.add(bestPlayer2);
+        return matched;
+    }
+    return null;
+}
+
+
+
+
+
 
 }

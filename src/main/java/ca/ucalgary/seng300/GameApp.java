@@ -21,6 +21,7 @@ public class GameApp extends Application {
         primaryStage.setTitle("Multiplayer Game");
         primaryStage.setWidth(800);
         primaryStage.setHeight(600);
+        primaryStage.setMaximized(true);
 
         // Load the Login as the first screen the player sees
         screenManager.switchTo("mainLogin");

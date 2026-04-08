@@ -296,6 +296,24 @@ public class ClientHandler implements Runnable {
             case Protocol.GET_LOBBY_LIST:
                 handleGetLobbyList();
                 break;
+            case Protocol.JOIN_QUEUE:
+                handleJoinQueue();
+                break;
+            case Protocol.LEAVE_QUEUE:
+                handleLeaveQueue();
+                break;
+            case Protocol.CREATE_LOBBY:
+                handleCreateLobby(parts);
+                break;
+            case Protocol.JOIN_PRIVATE_LOBBY:
+                handleJoinLobby(parts);
+                break;
+            case Protocol.LEAVE_LOBBY:
+                handleLeaveLobby();
+                break;
+            case Protocol.KICK_PLAYER:
+                handleKickPlayer(parts);
+                break;
             default:
                 sendMessage(Protocol.ERROR + ":Unknown command: " + command);
         }
@@ -385,7 +403,128 @@ public class ClientHandler implements Runnable {
             }
         }
         sendMessage(sb.toString());
-
-
     }
+
+    private void handleJoinQueue() {
+        if (player == null) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not logged in");
+            return;
+        }
+        boolean added = server.getMatchmakingQueue().addToQueue(player);
+        if (added) {
+            sendMessage(Protocol.SUCCESS + Protocol.DELIMITER + "Joined queue");
+            server.processMatchmakingQueue();
+        } else {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Already in queue");
+        }
+    }
+
+    private void handleLeaveQueue() {
+        if (player == null) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not logged in");
+            return;
+        }
+        boolean removed = server.getMatchmakingQueue().removeFromQueue(player.getUsername());
+        if (removed) {
+            sendMessage(Protocol.SUCCESS + Protocol.DELIMITER + "Left queue");
+        } else {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not in queue");
+        }
+    }
+
+    private void handleCreateLobby(String[] parts) {
+        if (player == null) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not logged in");
+            return;
+        }
+        if (parts.length < 3) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Invalid request format");
+            return;
+        }
+        String lobbyName = parts[1];
+        int maxPlayers;
+        try {
+            maxPlayers = Integer.parseInt(parts[2]);
+        } catch (NumberFormatException e) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Invalid player count");
+            return;
+        }
+
+        Lobby lobby = server.getLobbyManager().createPrivateLobby(lobbyName, player.getUsername(), maxPlayers, "default");
+
+        if (lobby != null) {
+            sendMessage(Protocol.SUCCESS + Protocol.DELIMITER + "Lobby created:" + lobby.getLobbyID());
+            server.lobbyUpdate();
+        } else {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Failed to create lobby");
+        }
+    }
+
+    private void handleJoinLobby(String[] parts) {
+        if (player == null) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not logged in");
+            return;
+        }
+        if (parts.length < 2) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Invalid request format");
+            return;
+        }
+        int lobbyID;
+        try {
+            lobbyID = Integer.parseInt(parts[1]);
+        } catch (NumberFormatException e) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Invalid lobby ID");
+            return;
+        }
+        Lobby lobby = server.getLobbyManager().getLobby(lobbyID);
+        if (lobby == null) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Lobby not found");
+            return;
+        }
+        boolean joined = lobby.addPlayer(player.getUsername());
+        if (joined) {
+            sendMessage(Protocol.SUCCESS + Protocol.DELIMITER + "Joined lobby:" + lobbyID);
+            server.lobbyUpdate();
+        } else {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Could not join lobby");
+        }
+    }
+
+    private void handleLeaveLobby() {
+        if (player == null) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not logged in");
+            return;
+        }
+        server.getLobbyManager().removePlayerFromAllLobbies(player.getUsername());
+        sendMessage(Protocol.SUCCESS + Protocol.DELIMITER + "Left lobby");
+        server.lobbyUpdate();
+    }
+
+    private void handleKickPlayer(String[] parts) {
+        if (player == null) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not logged in");
+            return;
+        }
+        if (parts.length < 3) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Invalid request format");
+            return;
+        }
+        String targetUsername = parts[1];
+        int lobbyID;
+        try {
+            lobbyID = Integer.parseInt(parts[2]);
+        } catch (NumberFormatException e) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Invalid lobby ID");
+            return;
+        }
+        boolean kicked = server.getLobbyManager().kickPlayerFromLobby(lobbyID, targetUsername, player.getUsername());
+        if (kicked) {
+            sendMessage(Protocol.SUCCESS + Protocol.DELIMITER + "Player kicked");
+            server.lobbyUpdate();
+        } else {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Could not kick player");
+        }
+    }
+
+
 }

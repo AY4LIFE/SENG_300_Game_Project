@@ -25,9 +25,9 @@
                   <Insets right="20.0" />
                </HBox.margin>
             </ImageView>
-            <Label fx:id="hostServerIP" prefHeight="71.0" prefWidth="388.0" text="SERVER IP ADDRESS: ______" textFill="#ff7aa8">
+            <Label fx:id="hostServerIP" prefHeight="71.0" text="SERVER IP ADDRESS: ______" textFill="#ff7aa8" HBox.hgrow="ALWAYS">
                <font>
-                  <Font name="Comic Sans MS" size="24.0" />
+                  <Font name="Comic Sans MS" size="16.0" />
                </font>
             </Label>
          </children>

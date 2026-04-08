@@ -25,7 +25,7 @@
                </image>
             </ImageView>
             <Region prefHeight="80.0" prefWidth="72.0" />
-            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="60.0" prefWidth="780.0" style="-fx-font-size: 28; -fx-font-family: &quot;Comic Sans MS&quot;; -fx-text-fill: #ff7aa8; -fx-font-weight: bold;" text="Server IP Address: ___________">
+            <Label fx:id="serverIPLabel" alignment="CENTER" contentDisplay="CENTER" prefHeight="60.0" prefWidth="780.0" style="-fx-font-size: 28; -fx-font-family: &quot;Comic Sans MS&quot;; -fx-text-fill: #ff7aa8; -fx-font-weight: bold;" text="Server IP Address: ___________">
                <font>
                   <Font name="Comic Sans MS" size="19.0" />
                </font>

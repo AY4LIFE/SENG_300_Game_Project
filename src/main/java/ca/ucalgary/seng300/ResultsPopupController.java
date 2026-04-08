@@ -29,4 +29,10 @@ public class ResultsPopupController extends BaseController{
         screenManager.switchTo("MatchmakingRoom");
     }
 
+    //TODO: get the usernames of the winnner and loser of the game
+    private void changeText(String winner, String loser) {
+        WinnerText.setText("Congratulations " + winner + ", You Won!"); //get the name of the winner and change the Winner text
+        LoserText.setText(loser + " Has Lost The Game..."); //get the name of the loser and change the loser text
+    }
+
 }

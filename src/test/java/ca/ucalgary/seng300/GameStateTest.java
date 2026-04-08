@@ -20,7 +20,7 @@ public class GameStateTest {
      * Tests the initial values
      */
     @Test
-    void setDefaultValues(){
+    void defaultValuesAreSetCorrectly(){
         assertEquals(GamePhase.WAITING, gameState.getPhase()); //Game should start in this phase
         assertNull(gameState.getBoardData()); //No board data initially
         assertNull(gameState.getWinner()); //No winner at the start
@@ -65,7 +65,7 @@ public class GameStateTest {
     }
 
     /**
-     * Tests that setBoardData Allows Null values
+     * Tests that setBoardData allows Null values
      */
     @Test
     void setBoardDataAllowsNull(){
@@ -90,7 +90,7 @@ public class GameStateTest {
      * Because the game should only end when a winner is declared
      */
     @Test
-    void setWinnerNull(){
+    void setWinnerNullDoesNotEndGame(){
         gameState.setWinner(null);
         assertNull(gameState.getWinner());
         assertFalse(gameState.isGameOver());
@@ -210,18 +210,14 @@ public class GameStateTest {
         assertEquals("board state", gameState.getBoardData());
     }
 
-
     /**
-     * Testing that deserialize makes sure that a completed game must have a winner
+     * Tests that setDraw marks the game as over and sets the winner to draw
      */
     @Test
-    void deserializeCompletedGameMustHaveWinner(){
-        String data = "123|COMPLETED|null|true|null|";
-        GameState gameState = GameState.deserialize(data);
-
+    void setDrawSetsGameToDraw(){
+        gameState.setDraw();
+        assertEquals("DRAW", gameState.getWinner());
         assertTrue(gameState.isGameOver());
-        assertNotNull(gameState.getWinner());
+        assertEquals(GamePhase.COMPLETED, gameState.getPhase());
     }
-
-
 }

@@ -99,6 +99,19 @@
                         <Insets right="20.0" />
                      </GridPane.margin>
                   </Label>
+                  <Label alignment="TOP_LEFT" text="Username" textFill="WHITE" GridPane.halignment="LEFT" GridPane.valignment="CENTER">
+                     <opaqueInsets>
+                        <Insets />
+                     </opaqueInsets>
+                     <padding>
+                        <Insets left="100.0" />
+                     </padding>
+                  </Label>
+                  <Label alignment="TOP_LEFT" layoutX="10.0" layoutY="19.0" text="Password" textFill="WHITE" GridPane.halignment="LEFT" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                     <padding>
+                        <Insets left="100.0" />
+                     </padding>
+                  </Label>
                </children>
             </GridPane>
          </children>

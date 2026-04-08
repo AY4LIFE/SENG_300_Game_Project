@@ -10,22 +10,11 @@ import java.net.Socket;
 
 public class TestClientHandler {
     private ClientHandler clientHandler;
-    private ServerSocket serverSocket;
-    private Socket socket;
 
     @BeforeEach
-    void setUp() throws Exception {
-        serverSocket = new ServerSocket(0);
-        socket = new Socket("localhost", serverSocket.getLocalPort());
-        clientHandler = new ClientHandler(socket);
+    void setUp() {
+        clientHandler = new ClientHandler();
     }
-
-    @AfterEach
-    void tearDown() throws Exception {
-        socket.close();
-        serverSocket.close();
-    }
-
 
     @Test
     void isConnectedFalseTest() {

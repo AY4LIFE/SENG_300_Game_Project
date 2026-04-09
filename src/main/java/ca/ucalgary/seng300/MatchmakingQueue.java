@@ -100,20 +100,34 @@ public class MatchmakingQueue {
                 lobby.addPlayer(p.getUsername());
             }
         }
-        notifyPlayersOfMatch(lobby.getLobbyID(), players);
+        lobby.setStarted(true);
+        notifyPlayersOfMatch(lobby, players);
         centralServer.lobbyUpdate();
         return lobby;
     }
 
     /**
-     * Notifies players of a match result
+     * Notifies both players: MATCH_FOUND:lobbyId:gameType:opponentUsername:isFirst
      */
-    public void notifyPlayersOfMatch(int lobbyID, List<Player> players) {
-        for (Player player : players) {
+    public void notifyPlayersOfMatch(Lobby lobby, List<Player> players) {
+        if (lobby == null || players == null) {
+            return;
+        }
+        for (int i = 0; i < players.size(); i++) {
+            Player p = players.get(i);
+            String opponent = players.get(1 - i).getUsername();
+            boolean isFirst = (i == 0);
+            String safeGame = lobby.getGameType() != null
+                    ? lobby.getGameType().replace(Protocol.DELIMITER, "_")
+                    : "Checkers";
+            String msg = Protocol.MATCH_FOUND + Protocol.DELIMITER + lobby.getLobbyID()
+                    + Protocol.DELIMITER + safeGame
+                    + Protocol.DELIMITER + opponent
+                    + Protocol.DELIMITER + isFirst;
             for (ClientHandler client : centralServer.getConnectedClients()) {
                 if (client.getPlayer() != null
-                        && client.getPlayer().getUsername().equals(player.getUsername())) {
-                    client.sendMessage(Protocol.MATCH_FOUND + Protocol.DELIMITER + lobbyID);
+                        && client.getPlayer().getUsername().equals(p.getUsername())) {
+                    client.sendMessage(msg);
                 }
             }
         }

@@ -94,6 +94,12 @@ public class MatchmakingRoomController extends BaseController {
     private Timeline lobbyPollTimeline;
     private int activeLobbyId = -1;
 
+    private enum RoomOverlay {
+        NONE, LOBBY, QUEUE_WAIT
+    }
+
+    private RoomOverlay overlay = RoomOverlay.NONE;
+
     @Override
     public void initialize() {
         super.initialize();
@@ -153,6 +159,10 @@ public class MatchmakingRoomController extends BaseController {
 
     @FXML
     void ExitButtonPressed(ActionEvent event) {
+        if (overlay == RoomOverlay.QUEUE_WAIT) {
+            cancelQueueSearch(() -> screenManager.switchTo("Homepage"));
+            return;
+        }
         leaveLobbyIfActive(() -> screenManager.switchTo("Homepage"));
     }
 
@@ -171,6 +181,8 @@ public class MatchmakingRoomController extends BaseController {
         if (ch == null) {
             return;
         }
+        ch.setAsyncGameMoveHandler(null);
+        ch.setAsyncMatchFoundHandler(this::onMatchFoundFromServer);
         MMCheckersButton.setDisable(true);
         MMConnect4Button.setDisable(true);
         new Thread(() -> {
@@ -179,13 +191,70 @@ public class MatchmakingRoomController extends BaseController {
                 MMCheckersButton.setDisable(false);
                 MMConnect4Button.setDisable(false);
                 if (ok) {
-                    screenManager.showInfoAlert("Matchmaking",
-                            "You are in the " + gameType + " queue. When a match is found, you will get a notification.");
+                    showQueueWaitingOverlay(gameType);
                 } else {
+                    ch.setAsyncMatchFoundHandler(null);
                     screenManager.showErrorAlert("Matchmaking", "Could not join the queue (already queued?).");
                 }
             });
         }).start();
+    }
+
+    private void onMatchFoundFromServer(String message) {
+        if (overlay != RoomOverlay.QUEUE_WAIT) {
+            return;
+        }
+        String[] parts = message.split(Protocol.DELIMITER, 5);
+        if (parts.length < 5) {
+            return;
+        }
+        try {
+            int lobbyId = Integer.parseInt(parts[1].trim());
+            String gt = parts[2].trim();
+            String opponent = parts[3].trim();
+            boolean isFirst = Boolean.parseBoolean(parts[4].trim());
+            hideOverlayUi();
+            overlay = RoomOverlay.NONE;
+            ClientHandler ch = screenManager.getClientHandler();
+            if (ch != null) {
+                ch.setAsyncMatchFoundHandler(null);
+            }
+            GameLaunchData launch = new GameLaunchData(lobbyId, gt, opponent, isFirst);
+            if (gt.equalsIgnoreCase("Connect4")) {
+                screenManager.switchTo("Connect4", launch);
+            } else {
+                screenManager.switchTo("Checkers", launch);
+            }
+        } catch (NumberFormatException e) {
+            screenManager.showErrorAlert("Matchmaking", "Invalid match data from server.");
+        }
+    }
+
+    private void showQueueWaitingOverlay(String gameType) {
+        overlay = RoomOverlay.QUEUE_WAIT;
+        activeLobbyId = -1;
+        stopLobbyPolling();
+        if (lobbyRoomChatController != null) {
+            lobbyRoomChatController.stop();
+        }
+        dimOverlay.setVisible(true);
+        lobbyRoomCard.setVisible(true);
+        mainBorderPane.setOpacity(0.42);
+        inLobbyTitleLabel.setText("Finding a match");
+        inLobbyMetaLabel.setText("Waiting for another player for " + gameType + "…");
+        lobbyMembersBox.getChildren().clear();
+        Label waitLbl = new Label("You are in the queue.\nWhen someone joins, the game will start.");
+        waitLbl.setTextFill(Color.web("#c0c0c0"));
+        waitLbl.setFont(Font.font("Comic Sans MS", 16));
+        waitLbl.setWrapText(true);
+        lobbyMembersBox.getChildren().add(waitLbl);
+        if (lobbyChatHost != null) {
+            lobbyChatHost.setVisible(false);
+            lobbyChatHost.setManaged(false);
+        }
+        startGameButton.setVisible(false);
+        startGameButton.setManaged(false);
+        leaveLobbyRoomButton.setText("Cancel search");
     }
 
     @FXML
@@ -216,7 +285,40 @@ public class MatchmakingRoomController extends BaseController {
 
     @FXML
     void leaveLobbyRoomPressed() {
+        if (overlay == RoomOverlay.QUEUE_WAIT) {
+            cancelQueueSearch(this::refreshLists);
+            return;
+        }
         leaveLobbyIfActive(() -> refreshLists());
+    }
+
+    private void cancelQueueSearch(Runnable afterOnFxThread) {
+        ClientHandler ch = screenManager != null ? screenManager.getClientHandler() : null;
+        new Thread(() -> {
+            if (ch != null) {
+                ch.leaveMatchmakingQueue();
+                ch.setAsyncMatchFoundHandler(null);
+            }
+            Platform.runLater(() -> {
+                hideOverlayUi();
+                overlay = RoomOverlay.NONE;
+                restoreLobbyCardChrome();
+                MMCheckersButton.setDisable(false);
+                MMConnect4Button.setDisable(false);
+                if (afterOnFxThread != null) {
+                    afterOnFxThread.run();
+                }
+            });
+        }).start();
+    }
+
+    private void restoreLobbyCardChrome() {
+        if (lobbyChatHost != null) {
+            lobbyChatHost.setVisible(true);
+            lobbyChatHost.setManaged(true);
+        }
+        startGameButton.setManaged(true);
+        leaveLobbyRoomButton.setText("Leave lobby");
     }
 
     private void leaveLobbyIfActive(Runnable afterOnFxThread) {
@@ -231,8 +333,10 @@ public class MatchmakingRoomController extends BaseController {
             ch.sendLeaveLobbyRequest();
             Platform.runLater(() -> {
                 stopLobbyPolling();
-                hideLobbyOverlayUi();
+                hideOverlayUi();
                 activeLobbyId = -1;
+                overlay = RoomOverlay.NONE;
+                restoreLobbyCardChrome();
                 if (afterOnFxThread != null) {
                     afterOnFxThread.run();
                 }
@@ -242,6 +346,8 @@ public class MatchmakingRoomController extends BaseController {
 
     private void showLobbyOverlay(int lobbyId) {
         activeLobbyId = lobbyId;
+        overlay = RoomOverlay.LOBBY;
+        restoreLobbyCardChrome();
         dimOverlay.setVisible(true);
         lobbyRoomCard.setVisible(true);
         mainBorderPane.setOpacity(0.42);
@@ -255,8 +361,9 @@ public class MatchmakingRoomController extends BaseController {
             Platform.runLater(() -> {
                 if (d == null) {
                     screenManager.showErrorAlert("Lobby", "Could not open lobby details.");
-                    hideLobbyOverlayUi();
+                    hideOverlayUi();
                     activeLobbyId = -1;
+                    overlay = RoomOverlay.NONE;
                     return;
                 }
                 if (d.started) {
@@ -272,7 +379,7 @@ public class MatchmakingRoomController extends BaseController {
         }).start();
     }
 
-    private void hideLobbyOverlayUi() {
+    private void hideOverlayUi() {
         if (lobbyRoomChatController != null) {
             lobbyRoomChatController.stop();
         }
@@ -293,8 +400,9 @@ public class MatchmakingRoomController extends BaseController {
                 Platform.runLater(() -> {
                     if (d == null) {
                         stopLobbyPolling();
-                        hideLobbyOverlayUi();
+                        hideOverlayUi();
                         activeLobbyId = -1;
+                        overlay = RoomOverlay.NONE;
                         screenManager.showInfoAlert("Lobby", "You left the lobby or were removed.");
                         refreshLists();
                         return;
@@ -320,8 +428,9 @@ public class MatchmakingRoomController extends BaseController {
 
     private void navigateToGame(LobbyDetailsSnapshot d) {
         stopLobbyPolling();
-        hideLobbyOverlayUi();
+        hideOverlayUi();
         activeLobbyId = -1;
+        overlay = RoomOverlay.NONE;
         Player me = screenManager.getCurrentPlayer();
         String myName = me != null ? me.getUsername() : "";
         String opponent = "Opponent";
@@ -331,7 +440,8 @@ public class MatchmakingRoomController extends BaseController {
                 break;
             }
         }
-        GameLaunchData launch = new GameLaunchData(d.lobbyId, d.gameType, opponent);
+        boolean localFirst = myName.equals(d.hostUsername);
+        GameLaunchData launch = new GameLaunchData(d.lobbyId, d.gameType, opponent, localFirst);
         if (d.gameType != null && d.gameType.equalsIgnoreCase("Connect4")) {
             screenManager.switchTo("Connect4", launch);
         } else {
@@ -487,6 +597,8 @@ public class MatchmakingRoomController extends BaseController {
         }
         ClientHandler clientHandler = screenManager.getClientHandler();
         if (clientHandler != null) {
+            clientHandler.setAsyncGameMoveHandler(null);
+            clientHandler.setAsyncMatchFoundHandler(null);
             String ip = clientHandler.getServerIP();
             serverIPLabel.setText("Connected to game server: " + (ip.isEmpty() ? "unavailable" : ip));
         }

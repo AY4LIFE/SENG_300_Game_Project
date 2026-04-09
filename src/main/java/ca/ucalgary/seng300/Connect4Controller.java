@@ -36,6 +36,8 @@ public class Connect4Controller extends BaseController {
 
     private LobbyChatPanelController gameChatController;
     private int lobbyId = -1;
+    private boolean isOnlineGame;
+    private boolean isMyTurn;
 
     private Connect4 game;
     private Circle[][] circles;
@@ -56,9 +58,18 @@ public class Connect4Controller extends BaseController {
         }
     }
 
+    private void clearGameMoveHandler() {
+        if (screenManager != null && screenManager.getClientHandler() != null) {
+            screenManager.getClientHandler().setAsyncGameMoveHandler(null);
+        }
+    }
+
     @Override
     public void onNavigatedTo(Object data) {
+        clearGameMoveHandler();
         lobbyId = -1;
+        isOnlineGame = false;
+        isMyTurn = true;
         if (gameChatController != null) {
             gameChatController.stop();
         }
@@ -66,10 +77,17 @@ public class Connect4Controller extends BaseController {
             gameChatHost.setVisible(false);
         }
 
-        Player playerTwo = new Player();
+        Player opponentPlayer = new Player();
         if (data instanceof GameLaunchData g) {
             lobbyId = g.lobbyId;
-            playerTwo.setUsername(g.opponentUsername);
+            isOnlineGame = true;
+            opponentPlayer.setUsername(g.opponentUsername);
+            if (g.localPlaysAsPlayerOne) {
+                game = new Connect4(0, player, opponentPlayer);
+            } else {
+                game = new Connect4(0, opponentPlayer, player);
+            }
+            isMyTurn = player.getUsername().equals(game.getCurrentPlayer().getUsername());
             if (backButton != null) {
                 backButton.setText("Forfeit");
             }
@@ -79,18 +97,48 @@ public class Connect4Controller extends BaseController {
                     gameChatController.attach(screenManager, screenManager.getCurrentPlayer(), lobbyId);
                 }
             }
+            ClientHandler ch = screenManager != null ? screenManager.getClientHandler() : null;
+            if (ch != null) {
+                ch.setAsyncGameMoveHandler(this::ingestRemoteConnect4Move);
+            }
         } else {
-            playerTwo.setUsername("Player 2");
+            opponentPlayer.setUsername("Player 2");
+            game = new Connect4(0, player, opponentPlayer);
             if (backButton != null) {
                 backButton.setText("← Back");
             }
         }
 
-        game = new Connect4(0, player, playerTwo);
         game.startGame();
         buildBoard();
         buildColumnButtons();
         updateTurnLabel();
+        updateInputState();
+    }
+
+    private void ingestRemoteConnect4Move(String message) {
+        if (!isOnlineGame || lobbyId < 0 || !message.startsWith(Protocol.GAME_MOVE + Protocol.DELIMITER)) {
+            return;
+        }
+        String[] head = message.split(Protocol.DELIMITER, 3);
+        if (head.length < 3) {
+            return;
+        }
+        int lid;
+        try {
+            lid = Integer.parseInt(head[1].trim());
+        } catch (NumberFormatException e) {
+            return;
+        }
+        if (lid != lobbyId) {
+            return;
+        }
+        try {
+            int col = Integer.parseInt(head[2].trim());
+            handleOpponentMove(col);
+        } catch (NumberFormatException e) {
+            // ignore
+        }
     }
 
     private void buildBoard() {
@@ -124,6 +172,46 @@ public class Connect4Controller extends BaseController {
         if (game.isGameOver()) {
             return;
         }
+        if (isOnlineGame && !isMyTurn) {
+            return;
+        }
+        if (!game.applyMove(col)) {
+            return;
+        }
+
+        refreshBoard();
+
+        if (isOnlineGame) {
+            ClientHandler ch = screenManager.getClientHandler();
+            if (ch != null) {
+                ch.sendMessage(Protocol.GAME_MOVE + Protocol.DELIMITER + lobbyId + Protocol.DELIMITER + col);
+            }
+            isMyTurn = false;
+            updateInputState();
+        }
+
+        int[] lastMove = game.getMostRecentMove();
+        if (game.checkWinner(lastMove[0], lastMove[1])) {
+            game.markCurrentPlayerAsWinner();
+            showResult(game.getWinner() + " wins!");
+            return;
+        }
+        if (game.checkForTies()) {
+            game.markTie();
+            showResult("It's a tie!");
+            return;
+        }
+        game.changePlayer();
+        updateTurnLabel();
+        if (!isOnlineGame) {
+            updateInputState();
+        }
+    }
+
+    private void handleOpponentMove(int col) {
+        if (game.isGameOver()) {
+            return;
+        }
         if (!game.applyMove(col)) {
             return;
         }
@@ -142,7 +230,13 @@ public class Connect4Controller extends BaseController {
             return;
         }
         game.changePlayer();
+        isMyTurn = player.getUsername().equals(game.getCurrentPlayer().getUsername());
         updateTurnLabel();
+        updateInputState();
+    }
+
+    private void updateInputState() {
+        columnButtonsBox.setDisable(isOnlineGame && !isMyTurn);
     }
 
     private void refreshBoard() {
@@ -169,6 +263,7 @@ public class Connect4Controller extends BaseController {
     }
 
     private void showResult(String message) {
+        clearGameMoveHandler();
         if (gameChatController != null) {
             gameChatController.stop();
         }
@@ -191,6 +286,7 @@ public class Connect4Controller extends BaseController {
             if (r.isEmpty() || r.get() != ButtonType.OK) {
                 return;
             }
+            clearGameMoveHandler();
             if (gameChatController != null) {
                 gameChatController.stop();
             }

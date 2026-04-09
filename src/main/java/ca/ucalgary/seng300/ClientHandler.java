@@ -8,6 +8,12 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
 import java.util.LinkedList;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
+import java.util.function.Consumer;
+
+import javafx.application.Platform;
 
 public class ClientHandler implements Runnable {
 
@@ -21,6 +27,13 @@ public class ClientHandler implements Runnable {
     private Queue<String> inQueue;
     private Database database;
     private Player player;
+
+    /** Client only: single reader thread demultiplexes async pushes from synchronous RPC replies. */
+    private final BlockingQueue<String> syncInboundLines = new LinkedBlockingQueue<>();
+    private volatile Consumer<String> asyncMatchFoundHandler;
+    private volatile Consumer<String> asyncGameMoveHandler;
+    private Thread clientInboundReaderThread;
+    private volatile boolean clientInboundReaderStop;
 
     /**
      * Server-side constructor: called by CentralServer when a client connects.
@@ -57,6 +70,7 @@ public class ClientHandler implements Runnable {
             inputStream = new BufferedReader(new InputStreamReader(socket.getInputStream()));
             outputStream = new PrintWriter(socket.getOutputStream(), true);
             isConnected = true;
+            startClientInboundReaderAfterConnect();
             return true;
         } catch (IOException e) {
             System.out.println("Connect failed to " + serverIP + ":" + port);
@@ -69,6 +83,8 @@ public class ClientHandler implements Runnable {
      * Disconnects from the server
      */
     public void disconnect() {
+        stopClientInboundReader();
+        syncInboundLines.clear();
         try {
             if (socket != null && !socket.isClosed()) {
                 socket.close();
@@ -78,6 +94,72 @@ public class ClientHandler implements Runnable {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    private void startClientInboundReaderAfterConnect() {
+        if (server != null) {
+            return;
+        }
+        stopClientInboundReader();
+        syncInboundLines.clear();
+        clientInboundReaderStop = false;
+        clientInboundReaderThread = new Thread(this::runClientInboundReader, "client-net-inbound");
+        clientInboundReaderThread.setDaemon(true);
+        clientInboundReaderThread.start();
+    }
+
+    private void stopClientInboundReader() {
+        clientInboundReaderStop = true;
+        if (clientInboundReaderThread != null) {
+            clientInboundReaderThread.interrupt();
+            clientInboundReaderThread = null;
+        }
+    }
+
+    private void runClientInboundReader() {
+        try {
+            while (!clientInboundReaderStop && isConnected && server == null && inputStream != null) {
+                String line = inputStream.readLine();
+                if (line == null) {
+                    break;
+                }
+                if (line.isEmpty()) {
+                    continue;
+                }
+                if (line.startsWith(Protocol.LOBBY_UPDATE)) {
+                    continue;
+                }
+                if (line.startsWith(Protocol.MATCH_FOUND)) {
+                    Consumer<String> h = asyncMatchFoundHandler;
+                    if (h != null) {
+                        Platform.runLater(() -> h.accept(line));
+                    }
+                    continue;
+                }
+                if (line.startsWith(Protocol.GAME_MOVE)) {
+                    Consumer<String> h = asyncGameMoveHandler;
+                    if (h != null) {
+                        Platform.runLater(() -> h.accept(line));
+                    }
+                    continue;
+                }
+                syncInboundLines.offer(line);
+            }
+        } catch (IOException e) {
+            if (!clientInboundReaderStop) {
+                e.printStackTrace();
+            }
+        } finally {
+            isConnected = false;
+        }
+    }
+
+    public void setAsyncMatchFoundHandler(Consumer<String> handler) {
+        this.asyncMatchFoundHandler = handler;
+    }
+
+    public void setAsyncGameMoveHandler(Consumer<String> handler) {
+        this.asyncGameMoveHandler = handler;
     }
 
     public String getServerIP() {
@@ -111,23 +193,26 @@ public class ClientHandler implements Runnable {
     }
 
     /**
-     * Reads the next line that is a reply to a request. Skips {@link Protocol#LOBBY_UPDATE} lines that
-     * {@link CentralServer#lobbyUpdate()} may inject between a client request and the server's response.
+     * Reads the next synchronous reply from the server. Async lines ({@link Protocol#LOBBY_UPDATE},
+     * {@link Protocol#MATCH_FOUND}, {@link Protocol#GAME_MOVE}) are handled by the inbound reader and never
+     * returned here (client mode only).
      */
     public String receiveReplyLine() {
+        if (server != null || inputStream == null) {
+            return "";
+        }
         try {
-            if (inputStream == null || !isConnected) {
-                return "";
-            }
-            String line;
-            while ((line = inputStream.readLine()) != null) {
-                if (line.startsWith(Protocol.LOBBY_UPDATE) || line.startsWith(Protocol.MATCH_FOUND)) {
-                    continue;
+            while (true) {
+                String line = syncInboundLines.poll(250, TimeUnit.MILLISECONDS);
+                if (line != null) {
+                    return line;
                 }
-                return line;
+                if (!isConnected && syncInboundLines.isEmpty()) {
+                    return "";
+                }
             }
-        } catch (IOException e) {
-            e.printStackTrace();
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
         }
         return "";
     }
@@ -210,6 +295,11 @@ public class ClientHandler implements Runnable {
             return response != null && response.startsWith(Protocol.SUCCESS);
         }
         return false;
+    }
+
+    /** Joins the Checkers matchmaking queue (default game type). */
+    public boolean joinMatchmakingQueue() {
+        return joinMatchmakingQueue("Checkers");
     }
 
     /**
@@ -459,6 +549,9 @@ public class ClientHandler implements Runnable {
             case Protocol.GET_PLAYER_STATS:
                 handleGetPlayerStats();
                 break;
+            case Protocol.GAME_MOVE:
+                handleRelayGameMove(message);
+                break;
             default:
                 sendMessage(Protocol.ERROR + ":Unknown command: " + command);
         }
@@ -548,6 +641,41 @@ public class ClientHandler implements Runnable {
             }
         }
         sendMessage(sb.toString());
+    }
+
+    /**
+     * Relays a move to the other member of the same lobby (used for online Checkers / Connect4).
+     */
+    private void handleRelayGameMove(String message) {
+        if (player == null || server == null) {
+            return;
+        }
+        String[] parts = message.split(Protocol.DELIMITER, 3);
+        if (parts.length < 3) {
+            return;
+        }
+        int lobbyID;
+        try {
+            lobbyID = Integer.parseInt(parts[1].trim());
+        } catch (NumberFormatException e) {
+            return;
+        }
+        String moveData = parts[2];
+        Lobby lobby = server.getLobbyManager().getLobby(lobbyID);
+        if (lobby == null || !lobby.getPlayers().contains(player.getUsername())) {
+            return;
+        }
+        for (String username : lobby.getPlayers()) {
+            if (!username.equals(player.getUsername())) {
+                for (ClientHandler peer : server.getConnectedClients()) {
+                    if (peer.getPlayer() != null && peer.getPlayer().getUsername().equals(username)) {
+                        peer.sendMessage(Protocol.GAME_MOVE + Protocol.DELIMITER + lobbyID + Protocol.DELIMITER + moveData);
+                        break;
+                    }
+                }
+                break;
+            }
+        }
     }
 
     private void handleJoinQueue(String message) {
@@ -960,18 +1088,27 @@ public class ClientHandler implements Runnable {
         }
         sendMessage(Protocol.GET_PLAYER_STATS);
         String r = receiveReplyLine();
-        if (r == null || !r.startsWith(Protocol.PLAYER_STATS_DATA)) {
+        if (r == null) {
             return false;
         }
-        String[] parts = r.split(Protocol.DELIMITER, 5);
-        if (parts.length < 5) {
+        String prefix = Protocol.PLAYER_STATS_DATA + Protocol.DELIMITER;
+        if (!r.startsWith(prefix)) {
             return false;
+        }
+        String payload = r.substring(prefix.length()).trim();
+        String[] tok = payload.split(Protocol.DELIMITER, -1);
+        if (tok.length < 4) {
+            return false;
+        }
+        String rateStr = tok[3];
+        for (int i = 4; i < tok.length; i++) {
+            rateStr += Protocol.DELIMITER + tok[i];
         }
         try {
-            target.setWins(Integer.parseInt(parts[1].trim()));
-            target.setLosses(Integer.parseInt(parts[2].trim()));
-            target.setMatchesPlayed(Integer.parseInt(parts[3].trim()));
-            target.setWinRate(Double.parseDouble(parts[4].trim()));
+            target.setWins(Integer.parseInt(tok[0].trim()));
+            target.setLosses(Integer.parseInt(tok[1].trim()));
+            target.setMatchesPlayed(Integer.parseInt(tok[2].trim()));
+            target.setWinRate(Double.parseDouble(rateStr.trim()));
             return true;
         } catch (NumberFormatException e) {
             return false;

@@ -9,8 +9,10 @@ import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
+import javafx.util.Callback;
 
 import java.util.List;
 
@@ -91,6 +93,21 @@ public class LeaderboardController extends BaseController {
                 new SimpleIntegerProperty(data.getValue().getMatchesPlayed()).asObject());
         WinRateColumn.setCellValueFactory(data ->
                 new SimpleDoubleProperty(data.getValue().getWinRate()).asObject());
+        WinRateColumn.setCellFactory(winRatePercentCellFactory());
+    }
+
+    private static Callback<TableColumn<LeaderboardEntry, Double>, TableCell<LeaderboardEntry, Double>> winRatePercentCellFactory() {
+        return col -> new TableCell<>() {
+            @Override
+            protected void updateItem(Double rate, boolean empty) {
+                super.updateItem(rate, empty);
+                if (empty || rate == null) {
+                    setText(null);
+                } else {
+                    setText(String.format("%.1f%%", rate * 100.0));
+                }
+            }
+        };
     }
 
     @Override

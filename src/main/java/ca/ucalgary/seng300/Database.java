@@ -190,8 +190,10 @@ public class Database {
             Player player = new Player();
             player.setUsername(doc.getString("username"));
             player.setPassword(doc.getString("password"));
-            player.setWins(   getIntSafe(doc, "wins"));
-            player.setLosses( getIntSafe(doc, "losses"));
+            player.setWins(getIntSafe(doc, "wins"));
+            player.setLosses(getIntSafe(doc, "losses"));
+            player.setMatchesPlayed(getIntSafe(doc, "matchesPlayed"));
+            player.setWinRate(doc.getDouble("winRate") != null ? doc.getDouble("winRate") : 0.0);
             leaderboard.add(player);
         }
 

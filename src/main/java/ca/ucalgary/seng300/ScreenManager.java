@@ -3,8 +3,9 @@ package ca.ucalgary.seng300;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.stage.Stage;
 import javafx.scene.control.Alert;
+import javafx.scene.control.ScrollPane;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 
@@ -43,8 +44,17 @@ public class ScreenManager {
             // Notify the controller it is now active so it can load fresh data
             controller.onNavigatedTo(data);
 
-            // Show the new screen on the window
-            primaryStage.setScene(new Scene(root));
+            ScrollPane scrollPane = new ScrollPane(root);
+            scrollPane.setFitToWidth(false);
+            scrollPane.setFitToHeight(false);
+            scrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+            scrollPane.setVbarPolicy(ScrollPane.ScrollBarPolicy.AS_NEEDED);
+            scrollPane.setPannable(true);
+            scrollPane.setStyle("-fx-background: #303030; -fx-background-color: #303030;");
+            scrollPane.setFocusTraversable(false);
+
+            Scene scene = new Scene(scrollPane);
+            primaryStage.setScene(scene);
             primaryStage.show();
 
         } catch (IOException e) {

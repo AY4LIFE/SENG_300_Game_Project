@@ -13,6 +13,9 @@ public class Protocol
     public static final String JOIN_QUEUE = "JOIN_QUEUE";
     public static final String LEAVE_QUEUE = "LEAVE_QUEUE";
     public static final String MATCH_FOUND = "MATCH_FOUND";
+
+    /** GAME_MOVE:lobbyId:payload — relayed to the other lobby member (Checkers: r1,c1,r2,c2,done Connect4: column). */
+    public static final String GAME_MOVE = "GAME_MOVE";
     public static final String QUEUE_UPDATE = "QUEUE_UPDATE";
     public static final String WAITING_LINE = "WAITING_LINE";
     public static final String ERROR = "ERROR";

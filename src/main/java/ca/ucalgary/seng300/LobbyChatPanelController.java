@@ -45,6 +45,21 @@ public class LobbyChatPanelController extends BaseController {
         this.lobbyId = lobbyId;
         displayedUpToIndex = 0;
         messagesBox.getChildren().clear();
+        ClientHandler ch = screenManager != null ? screenManager.getClientHandler() : null;
+        if (ch == null) {
+            return;
+        }
+        new Thread(() -> {
+            List<String> lines = ch.requestLobbyChatLines(lobbyId);
+            Platform.runLater(() -> {
+                applyLines(lines, false);
+                displayedUpToIndex = lines != null ? lines.size() : 0;
+                beginPolling();
+            });
+        }).start();
+    }
+
+    private void beginPolling() {
         pollTimeline = new Timeline(new KeyFrame(Duration.millis(750), e -> poll()));
         pollTimeline.setCycleCount(Timeline.INDEFINITE);
         pollTimeline.play();
@@ -86,11 +101,15 @@ public class LobbyChatPanelController extends BaseController {
         }
         new Thread(() -> {
             List<String> lines = ch.requestLobbyChatLines(lobbyId);
-            Platform.runLater(() -> applyLines(lines));
+            Platform.runLater(() -> applyLines(lines, true));
         }).start();
     }
 
-    private void applyLines(List<String> lines) {
+    /**
+     * @param allowForfeitNavigation when false (initial history), GAME_FORFEIT is shown but does not navigate away
+     *                                — avoids a feedback loop when re-opening the lobby after a forfeit.
+     */
+    private void applyLines(List<String> lines, boolean allowForfeitNavigation) {
         if (lines == null) {
             return;
         }
@@ -111,9 +130,12 @@ public class LobbyChatPanelController extends BaseController {
                     String winner = parts[1];
                     String loser = parts[2];
                     appendSystemLine("Match ended: " + loser + " forfeited. " + winner + " wins.");
-                    displayedUpToIndex = lines.size();
-                    onForfeitChatLine(winner, loser);
-                    return;
+                    if (allowForfeitNavigation) {
+                        displayedUpToIndex = lines.size();
+                        onForfeitChatLine(winner, loser);
+                        return;
+                    }
+                    continue;
                 }
             }
 

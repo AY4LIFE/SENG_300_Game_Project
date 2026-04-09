@@ -9,10 +9,11 @@ class LobbyTest {
 
     @BeforeEach
     void setUp() {
-        lobby = new Lobby(1, "TestLobby", "host", 4, false);
+        // Fixed: added required gameType argument to match 6-arg constructor
+        lobby = new Lobby(1, "TestLobby", "host", 4, false, "Chess");
     }
 
-    // getPlayerCount, getPlayers, getStatus, isStarted, isPrivate
+    // getPlayerCount, getPlayers, getStatus, isStarted, isPrivate, getGameType
     // Tests that a newly created lobby has the correct default values
     @Test
     void testInitialState() {
@@ -21,6 +22,7 @@ class LobbyTest {
         assertEquals(LobbyStatus.WAITING, lobby.getStatus());
         assertFalse(lobby.isStarted());
         assertFalse(lobby.isPrivate());
+        assertEquals("Chess", lobby.getGameType());
     }
 
     // addPlayer, getPlayerCount, getPlayers
@@ -34,7 +36,7 @@ class LobbyTest {
     }
 
     // addPlayer, getPlayerCount
-    // Tests that adding the same player twice to a full lobby fails
+    // Tests that adding the same player twice fails and count stays at 1
     @Test
     void testAddDuplicatePlayerReturnsFalse() {
         lobby.addPlayer("alice");
@@ -47,7 +49,8 @@ class LobbyTest {
     // Tests that adding a player to a full lobby fails
     @Test
     void testAddPlayerToFullLobbyReturnsFalse() {
-        lobby = new Lobby(1, "TestLobby", "host", 2, false);
+        // Fixed: added required gameType argument
+        lobby = new Lobby(1, "TestLobby", "host", 2, false, "Chess");
         lobby.addPlayer("alice");
         lobby.addPlayer("bob");
         boolean result = lobby.addPlayer("charlie");
@@ -67,12 +70,14 @@ class LobbyTest {
     // Tests that the lobby status changes to FULL when the last available slot is filled
     @Test
     void testAddPlayerStatusBecomesFullWhenFilled() {
-        lobby = new Lobby(1, "TestLobby", "host", 2, false);
+        // Fixed: added required gameType argument
+        lobby = new Lobby(1, "TestLobby", "host", 2, false, "Chess");
         lobby.addPlayer("alice");
         lobby.addPlayer("bob");
         assertEquals(LobbyStatus.FULL, lobby.getStatus());
         assertTrue(lobby.isFull());
     }
+
     // removePlayer, getPlayerCount, getPlayers
     // Tests that removing an existing player succeeds, decrements the count, and removes them from the list
     @Test
@@ -96,12 +101,24 @@ class LobbyTest {
     // Tests that the lobby status reverts to WAITING when a player leaves a full lobby
     @Test
     void testRemovePlayerStatusRevertsFromFull() {
-        lobby = new Lobby(1, "TestLobby", "host", 2, false);
+        // Fixed: added required gameType argument
+        lobby = new Lobby(1, "TestLobby", "host", 2, false, "Chess");
         lobby.addPlayer("alice");
         lobby.addPlayer("bob");
         lobby.removePlayer("bob");
         assertEquals(LobbyStatus.WAITING, lobby.getStatus());
         assertFalse(lobby.isFull());
+    }
+
+    // removePlayer, isStarted
+    // Tests that a player can be removed from a started lobby (no guard in removePlayer)
+    @Test
+    void testRemovePlayerFromStartedLobbySucceeds() {
+        lobby.addPlayer("alice");
+        lobby.setStarted(true);
+        boolean result = lobby.removePlayer("alice");
+        assertTrue(result);
+        assertEquals(0, lobby.getPlayerCount());
     }
 
     // setStarted, isStarted, getStatus
@@ -110,6 +127,18 @@ class LobbyTest {
     void testSetStartedTrueSetsInProgress() {
         lobby.setStarted(true);
         assertTrue(lobby.isStarted());
+        assertEquals(LobbyStatus.IN_PROGRESS, lobby.getStatus());
+    }
+
+    // setStarted, isStarted, getStatus
+    // Tests that setStarted(false) clears isStarted but does NOT reset status from IN_PROGRESS
+    // NOTE: this documents a known implementation gap — setStarted(false) does not restore status
+    @Test
+    void testSetStartedFalseDoesNotResetStatus() {
+        lobby.setStarted(true);
+        lobby.setStarted(false);
+        assertFalse(lobby.isStarted());
+        // Status remains IN_PROGRESS because setStarted(false) has no status reset logic
         assertEquals(LobbyStatus.IN_PROGRESS, lobby.getStatus());
     }
 

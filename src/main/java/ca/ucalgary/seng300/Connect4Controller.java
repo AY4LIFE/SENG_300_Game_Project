@@ -3,28 +3,89 @@ package ca.ucalgary.seng300;
 import ca.ucalgary.seng300.Games.Connect4;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
+import java.io.IOException;
+import java.util.Optional;
+
 public class Connect4Controller extends BaseController {
 
-    @FXML private Label turnLabel;
-    @FXML private GridPane boardGrid;
-    @FXML private HBox columnButtonsBox;
-    @FXML private Button backButton;
+    @FXML
+    private BorderPane gameBorderPane;
+    @FXML
+    private Label turnLabel;
+    @FXML
+    private GridPane boardGrid;
+    @FXML
+    private HBox columnButtonsBox;
+    @FXML
+    private Button backButton;
+    @FXML
+    private VBox gameChatHost;
+
+    private LobbyChatPanelController gameChatController;
+    private int lobbyId = -1;
 
     private Connect4 game;
     private Circle[][] circles;
 
+    @FXML
+    @Override
+    public void initialize() {
+        super.initialize();
+        if (gameChatHost != null) {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/lobbyChatCompact.fxml"));
+                Parent chatRoot = loader.load();
+                gameChatController = loader.getController();
+                gameChatHost.getChildren().add(chatRoot);
+            } catch (IOException e) {
+                System.err.println("Failed to load game chat: " + e.getMessage());
+            }
+        }
+    }
+
     @Override
     public void onNavigatedTo(Object data) {
+        lobbyId = -1;
+        if (gameChatController != null) {
+            gameChatController.stop();
+        }
+        if (gameChatHost != null) {
+            gameChatHost.setVisible(false);
+        }
+
         Player playerTwo = new Player();
-        playerTwo.setUsername("Player 2");
+        if (data instanceof GameLaunchData g) {
+            lobbyId = g.lobbyId;
+            playerTwo.setUsername(g.opponentUsername);
+            if (backButton != null) {
+                backButton.setText("Forfeit");
+            }
+            if (gameChatHost != null) {
+                gameChatHost.setVisible(true);
+                if (gameChatController != null && screenManager != null) {
+                    gameChatController.attach(screenManager, screenManager.getCurrentPlayer(), lobbyId);
+                }
+            }
+        } else {
+            playerTwo.setUsername("Player 2");
+            if (backButton != null) {
+                backButton.setText("← Back");
+            }
+        }
+
         game = new Connect4(0, player, playerTwo);
         game.startGame();
         buildBoard();
@@ -60,8 +121,12 @@ public class Connect4Controller extends BaseController {
     }
 
     private void handleColumnClick(int col) {
-        if (game.isGameOver()) return;
-        if (!game.applyMove(col)) return;
+        if (game.isGameOver()) {
+            return;
+        }
+        if (!game.applyMove(col)) {
+            return;
+        }
 
         refreshBoard();
 
@@ -104,6 +169,9 @@ public class Connect4Controller extends BaseController {
     }
 
     private void showResult(String message) {
+        if (gameChatController != null) {
+            gameChatController.stop();
+        }
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Game Over");
         alert.setHeaderText(null);
@@ -114,6 +182,36 @@ public class Connect4Controller extends BaseController {
 
     @FXML
     void backButtonPressed(ActionEvent event) {
-        screenManager.switchTo("Homepage");
+        if (lobbyId >= 0 && screenManager != null && screenManager.getClientHandler() != null) {
+            Alert confirm = new Alert(Alert.AlertType.CONFIRMATION);
+            confirm.setTitle("Forfeit");
+            confirm.setHeaderText(null);
+            confirm.setContentText("Forfeit this match? Your opponent will get the win.");
+            Optional<ButtonType> r = confirm.showAndWait();
+            if (r.isEmpty() || r.get() != ButtonType.OK) {
+                return;
+            }
+            if (gameChatController != null) {
+                gameChatController.stop();
+            }
+            ClientHandler ch = screenManager.getClientHandler();
+            Player p = screenManager.getCurrentPlayer();
+            final int lid = lobbyId;
+            new Thread(() -> {
+                boolean ok = ch.sendForfeitGame(lid);
+                if (ok && p != null) {
+                    ch.syncPlayerStats(p);
+                }
+                javafx.application.Platform.runLater(() -> {
+                    if (ok) {
+                        screenManager.switchTo("MatchmakingRoom", Integer.valueOf(lid));
+                    } else {
+                        screenManager.showErrorAlert("Forfeit", "Could not forfeit (try again).");
+                    }
+                });
+            }).start();
+        } else {
+            screenManager.switchTo("Homepage");
+        }
     }
 }

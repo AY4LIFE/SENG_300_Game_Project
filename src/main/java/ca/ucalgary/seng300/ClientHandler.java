@@ -447,6 +447,18 @@ public class ClientHandler implements Runnable {
             case Protocol.KICK_PLAYER:
                 handleKickPlayer(parts);
                 break;
+            case Protocol.SEND_LOBBY_CHAT:
+                handleSendLobbyChat(message);
+                break;
+            case Protocol.GET_LOBBY_CHAT:
+                handleGetLobbyChat(message);
+                break;
+            case Protocol.FORFEIT_GAME:
+                handleForfeitGame(message);
+                break;
+            case Protocol.GET_PLAYER_STATS:
+                handleGetPlayerStats();
+                break;
             default:
                 sendMessage(Protocol.ERROR + ":Unknown command: " + command);
         }
@@ -684,6 +696,7 @@ public class ClientHandler implements Runnable {
         Lobby lobby = server.getLobbyManager().createPrivateLobby(lobbyName, player.getUsername(), maxPlayers, gameType);
 
         if (lobby != null) {
+            server.printLobbyCreated(lobby);
             sendMessage(Protocol.SUCCESS + Protocol.DELIMITER + "Lobby created:" + lobby.getLobbyID());
             server.lobbyUpdate();
         } else {
@@ -764,6 +777,204 @@ public class ClientHandler implements Runnable {
             server.lobbyUpdate();
         } else {
             sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Could not kick player");
+        }
+    }
+
+    /**
+     * SEND_LOBBY_CHAT:lobbyId:message
+     */
+    private void handleSendLobbyChat(String message) {
+        if (player == null) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not logged in");
+            return;
+        }
+        String[] p = message.split(Protocol.DELIMITER, 3);
+        if (p.length < 3) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Invalid chat message");
+            return;
+        }
+        int lobbyId;
+        try {
+            lobbyId = Integer.parseInt(p[1].trim());
+        } catch (NumberFormatException e) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Invalid lobby ID");
+            return;
+        }
+        String chatText = p[2].trim();
+        if (chatText.isEmpty()) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Empty message");
+            return;
+        }
+        Lobby lobby = server.getLobbyManager().getLobby(lobbyId);
+        if (lobby == null || !lobby.getPlayers().contains(player.getUsername())) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not in this lobby");
+            return;
+        }
+        server.appendLobbyChatLine(lobbyId, player.getUsername(), chatText);
+        sendMessage(Protocol.SUCCESS + Protocol.DELIMITER + "Chat sent");
+    }
+
+    /**
+     * GET_LOBBY_CHAT:lobbyId
+     */
+    private void handleGetLobbyChat(String message) {
+        if (player == null) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not logged in");
+            return;
+        }
+        String[] p = message.split(Protocol.DELIMITER, 2);
+        if (p.length < 2) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Invalid request");
+            return;
+        }
+        int lobbyId;
+        try {
+            lobbyId = Integer.parseInt(p[1].trim());
+        } catch (NumberFormatException e) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Invalid lobby ID");
+            return;
+        }
+        Lobby lobby = server.getLobbyManager().getLobby(lobbyId);
+        if (lobby == null || !lobby.getPlayers().contains(player.getUsername())) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not in this lobby");
+            return;
+        }
+        String payload = server.getLobbyChatPayload(lobbyId);
+        sendMessage(Protocol.LOBBY_CHAT_DATA + Protocol.DELIMITER + payload);
+    }
+
+    /**
+     * FORFEIT_GAME:lobbyId — 2-player: other player wins; updates MongoDB stats; lobby returns to waiting.
+     */
+    private void handleForfeitGame(String message) {
+        if (player == null) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not logged in");
+            return;
+        }
+        String[] p = message.split(Protocol.DELIMITER, 2);
+        if (p.length < 2) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Invalid request");
+            return;
+        }
+        int lobbyId;
+        try {
+            lobbyId = Integer.parseInt(p[1].trim());
+        } catch (NumberFormatException e) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Invalid lobby ID");
+            return;
+        }
+        Lobby lobby = server.getLobbyManager().getLobby(lobbyId);
+        if (lobby == null) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Lobby not found");
+            return;
+        }
+        if (!lobby.getPlayers().contains(player.getUsername())) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not in this lobby");
+            return;
+        }
+        if (!lobby.isStarted()) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "No active game in this lobby");
+            return;
+        }
+        String forfeiter = player.getUsername();
+        String winner = null;
+        for (String u : lobby.getPlayers()) {
+            if (!u.equals(forfeiter)) {
+                winner = u;
+                break;
+            }
+        }
+        if (winner == null) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "No opponent to award win");
+            return;
+        }
+        database.updateUserStats(forfeiter, false);
+        database.updateUserStats(winner, true);
+        lobby.setStarted(false);
+        server.appendLobbyChatLine(lobbyId, "__SYSTEM__", "GAME_FORFEIT;" + winner + ";" + forfeiter);
+        sendMessage(Protocol.SUCCESS + Protocol.DELIMITER + "Forfeited");
+        server.lobbyUpdate();
+    }
+
+    private void handleGetPlayerStats() {
+        if (player == null) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not logged in");
+            return;
+        }
+        Player p = database.getUserData(player.getUsername());
+        if (p == null) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "User not found");
+            return;
+        }
+        sendMessage(Protocol.PLAYER_STATS_DATA + Protocol.DELIMITER + p.getWins() + Protocol.DELIMITER
+                + p.getLosses() + Protocol.DELIMITER + p.getMatchesPlayed() + Protocol.DELIMITER + p.getWinRate());
+    }
+
+    /**
+     * Sends a lobby chat line (must be a lobby member).
+     */
+    public boolean sendLobbyChatMessage(int lobbyId, String text) {
+        if (!isConnected || text == null || text.trim().isEmpty()) {
+            return false;
+        }
+        String safe = text.trim().replace(Protocol.DELIMITER, " ");
+        sendMessage(Protocol.SEND_LOBBY_CHAT + Protocol.DELIMITER + lobbyId + Protocol.DELIMITER + safe);
+        String r = receiveReplyLine();
+        return r != null && r.startsWith(Protocol.SUCCESS);
+    }
+
+    /**
+     * Returns chat lines as {@code username|message}; empty if none or error.
+     */
+    public java.util.List<String> requestLobbyChatLines(int lobbyId) {
+        if (!isConnected) {
+            return java.util.Collections.emptyList();
+        }
+        sendMessage(Protocol.GET_LOBBY_CHAT + Protocol.DELIMITER + lobbyId);
+        String r = receiveReplyLine();
+        if (r == null || !r.startsWith(Protocol.LOBBY_CHAT_DATA + Protocol.DELIMITER)) {
+            return java.util.Collections.emptyList();
+        }
+        String payload = r.substring((Protocol.LOBBY_CHAT_DATA + Protocol.DELIMITER).length());
+        if (payload.isEmpty()) {
+            return java.util.Collections.emptyList();
+        }
+        return java.util.Arrays.asList(payload.split("~"));
+    }
+
+    public boolean sendForfeitGame(int lobbyId) {
+        if (!isConnected) {
+            return false;
+        }
+        sendMessage(Protocol.FORFEIT_GAME + Protocol.DELIMITER + lobbyId);
+        String resp = receiveReplyLine();
+        return resp != null && resp.startsWith(Protocol.SUCCESS);
+    }
+
+    /**
+     * Refreshes {@code target} from the database (wins, losses, matches, win rate).
+     */
+    public boolean syncPlayerStats(Player target) {
+        if (target == null || !isConnected) {
+            return false;
+        }
+        sendMessage(Protocol.GET_PLAYER_STATS);
+        String r = receiveReplyLine();
+        if (r == null || !r.startsWith(Protocol.PLAYER_STATS_DATA)) {
+            return false;
+        }
+        String[] parts = r.split(Protocol.DELIMITER, 5);
+        if (parts.length < 5) {
+            return false;
+        }
+        try {
+            target.setWins(Integer.parseInt(parts[1].trim()));
+            target.setLosses(Integer.parseInt(parts[2].trim()));
+            target.setMatchesPlayed(Integer.parseInt(parts[3].trim()));
+            target.setWinRate(Double.parseDouble(parts[4].trim()));
+            return true;
+        } catch (NumberFormatException e) {
+            return false;
         }
     }
 

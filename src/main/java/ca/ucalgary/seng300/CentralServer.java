@@ -4,6 +4,8 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
 
 public class CentralServer {
@@ -16,6 +18,50 @@ public class CentralServer {
     private List<ClientHandler> connectedClients = new ArrayList<>();
     private MatchmakingQueue matchmakingQueue;
     private TurnManager turnManager;
+
+    /** Per-lobby chat lines: each element {@code username|message} (message may not contain {@code |} or {@code ~}). */
+    private final ConcurrentHashMap<Integer, CopyOnWriteArrayList<String>> lobbyChatLogs = new ConcurrentHashMap<>();
+
+    public void appendLobbyChatLine(int lobbyId, String username, String message) {
+        String safeUser = username.replace("|", ".").replace("~", " ");
+        String safeMsg = message.replace("|", "/").replace("~", " ");
+        String line = safeUser + "|" + safeMsg;
+        CopyOnWriteArrayList<String> list = lobbyChatLogs.computeIfAbsent(lobbyId, k -> new CopyOnWriteArrayList<>());
+        list.add(line);
+        while (list.size() > 200) {
+            list.remove(0);
+        }
+    }
+
+    public String getLobbyChatPayload(int lobbyId) {
+        CopyOnWriteArrayList<String> list = lobbyChatLogs.get(lobbyId);
+        if (list == null || list.isEmpty()) {
+            return "";
+        }
+        return String.join("~", list);
+    }
+
+    public void clearLobbyChat(int lobbyId) {
+        lobbyChatLogs.remove(lobbyId);
+    }
+
+    /**
+     * Formatted console output when a new lobby is created (host machine / terminal).
+     */
+    public void printLobbyCreated(Lobby lobby) {
+        if (lobby == null) {
+            return;
+        }
+        System.out.println();
+        System.out.println("╔══════════════════════════════════════════════════════════════════");
+        System.out.println("║ NEW LOBBY   id=" + lobby.getLobbyID() + "   \"" + lobby.getLobbyName() + "\"");
+        System.out.println("║ Host: " + lobby.getHostUsername()
+                + "   Game: " + lobby.getGameType()
+                + "   Max players: " + lobby.getMaxPlayers());
+        System.out.println("║ Players in lobby: " + lobby.getPlayerCount() + " / " + lobby.getMaxPlayers());
+        System.out.println("╚══════════════════════════════════════════════════════════════════");
+        System.out.println();
+    }
 
 
     /**

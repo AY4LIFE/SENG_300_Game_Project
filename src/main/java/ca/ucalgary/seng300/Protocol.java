@@ -35,5 +35,18 @@ public class Protocol
     /** Host-only: marks lobby as started (min 2 players). */
     public static final String START_GAME = "START_GAME";
 
+    /** SEND_LOBBY_CHAT:lobbyId:message */
+    public static final String SEND_LOBBY_CHAT = "SEND_LOBBY_CHAT";
+    /** GET_LOBBY_CHAT:lobbyId — response LOBBY_CHAT_DATA:line1~line2~... (each line username|text) */
+    public static final String GET_LOBBY_CHAT = "GET_LOBBY_CHAT";
+    public static final String LOBBY_CHAT_DATA = "LOBBY_CHAT_DATA";
+
+    /** FORFEIT_GAME:lobbyId — ends match, opponent wins, updates DB stats, lobby returns to waiting. */
+    public static final String FORFEIT_GAME = "FORFEIT_GAME";
+
+    /** Logged-in user stats refresh. */
+    public static final String GET_PLAYER_STATS = "GET_PLAYER_STATS";
+    public static final String PLAYER_STATS_DATA = "PLAYER_STATS_DATA";
+
 
 }

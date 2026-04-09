@@ -139,6 +139,7 @@
             <Label fx:id="inLobbyTitleLabel" style="-fx-font-size: 22; -fx-font-family: &quot;Comic Sans MS&quot;; -fx-text-fill: #ff7aa8; -fx-font-weight: bold;" text="Lobby" wrapText="true" />
             <Label fx:id="inLobbyMetaLabel" style="-fx-font-size: 13; -fx-font-family: &quot;Comic Sans MS&quot;; -fx-text-fill: #dddddd;" text="" wrapText="true" />
             <VBox fx:id="lobbyMembersBox" alignment="CENTER_LEFT" maxWidth="380.0" spacing="8.0" />
+            <VBox fx:id="lobbyChatHost" maxWidth="400.0" spacing="4.0" />
             <HBox alignment="CENTER" spacing="12.0">
                <children>
                   <Button fx:id="startGameButton" mnemonicParsing="false" onAction="#startGamePressed" prefHeight="38.0" prefWidth="130.0" style="-fx-background-color: #66bb6a; -fx-text-fill: white; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Start game" visible="false" />

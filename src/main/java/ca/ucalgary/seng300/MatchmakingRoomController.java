@@ -5,6 +5,8 @@ import javafx.animation.Timeline;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
@@ -19,6 +21,8 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.util.Duration;
+
+import java.io.IOException;
 
 public class MatchmakingRoomController extends BaseController {
 
@@ -82,6 +86,11 @@ public class MatchmakingRoomController extends BaseController {
     @FXML
     private Button createLobbyButton;
 
+    @FXML
+    private VBox lobbyChatHost;
+
+    private LobbyChatPanelController lobbyRoomChatController;
+
     private Timeline lobbyPollTimeline;
     private int activeLobbyId = -1;
 
@@ -91,6 +100,16 @@ public class MatchmakingRoomController extends BaseController {
         if (createGameTypeCombo != null) {
             createGameTypeCombo.getItems().setAll("Checkers", "Connect4");
             createGameTypeCombo.getSelectionModel().selectFirst();
+        }
+        if (lobbyChatHost != null) {
+            try {
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/lobbyChatCompact.fxml"));
+                Parent chatRoot = loader.load();
+                lobbyRoomChatController = loader.getController();
+                lobbyChatHost.getChildren().add(chatRoot);
+            } catch (IOException e) {
+                System.err.println("Failed to load lobby chat: " + e.getMessage());
+            }
         }
     }
 
@@ -245,12 +264,18 @@ public class MatchmakingRoomController extends BaseController {
                     return;
                 }
                 applyLobbyDetailsToUi(d);
+                if (lobbyRoomChatController != null && screenManager != null) {
+                    lobbyRoomChatController.attach(screenManager, screenManager.getCurrentPlayer(), lobbyId);
+                }
                 startLobbyPolling();
             });
         }).start();
     }
 
     private void hideLobbyOverlayUi() {
+        if (lobbyRoomChatController != null) {
+            lobbyRoomChatController.stop();
+        }
         dimOverlay.setVisible(false);
         lobbyRoomCard.setVisible(false);
         mainBorderPane.setOpacity(1.0);
@@ -297,10 +322,20 @@ public class MatchmakingRoomController extends BaseController {
         stopLobbyPolling();
         hideLobbyOverlayUi();
         activeLobbyId = -1;
+        Player me = screenManager.getCurrentPlayer();
+        String myName = me != null ? me.getUsername() : "";
+        String opponent = "Opponent";
+        for (String m : d.members) {
+            if (!m.equals(myName)) {
+                opponent = m;
+                break;
+            }
+        }
+        GameLaunchData launch = new GameLaunchData(d.lobbyId, d.gameType, opponent);
         if (d.gameType != null && d.gameType.equalsIgnoreCase("Connect4")) {
-            screenManager.switchTo("Connect4");
+            screenManager.switchTo("Connect4", launch);
         } else {
-            screenManager.switchTo("Checkers");
+            screenManager.switchTo("Checkers", launch);
         }
     }
 
@@ -327,7 +362,7 @@ public class MatchmakingRoomController extends BaseController {
             nameLbl.setFont(Font.font("Comic Sans MS", 16));
             row.getChildren().add(nameLbl);
 
-            if (host && !member.equals(myName) && !member.equals(d.hostUsername) && ch != null) {
+            if (host && !member.equals(d.hostUsername) && ch != null) {
                 Button kick = new Button("Kick");
                 kick.setFont(Font.font("Comic Sans MS", 12));
                 kick.setStyle("-fx-background-color: #c62828; -fx-text-fill: white;");
@@ -454,6 +489,11 @@ public class MatchmakingRoomController extends BaseController {
         if (clientHandler != null) {
             String ip = clientHandler.getServerIP();
             serverIPLabel.setText("Connected to game server: " + (ip.isEmpty() ? "unavailable" : ip));
+        }
+        if (data instanceof Integer) {
+            refreshLists();
+            showLobbyOverlay((Integer) data);
+            return;
         }
         refreshLists();
     }

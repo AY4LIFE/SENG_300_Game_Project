@@ -6,6 +6,15 @@ import javafx.scene.control.Button;
 
 public class HomepageController extends BaseController {
 
+    @Override
+    public void onNavigatedTo(Object data) {
+        ClientHandler ch = screenManager != null ? screenManager.getClientHandler() : null;
+        Player p = screenManager != null ? screenManager.getCurrentPlayer() : null;
+        if (ch != null && p != null) {
+            new Thread(() -> ch.syncPlayerStats(p)).start();
+        }
+    }
+
     @FXML
     private Button CheckersButton;
 

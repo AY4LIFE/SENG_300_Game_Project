@@ -39,7 +39,7 @@ public class UserAuthenticate {
         clientHandler.sendMessage("LOGIN:" + username + ":" + password);
 
         // Wait for server response
-        String response = clientHandler.receiveMessage();
+        String response = clientHandler.receiveReplyLine();
 
         if (response == null) {
             System.out.println("[Auth] No response from server.");
@@ -79,7 +79,7 @@ public class UserAuthenticate {
         clientHandler.sendMessage("REGISTER:" + username + ":" + password);
 
         // Wait for server response
-        String response = clientHandler.receiveMessage();
+        String response = clientHandler.receiveReplyLine();
 
         if (response == null) {
             System.out.println("[Auth] No response from server.");

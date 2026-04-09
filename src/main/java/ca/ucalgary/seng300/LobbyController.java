@@ -6,7 +6,7 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextField;
 
-public class LobbyController extends BaseController{
+public class LobbyController extends BaseController {
     @FXML
     private Button HomeButton;
 
@@ -38,10 +38,58 @@ public class LobbyController extends BaseController{
 
     @FXML
     void HostButtonPressed(ActionEvent event) {
-        screenManager.switchTo("hostView");
-    }
+        HostButton.setDisable(true);
+        new Thread(() -> {
+            try {
+                EmbeddedServer.ensureStarted();
+                ClientHandler h = new ClientHandler();
+                if (!h.connectServer("127.0.0.1", Protocol.SERVER_PORT)) {
+                    Platform.runLater(() -> {
+                        HostButton.setDisable(false);
+                        screenManager.showErrorAlert("Host failed", "Could not connect to the local game server.");
+                    });
+                    return;
+                }
 
-    private static final int SERVER_PORT = 12345;
+                Player cp = screenManager.getCurrentPlayer();
+                Player loggedIn = null;
+                if (cp != null) {
+                    UserAuthenticate auth = new UserAuthenticate(h);
+                    loggedIn = auth.loginAccount(cp.getUsername(), cp.getPassword());
+                    if (loggedIn == null) {
+                        h.disconnect();
+                        Platform.runLater(() -> {
+                            HostButton.setDisable(false);
+                            screenManager.showErrorAlert("Host failed",
+                                    "Could not log in on the local server. Use an account that exists on this machine's game database.");
+                        });
+                        return;
+                    }
+                }
+
+                final Player loggedForUi = loggedIn;
+                final ClientHandler handler = h;
+                Platform.runLater(() -> {
+                    HostButton.setDisable(false);
+                    ClientHandler previous = screenManager.getClientHandler();
+                    if (previous != null) {
+                        previous.disconnect();
+                    }
+                    screenManager.setClientHandler(handler);
+                    if (loggedForUi != null) {
+                        screenManager.setCurrentPlayer(loggedForUi);
+                    }
+                    screenManager.switchTo("hostView");
+                });
+            } catch (Exception e) {
+                Platform.runLater(() -> {
+                    HostButton.setDisable(false);
+                    screenManager.showErrorAlert("Host failed",
+                            e.getMessage() != null ? e.getMessage() : "Could not start LAN server.");
+                });
+            }
+        }).start();
+    }
 
     @FXML
     void JoinButtonPressed(ActionEvent event) {
@@ -55,7 +103,7 @@ public class LobbyController extends BaseController{
 
         new Thread(() -> {
             ClientHandler newHandler = new ClientHandler();
-            boolean connected = newHandler.connectServer(ip, SERVER_PORT);
+            boolean connected = newHandler.connectServer(ip, Protocol.SERVER_PORT);
 
             if (!connected) {
                 Platform.runLater(() -> {

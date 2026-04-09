@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox prefHeight="720.0" prefWidth="780.0" style="-fx-background-color: #303030;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.CheckersController">
+   <children>
+      <BorderPane fx:id="gameBorderPane" prefHeight="520.0" prefWidth="780.0" VBox.vgrow="ALWAYS">
+   <top>
+      <HBox alignment="CENTER_LEFT" prefHeight="60.0" spacing="20.0" style="-fx-background-color: #1a1a1a; -fx-padding: 10 20 10 20;" BorderPane.alignment="CENTER">
+         <children>
+            <Button fx:id="backButton" mnemonicParsing="false" onAction="#backButtonPressed" style="-fx-background-color: #ff7aa8; -fx-text-fill: white; -fx-font-family: 'Comic Sans MS'; -fx-background-radius: 6;" text="← Back" />
+            <Label fx:id="turnLabel" style="-fx-text-fill: white; -fx-font-size: 18; -fx-font-family: 'Comic Sans MS';" text="Player's turn" HBox.hgrow="ALWAYS">
+               <font><Font name="Comic Sans MS" size="18.0" /></font>
+            </Label>
+            <Label fx:id="statusLabel" style="-fx-text-fill: #ff7aa8; -fx-font-size: 13; -fx-font-family: 'Comic Sans MS';" text="" />
+         </children>
+      </HBox>
+   </top>
+   <center>
+      <VBox alignment="CENTER" spacing="10.0" style="-fx-background-color: #303030; -fx-padding: 20;" BorderPane.alignment="CENTER">
+         <children>
+            <Label style="-fx-text-fill: #ff7aa8; -fx-font-size: 28; -fx-font-family: 'Comic Sans MS'; -fx-font-weight: bold;" text="Checkers">
+               <font><Font name="Comic Sans MS Bold" size="28.0" /></font>
+            </Label>
+            <GridPane fx:id="boardGrid" alignment="CENTER" />
+         </children>
+      </VBox>
+   </center>
+      </BorderPane>
+      <VBox fx:id="gameChatHost" maxHeight="200.0" minHeight="140.0" prefHeight="170.0" prefWidth="780.0" />
+   </children>
+</VBox>

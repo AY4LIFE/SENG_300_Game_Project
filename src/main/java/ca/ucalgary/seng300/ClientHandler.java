@@ -7,6 +7,7 @@ import java.io.PrintWriter;
 import java.util.List;
 import java.util.Queue;
 import java.util.LinkedList;
+import java.util.function.Consumer;
 
 public class ClientHandler implements Runnable {
 
@@ -20,6 +21,10 @@ public class ClientHandler implements Runnable {
     private Queue<String> inQueue;
     private Database database;
     private Player player;
+
+    private volatile boolean isListening = false;
+    private volatile Consumer<String> messageCallback = null;
+    private Thread listenerThread = null;
 
     /**
      * Server-side constructor: called by CentralServer when a client connects.
@@ -77,6 +82,38 @@ public class ClientHandler implements Runnable {
         } catch (IOException e) {
             e.printStackTrace();
         }
+    }
+
+    public String getServerIP() {
+        if (socket != null && !socket.isClosed()) {
+            return socket.getInetAddress().getHostAddress();
+        }
+        return "";
+    }
+
+    public void startListening(Consumer<String> callback) {
+        messageCallback = callback;
+        if (listenerThread != null && listenerThread.isAlive()) return;
+        isListening = true;
+        listenerThread = new Thread(() -> {
+            while (isListening && isConnected) {
+                try {
+                    String message = inputStream.readLine();
+                    if (message == null) { isListening = false; break; }
+                    Consumer<String> cb = messageCallback;
+                    if (!message.isEmpty() && cb != null) cb.accept(message);
+                } catch (IOException e) {
+                    if (isListening) e.printStackTrace();
+                    break;
+                }
+            }
+        });
+        listenerThread.setDaemon(true);
+        listenerThread.start();
+    }
+
+    public void stopListening() {
+        messageCallback = null;
     }
 
     /**
@@ -255,6 +292,19 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    public java.util.List<String[]> requestQueueList() {
+        if (!isConnected) return null;
+        sendMessage(Protocol.GET_QUEUE_LIST);
+        String response = receiveMessage();
+        if (response == null || !response.startsWith(Protocol.QUEUE_LIST_DATA)) return null;
+        java.util.List<String[]> entries = new java.util.ArrayList<>();
+        String[] parts = response.split(Protocol.DELIMITER);
+        for (int i = 1; i < parts.length; i++) {
+            entries.add(parts[i].split(",", 3));
+        }
+        return entries;
+    }
+
     public java.util.List<String[]> requestLobbyList() {
         System.out.println("[DEBUG] requestLobbyList called, isConnected: " + isConnected);
         if (!isConnected) return null;
@@ -296,8 +346,14 @@ public class ClientHandler implements Runnable {
             case Protocol.GET_LOBBY_LIST:
                 handleGetLobbyList();
                 break;
+            case Protocol.GET_QUEUE_LIST:
+                handleGetQueueList();
+                break;
             case Protocol.JOIN_QUEUE:
-                handleJoinQueue();
+                handleJoinQueue(parts);
+                break;
+            case Protocol.GAME_MOVE:
+                handleGameMove(parts);
                 break;
             case Protocol.LEAVE_QUEUE:
                 handleLeaveQueue();
@@ -333,6 +389,13 @@ public class ClientHandler implements Runnable {
         String password = parts[2];
 
         if (database.authenticateUser(username, password)) {
+            // Deregister any existing connection for this username so MATCH_FOUND reaches the new handler
+            for (ClientHandler existing : server.getConnectedClients()) {
+                if (existing != this && existing.getPlayer() != null &&
+                        existing.getPlayer().getUsername().equals(username)) {
+                    existing.player = null;
+                }
+            }
             this.player = database.getUserData(username);
             if (player != null) {
                 sendMessage("LOGIN_SUCCESS:" + username + ":"
@@ -388,6 +451,19 @@ public class ClientHandler implements Runnable {
     }
 
     /*
+     * Handles a GET_QUEUE_LIST request.
+     * Response format: QUEUE_LIST_DATA:username,wins,gameType:username,wins,gameType:...
+     */
+    private void handleGetQueueList() {
+        java.util.List<String[]> entries = server.getMatchmakingQueue().getQueueEntries();
+        StringBuilder sb = new StringBuilder(Protocol.QUEUE_LIST_DATA);
+        for (String[] entry : entries) {
+            sb.append(Protocol.DELIMITER).append(entry[0]).append(",").append(entry[1]).append(",").append(entry[2]);
+        }
+        sendMessage(sb.toString());
+    }
+
+    /*
     * Handles a GET_LOBBY_LIST request.
     * Response format: LOBBY_LIST_DATA|lobbyID,username,wins,gameType|...
     */
@@ -405,17 +481,40 @@ public class ClientHandler implements Runnable {
         sendMessage(sb.toString());
     }
 
-    private void handleJoinQueue() {
+    private void handleJoinQueue(String[] parts) {
         if (player == null) {
             sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not logged in");
             return;
         }
-        boolean added = server.getMatchmakingQueue().addToQueue(player);
+        String gameType = (parts.length > 1) ? parts[1] : "default";
+        boolean added = server.getMatchmakingQueue().addToQueue(player, gameType);
         if (added) {
             sendMessage(Protocol.SUCCESS + Protocol.DELIMITER + "Joined queue");
             server.processMatchmakingQueue();
         } else {
             sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Already in queue");
+        }
+    }
+
+    private void handleGameMove(String[] parts) {
+        if (player == null || parts.length < 3) return;
+        int lobbyID;
+        try {
+            lobbyID = Integer.parseInt(parts[1]);
+        } catch (NumberFormatException e) {
+            return;
+        }
+        String moveData = parts[2];
+        Lobby lobby = server.getLobbyManager().getLobby(lobbyID);
+        if (lobby == null) return;
+        for (String username : lobby.getPlayers()) {
+            if (!username.equals(player.getUsername())) {
+                ClientHandler opponent = server.getHandlerForPlayer(username);
+                if (opponent != null) {
+                    opponent.sendMessage(Protocol.GAME_MOVE + Protocol.DELIMITER + lobbyID + Protocol.DELIMITER + moveData);
+                }
+                break;
+            }
         }
     }
 

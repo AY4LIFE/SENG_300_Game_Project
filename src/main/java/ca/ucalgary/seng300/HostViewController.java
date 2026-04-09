@@ -4,10 +4,12 @@ import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.GridPane;
+import javafx.application.Platform;
 import java.util.List;
 
 
 public class HostViewController extends BaseController {
+    private static final String SERVER_IP = "155.248.221.156";
     @FXML
     private GridPane checkersGridPane;
 
@@ -51,30 +53,39 @@ public class HostViewController extends BaseController {
 
     @Override
     public void onNavigatedTo(Object data) {
-        if(screenManager == null) return;
+        if (screenManager == null) return;
         ClientHandler clientHandler = screenManager.getClientHandler();
+
+        String ip = (clientHandler != null) ? clientHandler.getServerIP() : "";
+        hostServerIP.setText("SERVER IP ADDRESS: " + (ip.isEmpty() ? SERVER_IP : ip));
+
         if (clientHandler == null) return;
 
-        java.util.List<String[]> entries = clientHandler.requestLobbyList();
-        if (entries == null) return;
+        new Thread(() -> {
+            java.util.List<String[]> entries = clientHandler.requestLobbyList();
 
-        java.util.List<Player> checkerPlayers = new java.util.ArrayList<>();
-        java.util.List<Player> connect4Players = new java.util.ArrayList<>();
+            Platform.runLater(() -> {
+                if (entries == null) return;
 
-        for (String[] entry : entries){
-            if(entry.length < 4) continue;
-            Player p = new Player();
-            p.setUsername(entry[1]);
-            p.setWins(Integer.parseInt(entry[2]));
-            if (entry[3].equalsIgnoreCase("Checkers")){
-                checkerPlayers.add(p);
-            } else if (entry[3].equalsIgnoreCase("Connect4")){
-                connect4Players.add(p);
-            }
-        }
+                java.util.List<Player> checkerPlayers = new java.util.ArrayList<>();
+                java.util.List<Player> connect4Players = new java.util.ArrayList<>();
 
-        updateLobby(checkersGridPane, checkerPlayers);
-        updateLobby(connect4GridPane, connect4Players);
+                for (String[] entry : entries) {
+                    if (entry.length < 4) continue;
+                    Player p = new Player();
+                    p.setUsername(entry[1]);
+                    p.setWins(Integer.parseInt(entry[2]));
+                    if (entry[3].equalsIgnoreCase("Checkers")) {
+                        checkerPlayers.add(p);
+                    } else if (entry[3].equalsIgnoreCase("Connect4")) {
+                        connect4Players.add(p);
+                    }
+                }
+
+                updateLobby(checkersGridPane, checkerPlayers);
+                updateLobby(connect4GridPane, connect4Players);
+            });
+        }).start();
     }
 
 

@@ -53,7 +53,7 @@ public class LobbyHandler {
         if (currentLobby == null){
             return;
         }
-        String message = Protocol.LEAVE_LOBBY + currentLobby.getLobbyID();
+        String message = Protocol.LEAVE_LOBBY + Protocol.DELIMITER + currentLobby.getLobbyID();
         clientHandler.sendMessage(message);
     }
 

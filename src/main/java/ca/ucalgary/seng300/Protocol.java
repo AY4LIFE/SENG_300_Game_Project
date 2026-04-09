@@ -2,6 +2,9 @@ package ca.ucalgary.seng300;
 
 public class Protocol
 {
+    /** TCP port the game server listens on (must match CentralServer). */
+    public static final int SERVER_PORT = 12345;
+
     public static final String LOGIN = "LOGIN";
     public static final String REGISTER = "REGISTER";
     public static final String CREATE_LOBBY = "CREATE_LOBBY";
@@ -23,6 +26,14 @@ public class Protocol
     public static final String JOIN_LOBBY = "JOIN_LOBBY";
     public static final String GET_LOBBY_LIST = "GET_LOBBY_LIST";
     public static final String LOBBY_LIST_DATA = "LOBBY_LIST_DATA";
+
+    /** Client requests full state for one lobby (must be a member). */
+    public static final String GET_LOBBY_DETAILS = "GET_LOBBY_DETAILS";
+    /** Server: LOBBY_DETAILS_DATA:id:name:host:max:gameType:started:player1|player2|... */
+    public static final String LOBBY_DETAILS_DATA = "LOBBY_DETAILS_DATA";
+
+    /** Host-only: marks lobby as started (min 2 players). */
+    public static final String START_GAME = "START_GAME";
 
 
 }

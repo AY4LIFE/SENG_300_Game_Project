@@ -4,12 +4,13 @@ import java.net.ServerSocket;
 import java.net.Socket;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.concurrent.CountDownLatch;
 
 public class CentralServer {
 
     private String serverIP;
-    private static final int PORT = 12345;
     private ServerSocket serverSocket;
+    private final CountDownLatch bindLatch = new CountDownLatch(1);
     private Database database;
     private LobbyManager lobbyManager;
     private List<ClientHandler> connectedClients = new ArrayList<>();
@@ -24,15 +25,33 @@ public class CentralServer {
         try{
             database = new Database();
             lobbyManager = new LobbyManager();
-            // TEMPORARY TEST DATA - remove later
-            Lobby testLobby = lobbyManager.createPrivateLobby("TestLobby", "admin", 4, "Checkers");
-            serverSocket = new ServerSocket(PORT);
+            serverSocket = new ServerSocket(Protocol.SERVER_PORT);
+            bindLatch.countDown();
             matchmakingQueue = new MatchmakingQueue(this);
-            System.out.println("Server started on port " + PORT);
+            System.out.println("Server started on port " + Protocol.SERVER_PORT);
             acceptConnections();
         }catch (IOException e){
+            bindLatch.countDown();
             e.printStackTrace();
         }
+    }
+
+    /**
+     * Blocks until the server socket is bound (or start failed). Used when hosting in-process.
+     */
+    public void awaitReady() throws InterruptedException {
+        bindLatch.await();
+    }
+
+    /**
+     * Removes a disconnected client from the broadcast list.
+     */
+    public void removeClient(ClientHandler handler) {
+        connectedClients.remove(handler);
+    }
+
+    public int getPort() {
+        return Protocol.SERVER_PORT;
     }
 
     /**
@@ -104,7 +123,7 @@ public class CentralServer {
     public void displayServerStatus() {
         System.out.println("=== Server Status ===");
         System.out.println("Server IP: " + serverIP);
-        System.out.println("Port: " + PORT);
+        System.out.println("Port: " + Protocol.SERVER_PORT);
         System.out.println("Connected clients: " + connectedClients.size());
         System.out.println("Active lobbies: " + lobbyManager.getAllLobbies().size());
         System.out.println("Queue size: " + matchmakingQueue.getQueueSize());}

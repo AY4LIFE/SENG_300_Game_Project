@@ -12,7 +12,6 @@ import javafx.scene.image.ImageView;
 public class RegisterController extends BaseController {
 
     private static final String SERVER_IP = "155.248.221.156";
-    private static final int SERVER_PORT = 12345;
 
     @FXML
     private Button closeButton;
@@ -57,7 +56,7 @@ public class RegisterController extends BaseController {
 
         new Thread(() -> {
             ClientHandler clientHandler = new ClientHandler();
-            boolean connected = clientHandler.connectServer(SERVER_IP, SERVER_PORT);
+            boolean connected = clientHandler.connectServer(SERVER_IP, Protocol.SERVER_PORT);
 
             if (!connected) {
                 Platform.runLater(() -> {

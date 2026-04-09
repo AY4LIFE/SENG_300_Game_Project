@@ -4,6 +4,7 @@ import java.io.InputStreamReader;
 import java.net.Socket;
 import java.io.BufferedReader;
 import java.io.PrintWriter;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Queue;
 import java.util.LinkedList;
@@ -110,12 +111,34 @@ public class ClientHandler implements Runnable {
     }
 
     /**
+     * Reads the next line that is a reply to a request. Skips {@link Protocol#LOBBY_UPDATE} lines that
+     * {@link CentralServer#lobbyUpdate()} may inject between a client request and the server's response.
+     */
+    public String receiveReplyLine() {
+        try {
+            if (inputStream == null || !isConnected) {
+                return "";
+            }
+            String line;
+            while ((line = inputStream.readLine()) != null) {
+                if (line.startsWith(Protocol.LOBBY_UPDATE) || line.startsWith(Protocol.MATCH_FOUND)) {
+                    continue;
+                }
+                return line;
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        return "";
+    }
+
+    /**
      * Sends a login request to the server
      */
     public boolean sendLoginRequest(String username, String password) {
         if (isConnected) {
             sendMessage(Protocol.LOGIN + Protocol.DELIMITER + username + Protocol.DELIMITER + password);
-            String response = receiveMessage();
+            String response = receiveReplyLine();
             return response != null && response.equals("SUCCESS");
         }
         return false;
@@ -127,29 +150,64 @@ public class ClientHandler implements Runnable {
     public boolean sendRegisterRequest(String username, String password) {
         if (isConnected) {
             sendMessage(Protocol.REGISTER + Protocol.DELIMITER + username + Protocol.DELIMITER + password);
-            String response = receiveMessage();
+            String response = receiveReplyLine();
             return response != null && response.equals("LOGIN_SUCCESS");
         }
         return false;
     }
 
     /**
-     * Requests to join a lobby
+     * Requests to join a lobby by id. Waits for the server response.
+     *
+     * @return true if the server replied with SUCCESS
      */
-    public void requestLobbyJoin(int lobbyID) {
-        if (isConnected) {
-            sendMessage(Protocol.JOIN_LOBBY + Protocol.DELIMITER + lobbyID);
+    public boolean requestLobbyJoin(int lobbyID) {
+        if (!isConnected) {
+            return false;
         }
+        sendMessage(Protocol.JOIN_LOBBY + Protocol.DELIMITER + lobbyID);
+        String response = receiveReplyLine();
+        return response != null && response.startsWith(Protocol.SUCCESS);
     }
 
     /**
-     * Joins the matchmaking queue
+     * Creates a lobby on the server. Message format: CREATE_LOBBY:name:maxPlayers:gameType
+     * (lobby name must not contain ':').
+     *
+     * @return the new lobby id, or -1 on failure
      */
-    public boolean joinMatchmakingQueue() {
+    public int sendCreateLobbyRequest(String lobbyName, int maxPlayers, String gameType) {
+        if (!isConnected || lobbyName == null || gameType == null) {
+            return -1;
+        }
+        String safeName = lobbyName.replace(":", "_");
+        sendMessage(Protocol.CREATE_LOBBY + Protocol.DELIMITER + safeName + Protocol.DELIMITER + maxPlayers
+                + Protocol.DELIMITER + gameType);
+        String response = receiveReplyLine();
+        if (response == null || !response.startsWith(Protocol.SUCCESS)) {
+            return -1;
+        }
+        // SUCCESS:Lobby created:123
+        String[] parts = response.split(Protocol.DELIMITER, 3);
+        if (parts.length >= 3 && "Lobby created".equals(parts[1])) {
+            try {
+                return Integer.parseInt(parts[2].trim());
+            } catch (NumberFormatException e) {
+                return -1;
+            }
+        }
+        return -1;
+    }
+
+    /**
+     * Joins the matchmaking queue ({@code Checkers} or {@code Connect4}).
+     */
+    public boolean joinMatchmakingQueue(String gameType) {
         if (isConnected) {
-            sendMessage(Protocol.JOIN_QUEUE);
-            String response = receiveMessage();
-            return response != null && response.equals("SUCCESS");
+            String gt = (gameType == null || gameType.isEmpty()) ? "Checkers" : gameType;
+            sendMessage(Protocol.JOIN_QUEUE + Protocol.DELIMITER + gt);
+            String response = receiveReplyLine();
+            return response != null && response.startsWith(Protocol.SUCCESS);
         }
         return false;
     }
@@ -160,21 +218,82 @@ public class ClientHandler implements Runnable {
     public boolean leaveMatchmakingQueue() {
         if (isConnected) {
             sendMessage(Protocol.LEAVE_QUEUE);
-            String response = receiveMessage();
-            return response != null && response.equals("SUCCESS");
+            String response = receiveReplyLine();
+            return response != null && response.startsWith(Protocol.SUCCESS);
         }
         return false;
     }
 
     /**
+     * Leaves the current lobby (all lobbies for this user).
+     */
+    public boolean sendLeaveLobbyRequest() {
+        if (!isConnected) {
+            return false;
+        }
+        sendMessage(Protocol.LEAVE_LOBBY);
+        String response = receiveReplyLine();
+        return response != null && response.startsWith(Protocol.SUCCESS);
+    }
+
+    /**
+     * Host starts the game for a lobby (min 2 players).
+     */
+    public boolean sendStartGame(int lobbyId) {
+        if (!isConnected) {
+            return false;
+        }
+        sendMessage(Protocol.START_GAME + Protocol.DELIMITER + lobbyId);
+        String response = receiveReplyLine();
+        return response != null && response.startsWith(Protocol.SUCCESS);
+    }
+
+    /**
+     * Full lobby state for members only.
+     */
+    public LobbyDetailsSnapshot requestLobbyDetails(int lobbyId) {
+        if (!isConnected) {
+            return null;
+        }
+        sendMessage(Protocol.GET_LOBBY_DETAILS + Protocol.DELIMITER + lobbyId);
+        String response = receiveReplyLine();
+        if (response == null || !response.startsWith(Protocol.LOBBY_DETAILS_DATA)) {
+            return null;
+        }
+        String[] p = response.split(":", 8);
+        if (p.length < 8) {
+            return null;
+        }
+        try {
+            int id = Integer.parseInt(p[1].trim());
+            String name = p[2];
+            String host = p[3];
+            int max = Integer.parseInt(p[4].trim());
+            String gt = p[5];
+            boolean started = Boolean.parseBoolean(p[6].trim());
+            String membersPart = p[7];
+            List<String> members = new ArrayList<>();
+            if (!membersPart.isEmpty()) {
+                for (String m : membersPart.split("\\|")) {
+                    if (!m.isEmpty()) {
+                        members.add(m);
+                    }
+                }
+            }
+            return new LobbyDetailsSnapshot(id, name, host, max, gt, started, members);
+        } catch (Exception e) {
+            return null;
+        }
+    }
+
+    /**
      * Kicks a player from a lobby
      */
-    public boolean kickPlayer(String username, String lobbyID) {
-
+    public boolean kickPlayer(String username, int lobbyId) {
         if (isConnected) {
-            sendMessage(Protocol.KICK_PLAYER + Protocol.DELIMITER + username + Protocol.DELIMITER + lobbyID);
-            String response = receiveMessage();
-            return response != null && response.equals("SUCCESS");
+            sendMessage(Protocol.KICK_PLAYER + Protocol.DELIMITER + username + Protocol.DELIMITER + lobbyId);
+            String response = receiveReplyLine();
+            return response != null && response.startsWith(Protocol.SUCCESS);
         }
         return false;
     }
@@ -193,7 +312,7 @@ public class ClientHandler implements Runnable {
     public java.util.List<String[]> requestLeaderboard() {
         if (!isConnected) return null;
         sendMessage(Protocol.GET_LEADERBOARD);
-        String response = receiveMessage();
+        String response = receiveReplyLine();
         if (response == null || !response.startsWith("LEADERBOARD_SUCCESS:")) return null;
         String data = response.substring("LEADERBOARD_SUCCESS:".length());
         java.util.List<String[]> entries = new java.util.ArrayList<>();
@@ -258,16 +377,17 @@ public class ClientHandler implements Runnable {
         } catch (IOException e) {
             System.out.println("[ClientHandler] Connection lost: " + e.getMessage());
         } finally {
+            if (server != null) {
+                server.removeClient(this);
+            }
             disconnect();
         }
     }
 
     public java.util.List<String[]> requestLobbyList() {
-        System.out.println("[DEBUG] requestLobbyList called, isConnected: " + isConnected);
         if (!isConnected) return null;
         sendMessage(Protocol.GET_LOBBY_LIST);
-        String response = receiveMessage();
-        System.out.println("[DEBUG] response received: " + response);  // ← key line
+        String response = receiveReplyLine();
         if (response == null || !response.startsWith(Protocol.LOBBY_LIST_DATA)) return null;
 
         java.util.List<String[]> entries = new java.util.ArrayList<>();
@@ -275,7 +395,6 @@ public class ClientHandler implements Runnable {
         for (int i = 1; i < parts.length; i++) {
             entries.add(parts[i].split(",", 4));
         }
-        System.out.println("[DEBUG] entries parsed: " + entries.size());
         return entries;
     }
 
@@ -303,17 +422,24 @@ public class ClientHandler implements Runnable {
             case Protocol.GET_LOBBY_LIST:
                 handleGetLobbyList();
                 break;
+            case Protocol.GET_LOBBY_DETAILS:
+                handleGetLobbyDetails(message);
+                break;
+            case Protocol.START_GAME:
+                handleStartGame(message);
+                break;
             case Protocol.JOIN_QUEUE:
-                handleJoinQueue();
+                handleJoinQueue(message);
                 break;
             case Protocol.LEAVE_QUEUE:
                 handleLeaveQueue();
                 break;
             case Protocol.CREATE_LOBBY:
-                handleCreateLobby(parts);
+                handleCreateLobby(message);
                 break;
             case Protocol.JOIN_PRIVATE_LOBBY:
-                handleJoinLobby(parts);
+            case Protocol.JOIN_LOBBY:
+                handleJoinLobby(message);
                 break;
             case Protocol.LEAVE_LOBBY:
                 handleLeaveLobby();
@@ -412,18 +538,106 @@ public class ClientHandler implements Runnable {
         sendMessage(sb.toString());
     }
 
-    private void handleJoinQueue() {
+    private void handleJoinQueue(String message) {
         if (player == null) {
             sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not logged in");
             return;
         }
-        boolean added = server.getMatchmakingQueue().addToQueue(player);
+        String gameType = "Checkers";
+        String[] p = message.split(Protocol.DELIMITER, 2);
+        if (p.length >= 2 && !p[1].isEmpty()) {
+            gameType = p[1].trim();
+        }
+        boolean added = server.getMatchmakingQueue().addToQueue(player, gameType);
         if (added) {
             sendMessage(Protocol.SUCCESS + Protocol.DELIMITER + "Joined queue");
             server.processMatchmakingQueue();
         } else {
             sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Already in queue");
         }
+    }
+
+    /**
+     * GET_LOBBY_DETAILS:lobbyId — only members receive data.
+     */
+    private void handleGetLobbyDetails(String message) {
+        if (player == null) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not logged in");
+            return;
+        }
+        String[] p = message.split(Protocol.DELIMITER, 2);
+        if (p.length < 2) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Invalid request");
+            return;
+        }
+        int lobbyId;
+        try {
+            lobbyId = Integer.parseInt(p[1].trim());
+        } catch (NumberFormatException e) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Invalid lobby ID");
+            return;
+        }
+        Lobby lobby = server.getLobbyManager().getLobby(lobbyId);
+        if (lobby == null) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Lobby not found");
+            return;
+        }
+        if (!lobby.getPlayers().contains(player.getUsername())) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not in this lobby");
+            return;
+        }
+        String safeName = lobby.getLobbyName().replace(":", "_");
+        String membersJoined = String.join("|", lobby.getPlayers());
+        String payload = Protocol.LOBBY_DETAILS_DATA + Protocol.DELIMITER + lobby.getLobbyID()
+                + Protocol.DELIMITER + safeName
+                + Protocol.DELIMITER + lobby.getHostUsername()
+                + Protocol.DELIMITER + lobby.getMaxPlayers()
+                + Protocol.DELIMITER + lobby.getGameType()
+                + Protocol.DELIMITER + lobby.isStarted()
+                + Protocol.DELIMITER + membersJoined;
+        sendMessage(payload);
+    }
+
+    /**
+     * START_GAME:lobbyId — host only.
+     */
+    private void handleStartGame(String message) {
+        if (player == null) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not logged in");
+            return;
+        }
+        String[] p = message.split(Protocol.DELIMITER, 2);
+        if (p.length < 2) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Invalid request");
+            return;
+        }
+        int lobbyId;
+        try {
+            lobbyId = Integer.parseInt(p[1].trim());
+        } catch (NumberFormatException e) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Invalid lobby ID");
+            return;
+        }
+        Lobby lobby = server.getLobbyManager().getLobby(lobbyId);
+        if (lobby == null) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Lobby not found");
+            return;
+        }
+        if (!lobby.getHostUsername().equals(player.getUsername())) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Only the host can start");
+            return;
+        }
+        if (lobby.isStarted()) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Game already started");
+            return;
+        }
+        if (lobby.getPlayerCount() < 2) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Need at least 2 players");
+            return;
+        }
+        lobby.setStarted(true);
+        sendMessage(Protocol.SUCCESS + Protocol.DELIMITER + "Game started");
+        server.lobbyUpdate();
     }
 
     private void handleLeaveQueue() {
@@ -439,12 +653,16 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    private void handleCreateLobby(String[] parts) {
+    /**
+     * CREATE_LOBBY:lobbyName:maxPlayers:gameType (name must not contain ':')
+     */
+    private void handleCreateLobby(String message) {
         if (player == null) {
             sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not logged in");
             return;
         }
-        if (parts.length < 3) {
+        String[] parts = message.split(Protocol.DELIMITER, 4);
+        if (parts.length < 4) {
             sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Invalid request format");
             return;
         }
@@ -456,8 +674,14 @@ public class ClientHandler implements Runnable {
             sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Invalid player count");
             return;
         }
+        String gameType = parts[3];
+        if (maxPlayers < 2 || maxPlayers > 16) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Invalid player count");
+            return;
+        }
 
-        Lobby lobby = server.getLobbyManager().createPrivateLobby(lobbyName, player.getUsername(), maxPlayers, "default");
+        server.getLobbyManager().removePlayerFromAllLobbies(player.getUsername());
+        Lobby lobby = server.getLobbyManager().createPrivateLobby(lobbyName, player.getUsername(), maxPlayers, gameType);
 
         if (lobby != null) {
             sendMessage(Protocol.SUCCESS + Protocol.DELIMITER + "Lobby created:" + lobby.getLobbyID());
@@ -467,11 +691,15 @@ public class ClientHandler implements Runnable {
         }
     }
 
-    private void handleJoinLobby(String[] parts) {
+    /**
+     * JOIN_LOBBY or JOIN_PRIVATE_LOBBY:lobbyId
+     */
+    private void handleJoinLobby(String message) {
         if (player == null) {
             sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not logged in");
             return;
         }
+        String[] parts = message.split(Protocol.DELIMITER, 2);
         if (parts.length < 2) {
             sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Invalid request format");
             return;
@@ -484,6 +712,12 @@ public class ClientHandler implements Runnable {
             return;
         }
         Lobby lobby = server.getLobbyManager().getLobby(lobbyID);
+        if (lobby == null) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Lobby not found");
+            return;
+        }
+        server.getLobbyManager().removePlayerFromAllLobbies(player.getUsername());
+        lobby = server.getLobbyManager().getLobby(lobbyID);
         if (lobby == null) {
             sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Lobby not found");
             return;

@@ -99,7 +99,7 @@ public class MatchmakingRoomController extends BaseController {
 
 
     private void refreshLists() {
-        //if (matchmakingActive) return;
+    
         ClientHandler clientHandler = screenManager.getClientHandler();
         if (clientHandler == null) return;
 

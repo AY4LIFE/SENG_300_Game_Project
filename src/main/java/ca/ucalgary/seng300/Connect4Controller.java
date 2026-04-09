@@ -39,9 +39,13 @@ public class Connect4Controller extends BaseController {
             isMyTurn = Boolean.parseBoolean(gameData[3]);
             isOnlineGame = true;
 
-            Player playerTwo = new Player();
-            playerTwo.setUsername(opponentUsername);
-            game = new Connect4(0, player, playerTwo);
+            Player opponentPlayer = new Player();
+            opponentPlayer.setUsername(opponentUsername);
+            if (isMyTurn) {
+                game = new Connect4(0, player, opponentPlayer);
+            } else {
+                game = new Connect4(0, opponentPlayer, player);
+            }
 
             screenManager.getClientHandler().startListening(message -> {
                 if (message.startsWith(Protocol.GAME_MOVE + ":")) {

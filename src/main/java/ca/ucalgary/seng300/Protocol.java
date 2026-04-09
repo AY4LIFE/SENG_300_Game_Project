@@ -32,9 +32,6 @@ public class Protocol
     public static final String JOIN_LOBBY = "JOIN_LOBBY";
     public static final String GET_LOBBY_LIST = "GET_LOBBY_LIST";
     public static final String LOBBY_LIST_DATA = "LOBBY_LIST_DATA";
-    public static final String GAME_MOVE = "GAME_MOVE";
-    public static final String GET_QUEUE_LIST = "GET_QUEUE_LIST";
-    public static final String QUEUE_LIST_DATA = "QUEUE_LIST_DATA";
 
     /** Client requests full state for one lobby (must be a member). */
     public static final String GET_LOBBY_DETAILS = "GET_LOBBY_DETAILS";

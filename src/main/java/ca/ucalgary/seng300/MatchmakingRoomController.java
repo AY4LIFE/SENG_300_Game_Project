@@ -523,7 +523,7 @@ public class MatchmakingRoomController extends BaseController {
         }
 
         new Thread(() -> {
-            java.util.List<String[]> entries = clientHandler.requestQueueList();
+            java.util.List<String[]> entries = clientHandler.requestLobbyList();
 
             Platform.runLater(() -> {
                 prepareGrid(CheckersList);

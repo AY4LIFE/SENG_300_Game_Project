@@ -16,8 +16,6 @@ public class UserAuthenticateTest {
         @Override
         public void sendMessage(String message) {}
 
-        // Fixed: overrides receiveReplyLine() instead of receiveMessage(),
-        // since UserAuthenticate calls clientHandler.receiveReplyLine() internally
         @Override
         public String receiveReplyLine() {
             return response;
@@ -93,7 +91,6 @@ public class UserAuthenticateTest {
         assertTrue(result);
     }
 
-    // Fixed: was missing the method call and assertion entirely
     // Tests that a failed registration response returns false
     @Test
     void testCreateAccountFailure() {

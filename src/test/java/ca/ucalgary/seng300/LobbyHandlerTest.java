@@ -10,8 +10,6 @@ public class LobbyHandlerTest {
         public void sendMessage(String message) {
         }
 
-        // Fixed: overrides receiveReplyLine() instead of receiveMessage(),
-        // since ClientHandler.receiveReplyLine() is the method used by the client-side code
         @Override
         public String receiveReplyLine() {
             return null;

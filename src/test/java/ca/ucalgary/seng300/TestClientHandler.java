@@ -3,10 +3,6 @@ package ca.ucalgary.seng300;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
-import org.junit.jupiter.api.AfterEach;
-import java.net.ServerSocket;
-import java.net.Socket;
-
 
 public class TestClientHandler {
     private ClientHandler clientHandler;
@@ -44,6 +40,36 @@ public class TestClientHandler {
     @Test
     void leaveMatchmakingQueueNoConnectTest() {
         assertFalse(clientHandler.leaveMatchmakingQueue());
+    }
+
+    @Test
+    void requestLobbyJoinNoConnectTest() {
+        assertFalse(clientHandler.requestLobbyJoin(1));
+    }
+
+    @Test
+    void kickPlayerNoConnectTest() {
+        assertFalse(clientHandler.kickPlayer("Jeff", 1));
+    }
+
+    @Test
+    void requestLeaderboardNoConnectTest() {
+        assertNull(clientHandler.requestLeaderboard());
+    }
+
+    @Test
+    void requestLobbyListNoConnectTest() {
+        assertNull(clientHandler.requestLobbyList());
+    }
+
+    @Test
+    void sendLeaveLobbyNoConnectTest() {
+        assertFalse(clientHandler.sendLeaveLobbyRequest());
+    }
+
+    @Test
+    void sendStartGameNoConnectTest() {
+        assertFalse(clientHandler.sendStartGame(1));
     }
 
 

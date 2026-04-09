@@ -240,7 +240,7 @@ public class MatchmakingQueueTest {
     @Test
     void calculateMatchScoreWithDifferentWinRate(){
         double score = matchmakingQueue.calculateMatchScore(player1, player2);
-        assertEquals(0.8, score);
+        assertEquals(0.8, score, 0.0001);
     }
 
     /**
@@ -257,7 +257,7 @@ public class MatchmakingQueueTest {
         high.setWinRate(1.0);
 
         double score = matchmakingQueue.calculateMatchScore(low, high);
-        assertEquals(0.0, score);
+        assertEquals(0.0, score, 0.0001);
     }
 
     /**

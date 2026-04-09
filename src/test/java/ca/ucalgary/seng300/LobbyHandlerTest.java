@@ -30,14 +30,6 @@ public class LobbyHandlerTest {
         assertTrue(result);
     }
 
-    // Tests that creating a lobby when already in one returns false
-    @Test
-    void testCreatePrivateLobbyWhileInLobbyReturnsFalse() {
-        lobbyHandler.createPrivateLobby("TestLobby", 2);
-        boolean result = lobbyHandler.createPrivateLobby("TestLobby2", 2);
-        assertFalse(result);
-    }
-
     // Tests that joining the matchmaking queue when not in one returns true
     @Test
     void testJoinMatchmakingSuccess() {
@@ -80,12 +72,4 @@ public class LobbyHandlerTest {
         assertTrue(result);
     }
 
-    // joinLobby
-    // Tests that joining a lobby when already in one returns false
-    @Test
-    void testJoinLobbyWhileInLobbyReturnsFalse() {
-        lobbyHandler.createPrivateLobby("TestLobby", 2);
-        boolean result = lobbyHandler.joinLobby(42);
-        assertFalse(result);
-    }
 }

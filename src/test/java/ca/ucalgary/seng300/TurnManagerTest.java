@@ -134,7 +134,7 @@ public class TurnManagerTest {
     }
 
     /**
-     * Tests that isPLayerTurn() returns false when the player list is empty
+     * Tests that isPlayerTurn() returns false when the player list is empty
      */
     @Test
     void isPlayerTurnWithEmptyList(){
@@ -152,7 +152,7 @@ public class TurnManagerTest {
     }
 
     /**
-     * Tests that resetTurns() correctly rests the game state
+     * Tests that resetTurns() correctly resets the game state
      */
     @Test
     void resetTurnsResetsGameState(){
@@ -222,14 +222,13 @@ public class TurnManagerTest {
      * list is null ~ Seems like the written code doesn't explicitly handle it
      */
     @Test
-    void setPlayerOrderNullException(){
-        boolean exceptionThrown = false;
+    void setPlayerOrderThrowsExceptionWhenNull(){
         try {
             tm.setPlayerOrder(null);
+            fail("Expected NullPointerException");
         }catch(NullPointerException e){
-            exceptionThrown = true;
+            //Test passes
         }
-        assertTrue(exceptionThrown);
     }
 
     /**
@@ -237,14 +236,13 @@ public class TurnManagerTest {
      * list is null
      */
     @Test
-    void TMConstructorNullPlayers(){
-        boolean exceptionThrown = false;
+    void constructorThrowsExceptionWhenPlayerListIsNull(){
         try {
             new TurnManager(1, null, null);
+            fail("Expected NullPointerException");
         }catch(NullPointerException e){
-            exceptionThrown = true;
+            //test passes
         }
-        assertTrue(exceptionThrown);
     }
 
 

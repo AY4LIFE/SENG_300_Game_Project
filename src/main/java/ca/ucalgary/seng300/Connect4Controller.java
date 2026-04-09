@@ -1,5 +1,8 @@
 package ca.ucalgary.seng300;
 
+import java.io.IOException;
+import java.util.Optional;
+
 import ca.ucalgary.seng300.Games.Connect4;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -15,9 +18,6 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
-
-import java.io.IOException;
-import java.util.Optional;
 
 public class Connect4Controller extends BaseController {
 
@@ -311,3 +311,4 @@ public class Connect4Controller extends BaseController {
         }
     }
 }
+

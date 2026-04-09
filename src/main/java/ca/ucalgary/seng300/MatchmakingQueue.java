@@ -1,8 +1,10 @@
 package ca.ucalgary.seng300;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
+import java.util.Map;
 import java.util.Queue;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -138,6 +140,10 @@ public class MatchmakingQueue {
             return null;
         }
 
+        List<Player> queueList = new ArrayList<>(waitingPlayers);
+        Player bestPlayer1 = null;
+        Player bestPlayer2 = null;
+        double bestScore = -1;
         List<Player> queueList = new ArrayList<>(waitingPlayers);
         Player bestPlayer1 = null;
         Player bestPlayer2 = null;

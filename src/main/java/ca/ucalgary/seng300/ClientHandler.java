@@ -169,6 +169,31 @@ public class ClientHandler implements Runnable {
         return "";
     }
 
+    public void startListening(Consumer<String> callback) {
+        messageCallback = callback;
+        if (listenerThread != null && listenerThread.isAlive()) return;
+        isListening = true;
+        listenerThread = new Thread(() -> {
+            while (isListening && isConnected) {
+                try {
+                    String message = inputStream.readLine();
+                    if (message == null) { isListening = false; break; }
+                    Consumer<String> cb = messageCallback;
+                    if (!message.isEmpty() && cb != null) cb.accept(message);
+                } catch (IOException e) {
+                    if (isListening) e.printStackTrace();
+                    break;
+                }
+            }
+        });
+        listenerThread.setDaemon(true);
+        listenerThread.start();
+    }
+
+    public void stopListening() {
+        messageCallback = null;
+    }
+
     /**
      * Sends a message to the server
      */
@@ -474,6 +499,19 @@ public class ClientHandler implements Runnable {
         }
     }
 
+    public java.util.List<String[]> requestQueueList() {
+        if (!isConnected) return null;
+        sendMessage(Protocol.GET_QUEUE_LIST);
+        String response = receiveMessage();
+        if (response == null || !response.startsWith(Protocol.QUEUE_LIST_DATA)) return null;
+        java.util.List<String[]> entries = new java.util.ArrayList<>();
+        String[] parts = response.split(Protocol.DELIMITER);
+        for (int i = 1; i < parts.length; i++) {
+            entries.add(parts[i].split(",", 3));
+        }
+        return entries;
+    }
+
     public java.util.List<String[]> requestLobbyList() {
         if (!isConnected) return null;
         sendMessage(Protocol.GET_LOBBY_LIST);
@@ -571,6 +609,13 @@ public class ClientHandler implements Runnable {
         String password = parts[2];
 
         if (database.authenticateUser(username, password)) {
+            // Deregister any existing connection for this username so MATCH_FOUND reaches the new handler
+            for (ClientHandler existing : server.getConnectedClients()) {
+                if (existing != this && existing.getPlayer() != null &&
+                        existing.getPlayer().getUsername().equals(username)) {
+                    existing.player = null;
+                }
+            }
             this.player = database.getUserData(username);
             if (player != null) {
                 sendMessage("LOGIN_SUCCESS:" + username + ":"
@@ -621,6 +666,19 @@ public class ClientHandler implements Runnable {
               .append(p.getLosses()).append(",")
               .append(p.getMatchesPlayed()).append(",")
               .append(p.getWinRate());
+        }
+        sendMessage(sb.toString());
+    }
+
+    /*
+     * Handles a GET_QUEUE_LIST request.
+     * Response format: QUEUE_LIST_DATA:username,wins,gameType:username,wins,gameType:...
+     */
+    private void handleGetQueueList() {
+        java.util.List<String[]> entries = server.getMatchmakingQueue().getQueueEntries();
+        StringBuilder sb = new StringBuilder(Protocol.QUEUE_LIST_DATA);
+        for (String[] entry : entries) {
+            sb.append(Protocol.DELIMITER).append(entry[0]).append(",").append(entry[1]).append(",").append(entry[2]);
         }
         sendMessage(sb.toString());
     }

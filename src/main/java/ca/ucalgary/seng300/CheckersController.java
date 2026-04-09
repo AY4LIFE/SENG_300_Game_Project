@@ -2,6 +2,7 @@ package ca.ucalgary.seng300;
 
 import ca.ucalgary.seng300.Games.Checkerboard;
 import ca.ucalgary.seng300.Games.Checkers;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -120,6 +121,48 @@ public class CheckersController extends BaseController {
         selectedCol = -1;
         hasSelected = false;
         awaitingChainJump = false;
+
+        if (data instanceof String[]) {
+            String[] gameData = (String[]) data;
+            // gameData: [lobbyID, gameType, opponentUsername, isFirst]
+            lobbyId = Integer.parseInt(gameData[0]);
+            String opponentUsername = gameData[2];
+            isMyTurn = Boolean.parseBoolean(gameData[3]);
+            isOnlineGame = true;
+
+            Player opponentPlayer = new Player();
+            opponentPlayer.setUsername(opponentUsername);
+
+            // Construct with correct player order so game token colours match
+            if (isMyTurn) {
+                game = new Checkers(0, player, opponentPlayer);
+            } else {
+                game = new Checkers(0, opponentPlayer, player);
+            }
+
+            screenManager.getClientHandler().startListening(message -> {
+                if (message.startsWith(Protocol.GAME_MOVE + ":")) {
+                    // Format: GAME_MOVE:lobbyID:fromRow,fromCol,toRow,toCol,done
+                    String[] parts = message.split(":", 3);
+                    if (parts.length >= 3) {
+                        String[] mv = parts[2].split(",");
+                        if (mv.length >= 5) {
+                            int fr = Integer.parseInt(mv[0]);
+                            int fc = Integer.parseInt(mv[1]);
+                            int tr = Integer.parseInt(mv[2]);
+                            int tc = Integer.parseInt(mv[3]);
+                            boolean done = Boolean.parseBoolean(mv[4]);
+                            Platform.runLater(() -> handleOpponentMove(fr, fc, tr, tc, done));
+                        }
+                    }
+                }
+            });
+        } else {
+            Player playerTwo = new Player();
+            playerTwo.setUsername("Player 2");
+            game = new Checkers(0, player, playerTwo);
+        }
+
         refreshBoard();
         updateTurnLabel();
         updateInputState();
@@ -225,6 +268,8 @@ public class CheckersController extends BaseController {
         if (awaitingChainJump) {
             int fromRow = selectedRow, fromCol = selectedCol;
             int[] move = {fromRow, fromCol, row, col};
+            int fromRow = selectedRow, fromCol = selectedCol;
+            int[] move = {fromRow, fromCol, row, col};
             if (game.applyMove(move)) {
                 boolean canJump = safeCanJumpAgain(row, col);
                 if (isOnlineGame) {
@@ -265,6 +310,8 @@ public class CheckersController extends BaseController {
                 refreshBoard();
             }
         } else {
+            int fromRow = selectedRow, fromCol = selectedCol;
+            int[] move = {fromRow, fromCol, row, col};
             int fromRow = selectedRow, fromCol = selectedCol;
             int[] move = {fromRow, fromCol, row, col};
             if (game.applyMove(move)) {
@@ -420,3 +467,4 @@ public class CheckersController extends BaseController {
         }
     }
 }
+

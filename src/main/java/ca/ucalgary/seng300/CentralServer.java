@@ -197,8 +197,18 @@ public class CentralServer {
     public LobbyManager getLobbyManager() {
         return lobbyManager;
     }
+
     public MatchmakingQueue getMatchmakingQueue() {
         return matchmakingQueue;
+    }
+
+    public ClientHandler getHandlerForPlayer(String username) {
+        for (ClientHandler client : connectedClients) {
+            if (client.getPlayer() != null && client.getPlayer().getUsername().equals(username)) {
+                return client;
+            }
+        }
+        return null;
     }
 
 

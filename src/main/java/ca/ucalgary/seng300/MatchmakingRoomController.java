@@ -1,5 +1,7 @@
 package ca.ucalgary.seng300;
 
+import java.io.IOException;
+
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.application.Platform;
@@ -21,8 +23,6 @@ import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
 import javafx.util.Duration;
-
-import java.io.IOException;
 
 public class MatchmakingRoomController extends BaseController {
 
@@ -516,13 +516,14 @@ public class MatchmakingRoomController extends BaseController {
     }
 
     private void refreshLists() {
+    
         ClientHandler clientHandler = screenManager.getClientHandler();
         if (clientHandler == null) {
             return;
         }
 
         new Thread(() -> {
-            java.util.List<String[]> entries = clientHandler.requestLobbyList();
+            java.util.List<String[]> entries = clientHandler.requestQueueList();
 
             Platform.runLater(() -> {
                 prepareGrid(CheckersList);

@@ -57,6 +57,13 @@ public class MatchmakingRoomController extends BaseController {
 
         clientHandler.sendMessage(Protocol.JOIN_QUEUE + Protocol.DELIMITER + gameType);
 
+        if (player != null) {
+            GridPane targetList = gameType.equalsIgnoreCase("Checkers") ? CheckersList : Connect4List;
+            int row = targetList.getChildren().size() / 2;
+            targetList.add(labelStyle(player.getUsername()), 0, row);
+            targetList.add(labelStyle("Wins: " + player.getWins()), 1, row);
+        }
+
         clientHandler.startListening(message -> {
             if (message.startsWith(Protocol.MATCH_FOUND)) {
                 // Format: MATCH_FOUND:lobbyID:gameType:opponentUsername:isFirst

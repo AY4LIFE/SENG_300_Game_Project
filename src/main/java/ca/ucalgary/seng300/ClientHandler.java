@@ -23,6 +23,7 @@ public class ClientHandler implements Runnable {
     private Player player;
 
     private volatile boolean isListening = false;
+    private volatile Consumer<String> messageCallback = null;
     private Thread listenerThread = null;
 
     /**
@@ -91,14 +92,16 @@ public class ClientHandler implements Runnable {
     }
 
     public void startListening(Consumer<String> callback) {
-        stopListening();
+        messageCallback = callback;
+        if (listenerThread != null && listenerThread.isAlive()) return;
         isListening = true;
         listenerThread = new Thread(() -> {
             while (isListening && isConnected) {
                 try {
                     String message = inputStream.readLine();
                     if (message == null) { isListening = false; break; }
-                    if (!message.isEmpty()) callback.accept(message);
+                    Consumer<String> cb = messageCallback;
+                    if (!message.isEmpty() && cb != null) cb.accept(message);
                 } catch (IOException e) {
                     if (isListening) e.printStackTrace();
                     break;
@@ -110,8 +113,7 @@ public class ClientHandler implements Runnable {
     }
 
     public void stopListening() {
-        isListening = false;
-        listenerThread = null;
+        messageCallback = null;
     }
 
     /**

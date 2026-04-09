@@ -378,12 +378,28 @@ public class CheckersController extends BaseController {
         if (gameChatController != null) {
             gameChatController.stop();
         }
+        if (isOnlineGame && lobbyId >= 0 && screenManager != null && screenManager.getClientHandler() != null) {
+            ClientHandler ch = screenManager.getClientHandler();
+            Player p = screenManager.getCurrentPlayer();
+            String winner = game.getWinner();
+            final int lid = lobbyId;
+            new Thread(() -> {
+                ch.sendGameOver(lid, winner);
+                if (p != null) {
+                    ch.syncPlayerStats(p);
+                }
+            }).start();
+        }
         Alert alert = new Alert(Alert.AlertType.INFORMATION);
         alert.setTitle("Game Over");
         alert.setHeaderText(null);
         alert.setContentText(message);
         alert.showAndWait();
-        screenManager.switchTo("Homepage");
+        if (isOnlineGame && lobbyId >= 0) {
+            screenManager.switchTo("MatchmakingRoom", Integer.valueOf(lobbyId));
+        } else {
+            screenManager.switchTo("Homepage");
+        }
     }
 
     @FXML

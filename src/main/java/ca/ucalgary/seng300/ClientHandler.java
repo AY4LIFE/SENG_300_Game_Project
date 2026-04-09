@@ -546,6 +546,9 @@ public class ClientHandler implements Runnable {
             case Protocol.FORFEIT_GAME:
                 handleForfeitGame(message);
                 break;
+            case Protocol.GAME_OVER:
+                handleGameOver(message);
+                break;
             case Protocol.GET_PLAYER_STATS:
                 handleGetPlayerStats();
                 break;
@@ -1032,6 +1035,52 @@ public class ClientHandler implements Runnable {
         server.lobbyUpdate();
     }
 
+    private void handleGameOver(String message) {
+        if (player == null) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not logged in");
+            return;
+        }
+        String[] p = message.split(Protocol.DELIMITER, 3);
+        if (p.length < 3) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Invalid request");
+            return;
+        }
+        int lobbyId;
+        try {
+            lobbyId = Integer.parseInt(p[1].trim());
+        } catch (NumberFormatException e) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Invalid lobby ID");
+            return;
+        }
+        String winnerUsername = p[2].trim();
+        Lobby lobby = server.getLobbyManager().getLobby(lobbyId);
+        if (lobby == null || !lobby.isStarted()) {
+            // Already resolved (other player sent GAME_OVER first) — still a success.
+            sendMessage(Protocol.SUCCESS + Protocol.DELIMITER + "Already resolved");
+            return;
+        }
+        if (!lobby.getPlayers().contains(player.getUsername())) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not in this lobby");
+            return;
+        }
+        if (!winnerUsername.isEmpty()) {
+            String loserUsername = null;
+            for (String u : lobby.getPlayers()) {
+                if (!u.equals(winnerUsername)) {
+                    loserUsername = u;
+                    break;
+                }
+            }
+            if (loserUsername != null) {
+                database.updateUserStats(winnerUsername, true);
+                database.updateUserStats(loserUsername, false);
+            }
+        }
+        lobby.setStarted(false);
+        server.lobbyUpdate();
+        sendMessage(Protocol.SUCCESS + Protocol.DELIMITER + "Game recorded");
+    }
+
     private void handleGetPlayerStats() {
         if (player == null) {
             sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Not logged in");
@@ -1076,6 +1125,19 @@ public class ClientHandler implements Runnable {
             return java.util.Collections.emptyList();
         }
         return java.util.Arrays.asList(payload.split("~"));
+    }
+
+    /**
+     * Reports a natural game-over result to the server. Idempotent — safe to call from both players.
+     */
+    public boolean sendGameOver(int lobbyId, String winnerUsername) {
+        if (!isConnected) {
+            return false;
+        }
+        String safeWinner = (winnerUsername == null) ? "" : winnerUsername;
+        sendMessage(Protocol.GAME_OVER + Protocol.DELIMITER + lobbyId + Protocol.DELIMITER + safeWinner);
+        String resp = receiveReplyLine();
+        return resp != null && resp.startsWith(Protocol.SUCCESS);
     }
 
     public boolean sendForfeitGame(int lobbyId) {

@@ -50,6 +50,9 @@ public class Protocol
     /** FORFEIT_GAME:lobbyId — ends match, opponent wins, updates DB stats, lobby returns to waiting. */
     public static final String FORFEIT_GAME = "FORFEIT_GAME";
 
+    /** GAME_OVER:lobbyId:winnerUsername — sent by either player when the game ends naturally (not forfeit). Idempotent. */
+    public static final String GAME_OVER = "GAME_OVER";
+
     /** Logged-in user stats refresh. */
     public static final String GET_PLAYER_STATS = "GET_PLAYER_STATS";
     public static final String PLAYER_STATS_DATA = "PLAYER_STATS_DATA";

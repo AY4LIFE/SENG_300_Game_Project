@@ -1,47 +1,53 @@
 package ca.ucalgary.seng300;
 
 import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.LinkedList;
 import java.util.List;
-import java.util.Map;
 import java.util.Queue;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class MatchmakingQueue {
-    private Queue<Player> waitingPlayers = new LinkedList<>();
-    private Map<String, String> playerGameTypes = new HashMap<>();
+    private final Queue<Player> waitingPlayers = new LinkedList<>();
+    private final ConcurrentHashMap<String, String> queueGameType = new ConcurrentHashMap<>();
     private LobbyManager lobbyManager;
-    private int maxPlayersPerLobby;
-    private int matchmakingThreshold;
-
     private CentralServer centralServer;
 
     public MatchmakingQueue(CentralServer centralServer) {
         this.centralServer = centralServer;
-        this.waitingPlayers = new LinkedList<>();
         this.lobbyManager = centralServer.getLobbyManager();
     }
 
     /**
-     * Adds a player to the matchmaking queue with their preferred game type.
+     * Adds a player to the matchmaking queue with a game preference (Checkers or Connect4).
      */
     public boolean addToQueue(Player player, String gameType) {
-        if (player != null && !waitingPlayers.contains(player)) {
-            waitingPlayers.add(player);
-            playerGameTypes.put(player.getUsername(), gameType);
-            return true;
+        if (player == null || waitingPlayers.contains(player)) {
+            return false;
         }
-        return false;
+        String gt = normalizeGameType(gameType);
+        waitingPlayers.add(player);
+        queueGameType.put(player.getUsername(), gt);
+        return true;
+    }
+
+    private static String normalizeGameType(String gameType) {
+        if (gameType == null) {
+            return "Checkers";
+        }
+        if (gameType.equalsIgnoreCase("Connect4") || gameType.toLowerCase().contains("connect")) {
+            return "Connect4";
+        }
+        return "Checkers";
     }
 
     /**
-     * Removes a player from the matchmaking queue.
+     * Removes a player from the matchmaking queue
      */
     public boolean removeFromQueue(String username) {
         for (Player player : waitingPlayers) {
             if (player.getUsername().equals(username)) {
                 waitingPlayers.remove(player);
-                playerGameTypes.remove(username);
+                queueGameType.remove(username);
                 return true;
             }
         }
@@ -49,7 +55,7 @@ public class MatchmakingQueue {
     }
 
     /**
-     * Gets the position of a player in the queue.
+     * Gets the position of a player in the queue
      */
     public int getQueuePosition(String username) {
         int position = 0;
@@ -63,26 +69,14 @@ public class MatchmakingQueue {
     }
 
     /**
-     * Gets the current size of the queue.
+     * Gets the current size of the queue
      */
     public int getQueueSize() {
         return waitingPlayers.size();
     }
 
     /**
-     * Returns a snapshot of queued players as [username, gameType] pairs.
-     */
-    public List<String[]> getQueueEntries() {
-        List<String[]> entries = new ArrayList<>();
-        for (Player p : waitingPlayers) {
-            String gameType = playerGameTypes.getOrDefault(p.getUsername(), "default");
-            entries.add(new String[]{p.getUsername(), String.valueOf(p.getWins()), gameType});
-        }
-        return entries;
-    }
-
-    /**
-     * Calculates the match score between two players.
+     * Calculates the match score between two players
      */
     public double calculateMatchScore(Player player1, Player player2) {
         double winRate1 = player1.getWinRate();
@@ -92,49 +86,57 @@ public class MatchmakingQueue {
     }
 
     /**
-     * Creates a matched lobby for a list of players using their preferred game type.
+     * Creates a matched lobby for a list of players (same game type).
      */
     public Lobby createMatchedLobby(List<Player> players) {
         if (lobbyManager == null || players == null || players.isEmpty()) {
             return null;
         }
-        String gameType = playerGameTypes.getOrDefault(players.get(0).getUsername(), "default");
         String hostUsername = players.get(0).getUsername();
+        String gameType = queueGameType.getOrDefault(hostUsername, "Checkers");
         Lobby lobby = lobbyManager.createPrivateLobby("Matched Lobby", hostUsername, players.size(), gameType);
-        for (Player player : players) {
-            lobby.addPlayer(player.getUsername());
+        for (Player p : players) {
+            if (!lobby.getPlayers().contains(p.getUsername())) {
+                lobby.addPlayer(p.getUsername());
+            }
         }
+        lobby.setStarted(true);
         notifyPlayersOfMatch(lobby, players);
+        centralServer.lobbyUpdate();
         return lobby;
     }
 
     /**
-     * Notifies both players of a match, including lobby ID, game type, opponent, and turn order.
-     * Format: MATCH_FOUND:lobbyID:gameType:opponentUsername:isFirst
+     * Notifies both players: MATCH_FOUND:lobbyId:gameType:opponentUsername:isFirst
      */
     public void notifyPlayersOfMatch(Lobby lobby, List<Player> players) {
+        if (lobby == null || players == null) {
+            return;
+        }
         for (int i = 0; i < players.size(); i++) {
             Player p = players.get(i);
-            String opponentUsername = players.get(1 - i).getUsername();
+            String opponent = players.get(1 - i).getUsername();
             boolean isFirst = (i == 0);
+            String safeGame = lobby.getGameType() != null
+                    ? lobby.getGameType().replace(Protocol.DELIMITER, "_")
+                    : "Checkers";
+            String msg = Protocol.MATCH_FOUND + Protocol.DELIMITER + lobby.getLobbyID()
+                    + Protocol.DELIMITER + safeGame
+                    + Protocol.DELIMITER + opponent
+                    + Protocol.DELIMITER + isFirst;
             for (ClientHandler client : centralServer.getConnectedClients()) {
-                if (client.getPlayer() != null &&
-                        client.getPlayer().getUsername().equals(p.getUsername())) {
-                    client.sendMessage(Protocol.MATCH_FOUND
-                            + Protocol.DELIMITER + lobby.getLobbyID()
-                            + Protocol.DELIMITER + lobby.getGameType()
-                            + Protocol.DELIMITER + opponentUsername
-                            + Protocol.DELIMITER + isFirst);
+                if (client.getPlayer() != null
+                        && client.getPlayer().getUsername().equals(p.getUsername())) {
+                    client.sendMessage(msg);
                 }
             }
         }
     }
 
-    /**
-     * Finds the best-matched pair of players who want the same game type.
-     */
     public List<Player> findBestMatch() {
-        if (waitingPlayers.size() < 2) return null;
+        if (waitingPlayers.size() < 2) {
+            return null;
+        }
 
         List<Player> queueList = new ArrayList<>(waitingPlayers);
         Player bestPlayer1 = null;
@@ -143,21 +145,23 @@ public class MatchmakingQueue {
 
         for (int i = 0; i < queueList.size(); i++) {
             for (int j = i + 1; j < queueList.size(); j++) {
-                Player p1 = queueList.get(i);
-                Player p2 = queueList.get(j);
-                String t1 = playerGameTypes.getOrDefault(p1.getUsername(), "default");
-                String t2 = playerGameTypes.getOrDefault(p2.getUsername(), "default");
-                if (!t1.equals(t2)) continue;
-                double score = calculateMatchScore(p1, p2);
+                Player a = queueList.get(i);
+                Player b = queueList.get(j);
+                String ga = queueGameType.get(a.getUsername());
+                String gb = queueGameType.get(b.getUsername());
+                if (ga == null || gb == null || !ga.equals(gb)) {
+                    continue;
+                }
+                double score = calculateMatchScore(a, b);
                 if (score > bestScore) {
                     bestScore = score;
-                    bestPlayer1 = p1;
-                    bestPlayer2 = p2;
+                    bestPlayer1 = a;
+                    bestPlayer2 = b;
                 }
             }
         }
 
-        if (bestPlayer1 != null) {
+        if (bestPlayer1 != null && bestPlayer2 != null) {
             List<Player> matched = new ArrayList<>();
             matched.add(bestPlayer1);
             matched.add(bestPlayer2);

@@ -17,10 +17,12 @@ public class GameApp extends Application {
         // Create ScreenManager and give it the main window to work with
         ScreenManager screenManager = new ScreenManager(primaryStage);
 
-        // Set the window title and default size
+        // Set the window title and default size (when not maximized, ScrollPane allows seeing full layout)
         primaryStage.setTitle("Multiplayer Game");
-        primaryStage.setWidth(800);
-        primaryStage.setHeight(600);
+        primaryStage.setMinWidth(560);
+        primaryStage.setMinHeight(420);
+        primaryStage.setWidth(960);
+        primaryStage.setHeight(720);
         primaryStage.setMaximized(true);
 
         // Load the Login as the first screen the player sees

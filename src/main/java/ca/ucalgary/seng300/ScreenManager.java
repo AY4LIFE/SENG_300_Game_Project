@@ -3,8 +3,8 @@ package ca.ucalgary.seng300;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.stage.Stage;
 import javafx.scene.control.Alert;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 
@@ -43,7 +43,6 @@ public class ScreenManager {
             // Notify the controller it is now active so it can load fresh data
             controller.onNavigatedTo(data);
 
-            // Show the new screen on the window
             primaryStage.setScene(new Scene(root));
             primaryStage.show();
 
@@ -53,6 +52,7 @@ public class ScreenManager {
             e.printStackTrace();
         }
     }
+
     // Shows a popup with an error message —> e.g. wrong password, lobby full
     public void showErrorAlert(String title, String message) {
         Alert alert = new Alert(Alert.AlertType.ERROR);

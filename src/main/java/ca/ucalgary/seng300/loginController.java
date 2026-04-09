@@ -11,7 +11,6 @@ import javafx.event.*;
 public class loginController extends BaseController {
 
     private static final String SERVER_IP = "155.248.221.156";
-    private static final int SERVER_PORT = 12345;
 
     @FXML
     private Button createAccountButton;
@@ -27,7 +26,33 @@ public class loginController extends BaseController {
 
     @FXML
     void hostButtonPressed(ActionEvent event) {
-        screenManager.switchTo("hostView");
+        InvalidMessage.setVisible(false);
+        hostButton.setDisable(true);
+        new Thread(() -> {
+            try {
+                EmbeddedServer.ensureStarted();
+                ClientHandler h = new ClientHandler();
+                if (!h.connectServer("127.0.0.1", Protocol.SERVER_PORT)) {
+                    Platform.runLater(() -> {
+                        hostButton.setDisable(false);
+                        InvalidMessage.setText("Could not connect to local game server.");
+                        InvalidMessage.setVisible(true);
+                    });
+                    return;
+                }
+                Platform.runLater(() -> {
+                    hostButton.setDisable(false);
+                    screenManager.setClientHandler(h);
+                    screenManager.switchTo("hostView");
+                });
+            } catch (Exception e) {
+                Platform.runLater(() -> {
+                    hostButton.setDisable(false);
+                    InvalidMessage.setText(e.getMessage() != null ? e.getMessage() : "Could not start LAN server.");
+                    InvalidMessage.setVisible(true);
+                });
+            }
+        }).start();
     }
 
     public void loginButtonOnAction(ActionEvent event) {
@@ -45,7 +70,7 @@ public class loginController extends BaseController {
 
         new Thread(() -> {
             ClientHandler clientHandler = new ClientHandler();
-            boolean connected = clientHandler.connectServer(SERVER_IP, SERVER_PORT);
+            boolean connected = clientHandler.connectServer(SERVER_IP, Protocol.SERVER_PORT);
 
             if (!connected) {
                 Platform.runLater(() -> {

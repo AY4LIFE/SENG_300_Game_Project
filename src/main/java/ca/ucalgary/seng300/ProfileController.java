@@ -1,4 +1,5 @@
 package ca.ucalgary.seng300;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -34,13 +35,29 @@ public class ProfileController extends BaseController{
 
     @Override
     public void onNavigatedTo(Object data) {
-        if (player != null) {
-            UsernameText.setText(player.getUsername());
-            FirstnameText.setText(String.valueOf(player.getWins()));
-            LastnameText.setText(String.valueOf(player.getLosses()));
-            MatchesPlayedText.setText(String.valueOf(player.getMatchesPlayed()));
-            WinRateText.setText(player.getWinRateFormatted());
+        if (player == null) {
+            return;
         }
+        refreshProfileLabels();
+        ClientHandler ch = screenManager != null ? screenManager.getClientHandler() : null;
+        if (ch != null) {
+            new Thread(() -> {
+                boolean ok = ch.syncPlayerStats(player);
+                Platform.runLater(() -> {
+                    if (ok) {
+                        refreshProfileLabels();
+                    }
+                });
+            }).start();
+        }
+    }
+
+    private void refreshProfileLabels() {
+        UsernameText.setText(player.getUsername());
+        FirstnameText.setText(String.valueOf(player.getWins()));
+        LastnameText.setText(String.valueOf(player.getLosses()));
+        MatchesPlayedText.setText(String.valueOf(player.getMatchesPlayed()));
+        WinRateText.setText(player.getWinRateFormatted());
     }
 
     @FXML

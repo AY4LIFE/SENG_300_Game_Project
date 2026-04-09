@@ -15,9 +15,9 @@
 
 <VBox maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="800.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.HostViewController">
    <children>
-      <HBox alignment="CENTER" prefHeight="77.0" prefWidth="800.0" style="-fx-background-color: #1a1a1a;" VBox.vgrow="ALWAYS">
+      <HBox alignment="CENTER" prefHeight="77.0" prefWidth="800.0" style="-fx-background-color: #1a1a1a;" VBox.vgrow="NEVER">
          <children>
-            <ImageView fitHeight="82.0" fitWidth="119.0" pickOnBounds="true" preserveRatio="true" HBox.hgrow="ALWAYS">
+            <ImageView fitHeight="82.0" fitWidth="119.0" pickOnBounds="true" preserveRatio="true" HBox.hgrow="NEVER">
                <image>
                   <Image url="@Images/Logo.png" />
                </image>
@@ -25,12 +25,30 @@
                   <Insets right="20.0" />
                </HBox.margin>
             </ImageView>
-            <Label fx:id="hostServerIP" prefHeight="71.0" text="SERVER IP ADDRESS: ______" textFill="#ff7aa8" HBox.hgrow="ALWAYS">
-               <font>
-                  <Font name="Comic Sans MS" size="16.0" />
-               </font>
-            </Label>
+            <VBox alignment="CENTER_LEFT" spacing="6.0" HBox.hgrow="ALWAYS">
+               <children>
+                  <Label alignment="CENTER_LEFT" prefHeight="28.0" text="HOSTING LAN SERVER" textFill="#ff7aa8">
+                     <font>
+                        <Font name="Comic Sans MS" size="18.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="hostServerIP" alignment="CENTER_LEFT" text="LAN SERVER — others connect to:" textFill="WHITE" wrapText="true">
+                     <font>
+                        <Font name="Comic Sans MS" size="13.0" />
+                     </font>
+                  </Label>
+                  <Label fx:id="hostInstructionsLabel" alignment="CENTER_LEFT" text="" textFill="#cccccc" wrapText="true">
+                     <font>
+                        <Font name="Comic Sans MS" size="11.0" />
+                     </font>
+                  </Label>
+               </children>
+            </VBox>
+            <Button fx:id="refreshLobbiesButton" mnemonicParsing="false" onAction="#refreshLobbiesPressed" prefHeight="36.0" prefWidth="90.0" style="-fx-background-color: #888888; -fx-text-fill: white; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Refresh" />
          </children>
+         <padding>
+            <Insets bottom="8.0" left="12.0" right="12.0" top="8.0" />
+         </padding>
       </HBox>
       <GridPane alignment="CENTER" prefHeight="497.0" prefWidth="800.0" style="-fx-background-color: #606060;" VBox.vgrow="ALWAYS">
          <columnConstraints>
@@ -90,7 +108,7 @@
                   <Font name="Comic Sans MS" size="14.0" />
                </font>
             </Label>
-            <Button fx:id="endHostingButton" alignment="CENTER" mnemonicParsing="false" onAction="#endHosting" prefHeight="43.0" prefWidth="107.0" style="-fx-background-color: #ff7aa8;" text="End Hosting" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
+            <Button fx:id="endHostingButton" alignment="CENTER" mnemonicParsing="false" onAction="#endHosting" prefHeight="43.0" prefWidth="140.0" style="-fx-background-color: #ff7aa8; -fx-text-fill: white; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Back to login" GridPane.columnIndex="2" GridPane.halignment="CENTER" GridPane.rowIndex="2" />
          </children>
       </GridPane>
    </children>

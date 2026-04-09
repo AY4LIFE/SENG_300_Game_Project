@@ -2,8 +2,10 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
@@ -12,10 +14,13 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.RowConstraints?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1000.0" style="-fx-background-color: #606060;" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.MatchmakingRoomController">
+<StackPane fx:id="rootStack" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1000.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ca.ucalgary.seng300.MatchmakingRoomController">
+   <children>
+      <BorderPane fx:id="mainBorderPane" style="-fx-background-color: #606060;">
    <top>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" style="-fx-background-color: #1a1a1a; -fx-padding: 10 30 10 30;" BorderPane.alignment="CENTER">
          <children>
@@ -34,7 +39,18 @@
       </HBox>
    </top>
    <center>
-      <HBox alignment="CENTER" prefHeight="658.0" prefWidth="1000.0" BorderPane.alignment="CENTER">
+      <VBox alignment="CENTER" prefHeight="658.0" prefWidth="1000.0" spacing="16.0" BorderPane.alignment="CENTER">
+         <children>
+            <HBox alignment="CENTER" prefHeight="56.0" prefWidth="900.0" spacing="12.0" style="-fx-background-color: #404040; -fx-background-radius: 8; -fx-padding: 10 16 10 16;">
+               <children>
+                  <Label style="-fx-text-fill: #ff7aa8; -fx-font-size: 14; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Create lobby:" />
+                  <TextField fx:id="createLobbyNameField" prefWidth="160.0" promptText="Name" style="-fx-font-family: &quot;Comic Sans MS&quot;;" />
+                  <ComboBox fx:id="createGameTypeCombo" prefWidth="130.0" />
+                  <TextField fx:id="createMaxPlayersField" prefWidth="52.0" text="2" style="-fx-font-family: &quot;Comic Sans MS&quot;;" />
+                  <Button fx:id="createLobbyButton" mnemonicParsing="false" onAction="#createLobbyPressed" prefHeight="32.0" style="-fx-background-color: #ff7aa8; -fx-text-fill: white; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Create" />
+               </children>
+            </HBox>
+            <HBox alignment="CENTER" prefHeight="600.0" prefWidth="1000.0" BorderPane.alignment="CENTER">
          <children>
             <VBox alignment="CENTER" prefHeight="676.0" prefWidth="275.0">
                <children>
@@ -104,6 +120,8 @@
             </VBox>
          </children>
       </HBox>
+         </children>
+      </VBox>
    </center>
    <bottom>
       <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" BorderPane.alignment="CENTER">
@@ -114,4 +132,21 @@
          </children>
       </HBox>
    </bottom>
-</BorderPane>
+      </BorderPane>
+      <Region fx:id="dimOverlay" maxHeight="Infinity" maxWidth="Infinity" style="-fx-background-color: rgba(0,0,0,0.58);" visible="false" StackPane.alignment="CENTER" />
+      <VBox fx:id="lobbyRoomCard" alignment="CENTER" maxWidth="440.0" spacing="14.0" style="-fx-background-color: #383838; -fx-background-radius: 14; -fx-padding: 28px; -fx-border-color: #ff7aa8; -fx-border-radius: 14; -fx-border-width: 2;" visible="false" StackPane.alignment="CENTER">
+         <children>
+            <Label fx:id="inLobbyTitleLabel" style="-fx-font-size: 22; -fx-font-family: &quot;Comic Sans MS&quot;; -fx-text-fill: #ff7aa8; -fx-font-weight: bold;" text="Lobby" wrapText="true" />
+            <Label fx:id="inLobbyMetaLabel" style="-fx-font-size: 13; -fx-font-family: &quot;Comic Sans MS&quot;; -fx-text-fill: #dddddd;" text="" wrapText="true" />
+            <VBox fx:id="lobbyMembersBox" alignment="CENTER_LEFT" maxWidth="380.0" spacing="8.0" />
+            <VBox fx:id="lobbyChatHost" maxWidth="400.0" spacing="4.0" />
+            <HBox alignment="CENTER" spacing="12.0">
+               <children>
+                  <Button fx:id="startGameButton" mnemonicParsing="false" onAction="#startGamePressed" prefHeight="38.0" prefWidth="130.0" style="-fx-background-color: #66bb6a; -fx-text-fill: white; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Start game" visible="false" />
+                  <Button fx:id="leaveLobbyRoomButton" mnemonicParsing="false" onAction="#leaveLobbyRoomPressed" prefHeight="38.0" prefWidth="130.0" style="-fx-background-color: #888888; -fx-text-fill: white; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Leave lobby" />
+               </children>
+            </HBox>
+         </children>
+      </VBox>
+   </children>
+</StackPane>

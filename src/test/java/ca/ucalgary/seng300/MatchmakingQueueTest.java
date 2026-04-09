@@ -1,4 +1,5 @@
 package ca.ucalgary.seng300;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
@@ -32,11 +33,31 @@ public class MatchmakingQueueTest {
     }
 
     /**
-     * Tests addToQueue correctly allows the addition of a valid player
+     * Tests addToQueue correctly allows the addition of a valid player with checkers
      */
     @Test
-    void addToQueueAddsValidPlayer(){
-        boolean result = matchmakingQueue.addToQueue(player1);
+    void addToQueueAddsValidPlayerCheckers(){
+        boolean result = matchmakingQueue.addToQueue(player1, "Checkers");
+        assertTrue(result);
+        assertEquals(1, matchmakingQueue.getQueueSize());
+    }
+
+    /**
+     * Tests addToQueue correctly allows the addition of a valid player with Connect4
+     */
+    @Test
+    void addToQueueAddsValidPlayerConnect4(){
+        boolean result = matchmakingQueue.addToQueue(player1, "Connect4");
+        assertTrue(result);
+        assertEquals(1, matchmakingQueue.getQueueSize());
+    }
+
+    /**
+     * Tests addToQueue default game is checkers, when game type is null
+     */
+    @Test
+    void addToQueueAddsGameTypeDefault(){
+        boolean result = matchmakingQueue.addToQueue(player1, null);
         assertTrue(result);
         assertEquals(1, matchmakingQueue.getQueueSize());
     }
@@ -46,8 +67,8 @@ public class MatchmakingQueueTest {
      */
     @Test
     void addToQueueRejectsDuplicatePlayer(){
-        matchmakingQueue.addToQueue(player1);
-        boolean result = matchmakingQueue.addToQueue(player1);
+        matchmakingQueue.addToQueue(player1, "Checkers");
+        boolean result = matchmakingQueue.addToQueue(player1, "Checkers");
         assertFalse(result);
         assertEquals(1, matchmakingQueue.getQueueSize());
     }
@@ -58,9 +79,9 @@ public class MatchmakingQueueTest {
      */
     @Test
     void addToQueueAddingSamePlayerDoesNotChangeSize(){
-        matchmakingQueue.addToQueue(player1);
-        matchmakingQueue.addToQueue(player1);
-        matchmakingQueue.addToQueue(player2);
+        matchmakingQueue.addToQueue(player1, "Checkers");
+        matchmakingQueue.addToQueue(player1, "Checkers");
+        matchmakingQueue.addToQueue(player2, "Checkers");
         assertEquals(2, matchmakingQueue.getQueueSize());
     }
 
@@ -74,8 +95,8 @@ public class MatchmakingQueueTest {
         Player duplicateUsername = new Player();
         duplicateUsername.setUsername("Alice");
         duplicateUsername.setWinRate(0.40);
-        matchmakingQueue.addToQueue(player1);
-        boolean result = matchmakingQueue.addToQueue(duplicateUsername);
+        matchmakingQueue.addToQueue(player1, "Checkers");
+        boolean result = matchmakingQueue.addToQueue(duplicateUsername, "Checkers");
         assertTrue(result);
         assertEquals(2, matchmakingQueue.getQueueSize());
     }
@@ -89,7 +110,7 @@ public class MatchmakingQueueTest {
             Player player = new Player();
             player.setUsername("user" + i);
             player.setWinRate(0.30);
-        assertTrue(matchmakingQueue.addToQueue(player));
+        assertTrue(matchmakingQueue.addToQueue(player, "Checkers"));
         }
         assertEquals(100, matchmakingQueue.getQueueSize());
     }
@@ -99,9 +120,20 @@ public class MatchmakingQueueTest {
      */
     @Test
     void addToQueueRejectsNullPlayers(){
-        boolean result = matchmakingQueue.addToQueue(null);
+        boolean result = matchmakingQueue.addToQueue(null, "Checkers");
         assertFalse(result);
         assertEquals(0, matchmakingQueue.getQueueSize());
+    }
+
+    /**
+     * Tests that addToQueue accepts invalid game type strings and defaults
+     * to a valid game type
+     */
+    @Test
+    void addToQueueInvalidGameTypeDefaults(){
+        boolean result = matchmakingQueue.addToQueue(player1, "Soccer");
+        assertTrue(result);
+        assertEquals(1, matchmakingQueue.getQueueSize());
     }
 
     /**
@@ -109,7 +141,7 @@ public class MatchmakingQueueTest {
      */
     @Test
     void removeExistingPlayerFromQueue(){
-        matchmakingQueue.addToQueue(player1);
+        matchmakingQueue.addToQueue(player1, "Checkers");
         boolean result = matchmakingQueue.removeFromQueue("Alice");
         assertTrue(result);
         assertEquals(0, matchmakingQueue.getQueueSize());
@@ -121,7 +153,7 @@ public class MatchmakingQueueTest {
      */
     @Test
     void removePlayerFromQueue(){
-        matchmakingQueue.addToQueue(player1);
+        matchmakingQueue.addToQueue(player1, "Checkers");
         matchmakingQueue.removeFromQueue("Alice");
         assertEquals(-1, matchmakingQueue.getQueuePosition("Alice"));
         assertEquals(0, matchmakingQueue.getQueueSize());
@@ -134,9 +166,9 @@ public class MatchmakingQueueTest {
      */
     @Test
     void removePlayerFromQueueAndDecreasesSize(){
-        matchmakingQueue.addToQueue(player1);
-        matchmakingQueue.addToQueue(player2);
-        matchmakingQueue.addToQueue(player3);
+        matchmakingQueue.addToQueue(player1, "Checkers");
+        matchmakingQueue.addToQueue(player2, "Checkers");
+        matchmakingQueue.addToQueue(player3, "Checkers");
         matchmakingQueue.removeFromQueue("Alice");
         assertEquals(2, matchmakingQueue.getQueueSize());
     }
@@ -146,10 +178,20 @@ public class MatchmakingQueueTest {
      */
     @Test
     void removeFromQueueIsFalseForMissingPlayer(){
-        matchmakingQueue.addToQueue(player1);
+        matchmakingQueue.addToQueue(player1, "Checkers");
         boolean result = matchmakingQueue.removeFromQueue("Bob");
         assertFalse(result);
         assertEquals(1, matchmakingQueue.getQueueSize());
+    }
+
+    /**
+     * Tests that removeFromQueue returns false when queue is empty
+     */
+    @Test
+    void removeFromEmptyQueue(){
+        boolean result = matchmakingQueue.removeFromQueue("Bob");
+        assertFalse(result);
+        assertEquals(0, matchmakingQueue.getQueueSize());
     }
 
     /**
@@ -157,9 +199,9 @@ public class MatchmakingQueueTest {
      */
     @Test
     void getQueuePositionReturnsCorrectPosition(){
-        matchmakingQueue.addToQueue(player1);
-        matchmakingQueue.addToQueue(player2);
-        matchmakingQueue.addToQueue(player3);
+        matchmakingQueue.addToQueue(player1, "Checkers");
+        matchmakingQueue.addToQueue(player2, "Checkers");
+        matchmakingQueue.addToQueue(player3, "Checkers");
 
         assertEquals(0, matchmakingQueue.getQueuePosition("Alice"));
         assertEquals(1, matchmakingQueue.getQueuePosition("Bob"));
@@ -171,7 +213,15 @@ public class MatchmakingQueueTest {
      */
     @Test
     void getQueuePositionReturnsCorrectNumberForMissingPlayer(){
-        matchmakingQueue.addToQueue(player1);
+        matchmakingQueue.addToQueue(player1, "Checkers");
+        assertEquals(-1, matchmakingQueue.getQueuePosition("Bob"));
+    }
+
+    /**
+     * Tests getQueuePosition returns -1 when the queue is empty
+     */
+    @Test
+    void getQueuePositionOfEmptyQueue(){
         assertEquals(-1, matchmakingQueue.getQueuePosition("Bob"));
     }
 
@@ -194,10 +244,70 @@ public class MatchmakingQueueTest {
     }
 
     /**
-     * Tests createMatchedLobby
+     * Tests calculateMatchScore to see how it handles max difference in win rates
      */
-//    @Test
-//    void createMatchedLobby(){
-//
-//    }
+    @Test
+    void calculateMatchScoreMaxDifferenceInWinRate(){
+        Player low = new Player();
+        low.setUsername("Low");
+        low.setWinRate(0.0);
+
+        Player high = new Player();
+        high.setUsername("High");
+        high.setWinRate(1.0);
+
+        double score = matchmakingQueue.calculateMatchScore(low, high);
+        assertEquals(0.0, score);
+    }
+
+    /**
+     * Tests findBestMatch returns null when fewer than 2 players are in the queue
+     */
+    @Test
+    void findBestMatchWithInsufficientPlayers(){
+        matchmakingQueue.addToQueue(player1, "Checkers");
+        assertNull(matchmakingQueue.findBestMatch());
+    }
+
+    /**
+     * Tests findBestMatch returns two players with same game type
+     */
+    @Test
+    void findBestMatchWithValidPlayers(){
+        matchmakingQueue.addToQueue(player1, "Checkers");
+        matchmakingQueue.addToQueue(player3, "Checkers");
+
+        List<Player> result = matchmakingQueue.findBestMatch();
+        assertNotNull(result);
+        assertEquals(2, result.size());
+    }
+
+    /**
+     * Tests findBestMatch returns null when players have different game types
+     */
+    @Test
+    void findBestMatchDifferentGameTypes(){
+        matchmakingQueue.addToQueue(player1, "Checkers");
+        matchmakingQueue.addToQueue(player3, "Connect4");
+        assertNull(matchmakingQueue.findBestMatch());
+    }
+
+    /**
+     * Tests findBestMatch selects the best match based on win rate similarities
+     */
+    @Test
+    void findBestMatchSelectsBestScore(){
+        Player player4 = new Player();
+        player4.setUsername("Mia");
+        player4.setWinRate(0.79);
+
+        matchmakingQueue.addToQueue(player1, "Checkers");
+        matchmakingQueue.addToQueue(player2, "Checkers");
+        matchmakingQueue.addToQueue(player4, "Checkers");
+
+        List<Player> result = matchmakingQueue.findBestMatch();
+        assertNotNull(result);
+        assertTrue(result.contains(player1));
+        assertTrue(result.contains(player4));
+    }
 }

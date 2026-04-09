@@ -9,7 +9,6 @@ class LobbyTest {
 
     @BeforeEach
     void setUp() {
-        // Fixed: added required gameType argument to match 6-arg constructor
         lobby = new Lobby(1, "TestLobby", "host", 4, false, "Chess");
     }
 
@@ -49,7 +48,6 @@ class LobbyTest {
     // Tests that adding a player to a full lobby fails
     @Test
     void testAddPlayerToFullLobbyReturnsFalse() {
-        // Fixed: added required gameType argument
         lobby = new Lobby(1, "TestLobby", "host", 2, false, "Chess");
         lobby.addPlayer("alice");
         lobby.addPlayer("bob");

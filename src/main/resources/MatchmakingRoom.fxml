@@ -46,7 +46,7 @@
                   <Label style="-fx-text-fill: #ff7aa8; -fx-font-size: 14; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Create lobby:" />
                   <TextField fx:id="createLobbyNameField" prefWidth="160.0" promptText="Name" style="-fx-font-family: &quot;Comic Sans MS&quot;;" />
                   <ComboBox fx:id="createGameTypeCombo" prefWidth="130.0" />
-                  <TextField fx:id="createMaxPlayersField" prefWidth="52.0" text="4" style="-fx-font-family: &quot;Comic Sans MS&quot;;" />
+                  <TextField fx:id="createMaxPlayersField" prefWidth="52.0" text="2" style="-fx-font-family: &quot;Comic Sans MS&quot;;" />
                   <Button fx:id="createLobbyButton" mnemonicParsing="false" onAction="#createLobbyPressed" prefHeight="32.0" style="-fx-background-color: #ff7aa8; -fx-text-fill: white; -fx-font-family: &quot;Comic Sans MS&quot;;" text="Create" />
                </children>
             </HBox>

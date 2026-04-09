@@ -815,8 +815,9 @@ public class ClientHandler implements Runnable {
             return;
         }
         String gameType = parts[3];
-        if (maxPlayers < 2 || maxPlayers > 16) {
-            sendMessage(Protocol.ERROR + Protocol.DELIMITER + "Invalid player count");
+        if (maxPlayers < Protocol.MIN_LOBBY_PLAYERS || maxPlayers > Protocol.MAX_LOBBY_PLAYERS) {
+            sendMessage(Protocol.ERROR + Protocol.DELIMITER
+                    + "Lobby size must be " + Protocol.MIN_LOBBY_PLAYERS + " for now");
             return;
         }
 

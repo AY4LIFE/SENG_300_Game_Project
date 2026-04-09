@@ -107,6 +107,10 @@ public class MatchmakingRoomController extends BaseController {
             createGameTypeCombo.getItems().setAll("Checkers", "Connect4");
             createGameTypeCombo.getSelectionModel().selectFirst();
         }
+        if (createMaxPlayersField != null) {
+            createMaxPlayersField.setText(String.valueOf(Protocol.MAX_LOBBY_PLAYERS));
+            createMaxPlayersField.setEditable(false);
+        }
         if (lobbyChatHost != null) {
             try {
                 FXMLLoader loader = new FXMLLoader(getClass().getResource("/lobbyChatCompact.fxml"));
@@ -133,12 +137,9 @@ public class MatchmakingRoomController extends BaseController {
         String gameType = createGameTypeCombo != null && createGameTypeCombo.getValue() != null
                 ? createGameTypeCombo.getValue()
                 : "Checkers";
-        int max;
-        try {
-            max = Integer.parseInt(createMaxPlayersField.getText().trim());
-        } catch (NumberFormatException e) {
-            screenManager.showErrorAlert("Create lobby", "Max players must be a number (2–16).");
-            return;
+        int max = Protocol.MAX_LOBBY_PLAYERS;
+        if (createMaxPlayersField != null) {
+            createMaxPlayersField.setText(String.valueOf(max));
         }
 
         createLobbyButton.setDisable(true);

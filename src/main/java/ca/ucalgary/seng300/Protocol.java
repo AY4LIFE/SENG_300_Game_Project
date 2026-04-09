@@ -4,6 +4,9 @@ public class Protocol
 {
     /** TCP port the game server listens on (must match CentralServer). */
     public static final int SERVER_PORT = 12345;
+    /** Lobby size bounds; change these later to reopen larger lobbies. */
+    public static final int MIN_LOBBY_PLAYERS = 2;
+    public static final int MAX_LOBBY_PLAYERS = 2;
 
     public static final String LOGIN = "LOGIN";
     public static final String REGISTER = "REGISTER";

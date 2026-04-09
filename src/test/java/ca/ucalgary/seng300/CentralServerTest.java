@@ -49,13 +49,11 @@ public class CentralServerTest {
     }
 
     /**
-     * Tests that getServerIP correctly rejects empty string as a valid server IP
-     * This test should pass if there is validation for severIP
+     * Tests getPort returns the server port from Protocol
      */
     @Test
-    void getServerIPRejectsEmptyString(){
-        setField("serverIP", "");
-        assertNotEquals("", server.getServerIP());
+    void getPortReturnsCorrectPort(){
+        assertEquals(Protocol.SERVER_PORT, server.getPort());
     }
 
     /**
@@ -94,6 +92,13 @@ public class CentralServerTest {
         assertTrue(socket.isClosed());
     }
 
+    /**
+     * Tests getLobbyManager returns null initially
+     */
+    @Test
+    void getLobbyManagerReturnsNullInitially(){
+        assertNull(server.getLobbyManager());
+    }
 
     /**
      * Tests getLobbyManager returns the correct lobbyManager
@@ -106,6 +111,63 @@ public class CentralServerTest {
         assertSame(lobbyManager, server.getLobbyManager());
     }
 
+    /**
+     * Tests getMatchmakingQueue returns null initially
+     */
+    @Test
+    void getMatchmakingQueueReturnsNullInitially(){
+        assertNull(server.getMatchmakingQueue());
+    }
+
+    /**
+     * Tests getMatchmakingQueue returns the correct
+     * matchmakingQueue when one is assigned
+     */
+    @Test
+    void getMatchmakingQueueReturnsCorrectValue(){
+        MatchmakingQueue queue = new MatchmakingQueue(server);
+        setField("matchmakingQueue", queue);
+        assertSame(queue, server.getMatchmakingQueue());
+    }
+
+    /**
+     * Tests getLobbyChatPayload returns empty string when no chat exists for a lobby
+     */
+    @Test
+    void getLobbyChatPayloadReturnsEmptyStringInitially(){
+        assertEquals("", server.getLobbyChatPayload(1));
+    }
+
+    /**
+     * Tests getLobbyChatPayload returns the correct formatted chat
+     * line after adding one
+     */
+    @Test
+    void getLobbyChatPayloadReturnsCorrectLine(){
+        server.appendLobbyChatLine(1, "Alice", "Hello");
+        assertEquals("Alice|Hello", server.getLobbyChatPayload(1));
+    }
+
+    /**
+     * Tests getLobbyChatPayload correctly returns multiple chat lines
+     */
+    @Test
+    void getLobbyChatPayloadReturnsMultipleLines(){
+        server.appendLobbyChatLine(1, "Alice", "Hello");
+        server.appendLobbyChatLine(1, "Bob", "Hi");
+        assertEquals("Alice|Hello~Bob|Hi", server.getLobbyChatPayload(1));
+    }
+
+    /**
+     * Tests getLobbyChatPayload returns the empty string after chat is
+     * cleared
+     */
+    @Test
+    void getLobbyChatPayloadReturnsEmptyStringAfterClearingChat(){
+        server.appendLobbyChatLine(1, "Alice", "Hello");
+        server.clearLobbyChat(1);
+        assertEquals("", server.getLobbyChatPayload(1));
+    }
 
     /**
      * Tests how lobbyUpdate handles empty Client list

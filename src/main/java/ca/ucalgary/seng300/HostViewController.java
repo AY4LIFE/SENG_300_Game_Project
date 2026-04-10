@@ -38,8 +38,8 @@ public class HostViewController extends BaseController {
         for (Player p : players) {
             Label username = new Label(p.getUsername());
             Label rank = new Label("Rank " + p.getWins());
-            username.setStyle("-fx-text-fill: black; -fx-font-size: 14px;");
-            rank.setStyle("-fx-text-fill: black; -fx-font-size: 14px;");
+            username.setStyle("-fx-text-fill: white; -fx-font-size: 14px;-fx-font-family: 'Comic Sans MS'; -fx-padding: 0 0 0 30");
+            rank.setStyle("-fx-text-fill: white; -fx-font-size: 14px; -fx-font-family: 'Comic Sans MS'; -fx-padding: 0 0 0 30");
             grid.add(username, 0, row);
             grid.add(rank, 1, row);
             row++;

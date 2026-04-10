@@ -60,15 +60,21 @@
                      <GridPane.margin>
                         <Insets left="100.0" right="125.0" />
                      </GridPane.margin>
+                     <font>
+                        <Font name="Comic Sans MS" size="12.0" />
+                     </font>
                   </TextField>
                   <PasswordField fx:id="loginPasswordField" prefHeight="25.0" prefWidth="232.0" promptText="🔒 Password" GridPane.rowIndex="3">
                      <GridPane.margin>
                         <Insets left="100.0" right="125.0" />
                      </GridPane.margin>
+                     <font>
+                        <Font name="Comic Sans MS" size="12.0" />
+                     </font>
                   </PasswordField>
                   <Label fx:id="InvalidMessage" alignment="CENTER" prefHeight="17.0" prefWidth="235.0" text="Invalid Login. Please Try again!" textFill="WHITE" GridPane.halignment="CENTER" GridPane.rowIndex="5" GridPane.valignment="CENTER">
                      <font>
-                        <Font size="13.0" />
+                        <Font name="Comic Sans MS" size="13.0" />
                      </font>
                      <GridPane.margin>
                         <Insets right="20.0" />
@@ -78,26 +84,41 @@
                      <GridPane.margin>
                         <Insets left="100.0" right="125.0" />
                      </GridPane.margin>
+                     <font>
+                        <Font name="Comic Sans MS" size="12.0" />
+                     </font>
                   </Button>
                   <Button fx:id="createAccountButton" alignment="CENTER" mnemonicParsing="false" onAction="#createAccountButtonOnAction" prefHeight="25.0" prefWidth="233.0" style="-fx-background-color: #FF7aa8;" text="CREATE ACCOUNT" textFill="WHITE" GridPane.halignment="CENTER" GridPane.rowIndex="9" GridPane.valignment="CENTER">
                      <GridPane.margin>
                         <Insets left="100.0" right="125.0" />
                      </GridPane.margin>
+                     <font>
+                        <Font name="Comic Sans MS" size="12.0" />
+                     </font>
                   </Button>
                   <Button fx:id="hostButton" alignment="CENTER" mnemonicParsing="false" onAction="#hostButtonPressed" prefHeight="25.0" prefWidth="233.0" style="-fx-background-color: #FF7aa8;" text="HOST" textFill="WHITE" GridPane.halignment="CENTER" GridPane.rowIndex="11" GridPane.valignment="CENTER">
                      <GridPane.margin>
                         <Insets left="100.0" right="125.0" />
                      </GridPane.margin>
+                     <font>
+                        <Font name="Comic Sans MS" size="12.0" />
+                     </font>
                   </Button>
                   <Label alignment="CENTER" text="OR" textFill="WHITE" GridPane.halignment="CENTER" GridPane.rowIndex="8" GridPane.valignment="CENTER">
                      <GridPane.margin>
                         <Insets right="20.0" />
                      </GridPane.margin>
+                     <font>
+                        <Font name="Comic Sans MS" size="12.0" />
+                     </font>
                   </Label>
                   <Label alignment="CENTER" layoutX="210.0" layoutY="295.0" text="OR" textFill="WHITE" GridPane.halignment="CENTER" GridPane.rowIndex="10" GridPane.valignment="CENTER">
                      <GridPane.margin>
                         <Insets right="20.0" />
                      </GridPane.margin>
+                     <font>
+                        <Font name="Comic Sans MS" size="12.0" />
+                     </font>
                   </Label>
                   <Label alignment="TOP_LEFT" text="Username" textFill="WHITE" GridPane.halignment="LEFT" GridPane.valignment="CENTER">
                      <opaqueInsets>
@@ -106,11 +127,17 @@
                      <padding>
                         <Insets left="100.0" />
                      </padding>
+                     <font>
+                        <Font name="Comic Sans MS" size="12.0" />
+                     </font>
                   </Label>
                   <Label alignment="TOP_LEFT" layoutX="10.0" layoutY="19.0" text="Password" textFill="WHITE" GridPane.halignment="LEFT" GridPane.rowIndex="2" GridPane.valignment="CENTER">
                      <padding>
                         <Insets left="100.0" />
                      </padding>
+                     <font>
+                        <Font name="Comic Sans MS" size="12.0" />
+                     </font>
                   </Label>
                </children>
             </GridPane>

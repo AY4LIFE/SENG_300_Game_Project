@@ -50,7 +50,7 @@
                <children>
                   <Button fx:id="smenuChangeUsernameButton" mnemonicParsing="false" onAction="#smenuChangeUsernameButtonPressed" prefHeight="111.0" prefWidth="268.0" style="-fx-background-color: ff7aa8;" text="CHANGE USERNAME" textAlignment="CENTER" textFill="WHITE" wrapText="true" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS">
                      <font>
-                        <Font size="14.0" />
+                        <Font name="Comic Sans MS" size="14.0" />
                      </font>
                      <GridPane.margin>
                         <Insets left="50.0" top="10.0" />
@@ -58,7 +58,7 @@
                   </Button>
                   <Button fx:id="smenuChangePasswordButton" alignment="CENTER" mnemonicParsing="false" onAction="#smenuChangePasswordButtonPressed" prefHeight="111.0" prefWidth="268.0" style="-fx-background-color: ff7aa8;" text="CHANGE PASSWORD" textFill="WHITE" GridPane.columnIndex="2" GridPane.hgrow="ALWAYS" GridPane.vgrow="ALWAYS">
                      <font>
-                        <Font size="14.0" />
+                        <Font name="Comic Sans MS" size="14.0" />
                      </font>
                      <GridPane.margin>
                         <Insets top="10.0" />
@@ -66,7 +66,7 @@
                   </Button>
                   <Button fx:id="smenuChangeEmailButton" mnemonicParsing="false" onAction="#smenuChangeEmailButtonPressed" prefHeight="111.0" prefWidth="268.0" style="-fx-background-color: ff7aa8;" text="CHANGE EMAIL" textFill="WHITE" GridPane.hgrow="ALWAYS" GridPane.rowIndex="1">
                      <font>
-                        <Font size="14.0" />
+                        <Font name="Comic Sans MS" size="14.0" />
                      </font>
                      <GridPane.margin>
                         <Insets left="50.0" top="10.0" />
@@ -76,11 +76,17 @@
                      <GridPane.margin>
                         <Insets top="10.0" />
                      </GridPane.margin>
+                     <font>
+                        <Font name="Comic Sans MS" size="14.0" />
+                     </font>
                   </Button>
                   <Button fx:id="smenuBackButton" mnemonicParsing="false" onAction="#smenuBackButtonPressed" prefHeight="58.0" prefWidth="193.0" style="-fx-background-color: ff7aa8;" text="BACK" textFill="WHITE" GridPane.columnIndex="1" GridPane.hgrow="ALWAYS" GridPane.rowIndex="2" GridPane.vgrow="ALWAYS">
                      <GridPane.margin>
                         <Insets />
                      </GridPane.margin>
+                     <font>
+                        <Font name="Comic Sans MS" size="14.0" />
+                     </font>
                   </Button>
                </children>
             </GridPane>

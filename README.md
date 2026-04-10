@@ -111,9 +111,7 @@ To run the server:
    ./mvnw -DskipTests compile exec:java -Dexec.mainClass=ca.ucalgary.seng300.ServerMain
    ```
 
-You should get the following message: 
-
-   Server started on port 12345
+The server is now running! 
 
 ## 7. Run the Project (Choose One Method)
 

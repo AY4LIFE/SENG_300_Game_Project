@@ -51,12 +51,30 @@
                   <RowConstraints minHeight="10.0" prefHeight="30.0" vgrow="SOMETIMES" />
                </rowConstraints>
                <children>
-                  <TextField fx:id="newUsernameTextField" prefHeight="36.0" prefWidth="368.0" promptText="👥 New Username" GridPane.rowIndex="3" GridPane.valignment="TOP" />
-                  <TextField fx:id="confirmUsernameTextField" prefHeight="36.0" prefWidth="368.0" promptText="👥 Confirm Username" GridPane.rowIndex="6" GridPane.valignment="TOP" />
-                  <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="New Username" GridPane.rowIndex="2" GridPane.valignment="CENTER" />
-                  <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Confirm Username" GridPane.rowIndex="5" GridPane.valignment="CENTER" />
-                  <Button fx:id="saveButton" mnemonicParsing="false" prefHeight="25.0" prefWidth="185.0" style="-fx-background-color: #ff7aa8;" text="Save" GridPane.halignment="CENTER" GridPane.rowIndex="9" />
-                  <Button fx:id="backButton" alignment="CENTER" mnemonicParsing="false" onAction="#backButtonPressed" prefHeight="25.0" prefWidth="185.0" style="-fx-background-color: #ff7aa8;" text="Back" GridPane.halignment="CENTER" GridPane.rowIndex="10" GridPane.valignment="TOP" />
+                  <TextField fx:id="newUsernameTextField" prefHeight="36.0" prefWidth="368.0" promptText="👥 New Username" GridPane.rowIndex="3" GridPane.valignment="TOP">
+                     <font>
+                        <Font name="Comic Sans MS" size="12.0" />
+                     </font></TextField>
+                  <TextField fx:id="confirmUsernameTextField" prefHeight="36.0" prefWidth="368.0" promptText="👥 Confirm Username" GridPane.rowIndex="6" GridPane.valignment="TOP">
+                     <font>
+                        <Font name="Comic Sans MS" size="12.0" />
+                     </font></TextField>
+                  <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="New Username" GridPane.rowIndex="2" GridPane.valignment="CENTER">
+                     <font>
+                        <Font name="Comic Sans MS" size="12.0" />
+                     </font></Text>
+                  <Text fill="WHITE" strokeType="OUTSIDE" strokeWidth="0.0" text="Confirm Username" GridPane.rowIndex="5" GridPane.valignment="CENTER">
+                     <font>
+                        <Font name="Comic Sans MS" size="12.0" />
+                     </font></Text>
+                  <Button fx:id="saveButton" mnemonicParsing="false" prefHeight="25.0" prefWidth="185.0" style="-fx-background-color: #ff7aa8;" text="Save" textFill="WHITE" GridPane.halignment="CENTER" GridPane.rowIndex="9">
+                     <font>
+                        <Font name="Comic Sans MS" size="12.0" />
+                     </font></Button>
+                  <Button fx:id="backButton" alignment="CENTER" mnemonicParsing="false" onAction="#backButtonPressed" prefHeight="25.0" prefWidth="185.0" style="-fx-background-color: #ff7aa8;" text="Back" textFill="WHITE" GridPane.halignment="CENTER" GridPane.rowIndex="10" GridPane.valignment="TOP">
+                     <font>
+                        <Font name="Comic Sans MS" size="12.0" />
+                     </font></Button>
                </children>
             </GridPane>
          </children>
